@@ -4,17 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
-<!-- Favicons: place these files in your site root -->
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="msapplication-config" content="browserconfig.xml">
-<meta name="msapplication-TileColor" content="#ffffff">
-<meta name="theme-color" content="#ffffff">
-
 <title>Movie Studio Hero – Universal Games</title>
 <style>
 :root{--bg:#333333;--panel:#0b1738;--panel2:#10204a;--panel3:#17306a;--line:#20407f;--edge:#050a1c;--ink:#eef3ff;--dim:#9fb0d6;--gold:#f6c94c;--gold2:#d29b1c;--blue:#3d7eff;--sky:#7cc4ff;--silver:#d4dcef;--green:#4fd88a;--red:#ff5c6c;--orange:#ffa24a;--violet:#a78bfa;--btn:#8fd3ff;--btnInk:#06213d;--r:10px}
@@ -113,6 +102,11 @@ tr.click{cursor:pointer}tr.click:hover td{background:#ffffff08}
 .opt .oc{display:block;margin-top:6px;color:var(--gold);font-weight:600}
 .opt .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
 .tl{display:flex;gap:10px;align-items:flex-start}
+img.face{width:48px;height:43px;flex:none;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid var(--edge);border-radius:6px;background:radial-gradient(circle at 50% 40%,#2a5bd7,#0a1a48 75%)}
+.ts .glogo svg{width:min(560px,92%);height:auto;filter:drop-shadow(0 6px 0 #000)}
+.ts .glogo img{width:min(560px,92%);height:auto;display:block;image-rendering:auto}
+.sign .sl img{width:100%;height:100%;object-fit:contain}
+#hdrName{cursor:pointer}#hdrName:hover{text-decoration:underline dotted}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .pslot{display:flex;flex-direction:column;gap:4px;align-items:stretch;text-align:left;background:var(--panel2);border:2px solid var(--edge);border-radius:8px;padding:6px;box-shadow:0 3px 0 var(--edge);cursor:pointer;min-width:0}
 .pslot:hover{background:var(--panel3);outline:2px solid var(--btn)}.pslot.cur{outline:2px solid var(--green)}
@@ -121,11 +115,6 @@ tr.click{cursor:pointer}tr.click:hover td{background:#ffffff08}
 .pslot .plus{font-size:34px;color:var(--btn);font-weight:700}
 .pslot .pt{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pslot .pm{font-size:11px;color:var(--dim)}
 @media(max-width:560px){.pgrid{gap:6px}.pslot{padding:3px}.pslot .pm{display:none}.pslot .pt{font-size:11px}}
-img.face{width:48px;height:43px;flex:none;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid var(--edge);border-radius:6px;background:radial-gradient(circle at 50% 40%,#2a5bd7,#0a1a48 75%)}
-.ts .glogo svg{width:min(560px,92%);height:auto;filter:drop-shadow(0 6px 0 #000)}
-.ts .glogo img{width:min(560px,92%);height:auto;display:block;image-rendering:auto}
-.sign .sl img{width:100%;height:100%;object-fit:contain}
-#hdrName{cursor:pointer}#hdrName:hover{text-decoration:underline dotted}
 .sum{background:var(--panel2);border:2px solid var(--edge);box-shadow:inset 0 0 0 1px var(--line);border-radius:8px;padding:12px;font-size:13px;align-self:start;position:sticky;top:0}
 .sum .ln{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #ffffff12}
 .sum .tot{font-weight:700;font-size:15px;margin-top:6px;display:flex;justify-content:space-between}
@@ -1463,7 +1452,7 @@ function buildOptsTV(k,ch){const c=tvBaseOf(ch);
  case'ttier':return TV_TIERS.map((t,i)=>{const lock=t.lv>S.tv.lv,ep=t.c*ch.fmt.cm,min=ep*ch.fmt.eps[0];return O(t.n,t.d+`<br><span class="dim">${fmt(ep)} per episode · from ${fmt(min)} a season</span>`,i,lock||min>S.money,ch.ttier===i,null,(lock?tag('Needs '+TVLV[t.lv].n,'r'):'')+tag(`Audience scale ×${TV_SCALE[i]}`))});
  case'eps':return ch.fmt.eps.map(n=>{const cost=TV_TIERS[ch.ttier].c*ch.fmt.cm*n;return O(n+' Episodes',`${n<=8?'Tight and focused. Fewer chances to win viewers.':n<=13?'A classic season length.':'A full broadcast order – long run, big totals, harder to keep quality up.'}`,{n},cost>S.money,ch.eps&&ch.eps.n===n,cost,n>=22?tag('Longer shoot','r'):n<=8?tag('Quality focus','g'):'')});
  case'room':return TV_ROOM.map(x=>O(x.n,x.d,x,0,ch.room===x,c*x.f,(x.writers?tag(`${sv('writer')} writers · ${sv('tvexec')} TV execs`,'g'):'')+(x.buzz?tag('+Buzz','g'):'')));
- case'plat':return TV_PLATS.map(p=>{const lockOwn=p.own&&!own(p.own),lockMin=p.minT!=null&&ch.ttier<p.minT,lockMax=p.maxT!=null&&ch.ttier>p.maxT,fitAud=p.aud&&p.aud.includes(ch.aud);
+ case'plat':return TV_PLATS.map(p=>{const lockOwn=(p.own&&!own(p.own))||(p.k==='glow'&&glowMerged()),lockMin=p.minT!=null&&ch.ttier<p.minT,lockMax=p.maxT!=null&&ch.ttier>p.maxT,fitAud=p.aud&&p.aud.includes(ch.aud);
   return O(p.k==='svc'&&S.svc?'Your Streamer · '+S.svc.name:p.n,p.d+`<br><span class="dim">License ×${p.lic} · Reach ×${p.reach} · Critics weight ${pct(p.crit)}</span>`,p,lockOwn||lockMin||lockMax,ch.plat===p,null,(p.own&&!lockOwn?tag('You own it','g'):'')+(lockOwn?tag('Acquire '+OWN_NAME[p.own]+' first','r'):'')+(lockMin?tag('Budget too small','r'):'')+(lockMax?tag('Too big for web','r'):'')+(p.award?tag('Awards','y'):'')+(p.safe?tag('Low risk','g'):'')+(fitAud?tag('Great for '+ch.aud,'g'):'')+(p.stream?tag('Binge-ready'):''))});
  case'drop':return TV_DROPS.map(d=>{const lock=d.streamOnly&&!ch.plat.stream;return O(d.n,d.d,d,lock,ch.drop===d,null,lock?tag('Streaming platforms only','r'):d.buzz>1?tag('+Buzz','g'):tag('Longer run','g'))});
  }return buildOpts(k,ch)}
@@ -1536,7 +1525,7 @@ const fameF=id=>{const ip=ipById(id);return ip?ip.fame/100:0};
 const season=()=>{const m=Math.floor(S.day%360/30);return(m>=5&&m<=7)||m===11?1.25:m<=1?.8:1};
 const rivalVal=r=>r.v*(1+S.day/360*.06);
 const rivalRoy=r=>rivalVal(r)*.00022;
-function compIncome(k){const c=S.companies[k];if(!c)return 0;const C=COMPANIES.find(x=>x.k===k);if(!C)return 0;let inc=C.c*C.inc*(1+.5*(c.lv-1));
+function compIncome(k){const c=S.companies[k];if(!c)return 0;if(k==='stream'&&glowMerged())return 0;const C=COMPANIES.find(x=>x.k===k);if(!C)return 0;let inc=C.c*C.inc*(1+.5*(c.lv-1));
  const fame=S.ips.reduce((a,ip)=>a+ip.fame,0);
  if(k==='toys')inc+=fame*20*c.lv*merchMult();if(k==='games')inc+=fame*25*c.lv;if(k==='broadway')inc+=fame*12*c.lv;
  if(k==='stream')inc+=(S.films.filter(f=>f.done).length+S.shows.filter(f=>f.done).length*2)*20*c.lv;
@@ -1704,7 +1693,7 @@ function tickInvest(){INVEST.forEach(a=>{const v=S.inv[a.k];if(!v)return;S.inv[a
  S.ventures=S.ventures.filter(v=>{v.left--;if(v.left>0)return true;const rr=Math.random();const m=rr<.45?0:rr<.7?r(.5,1.5):rr<.9?r(2,4):r(6,15);const pay=Math.round(v.stake*m);S.money+=pay;S.stats.inc+=pay;
   log(m===0?`Startup ${v.n} folds. Your ${fmt(v.stake)} stake is lost.`:`Startup ${v.n} ${m>=2?'is acquired':'returns capital'}: your ${fmt(v.stake)} stake pays ${fmt(pay)} (${m.toFixed(1)}×).`,m>=1?'g':'r');
   toast(m===0?`${v.n} folded`:`${v.n} paid ${fmt(pay)}`,m>=1?'g':'r');return false})}
-function tickDay(){if(S.pending||modalKind==='tut'||modalKind==='awards'||modalKind==='trip')return;
+function tickDay(){if(S.pending||modalKind==='tut'||modalKind==='awards'||modalKind==='trip'||modalKind==='merge')return;
  if(S.awardsQ.length&&$('modal').classList.contains('hidden')){const q=S.awardsQ.shift();if(S.autoSkip){const f=(q.k==='show'?S.shows:S.films).find(x=>x.id===q.id);if(f&&f.nom)quickAward(f);checkAch()}else{openAwards(q);return}}
  S.day++;
  if(S.day>=S.trendUntil){let n=pick(GK);while(n===S.trend)n=pick(GK);S.trend=n;S.trendUntil=S.day+90;log(`Audiences are craving ${n} right now (+25% box office).`,'y')}
@@ -1983,6 +1972,9 @@ const SVC_TECH=[['Basic CDN',0],['Smart Encoding',3e7],['Global Edge Network',1.
 const SVC_LIB=[['None',0,0],['Small classic library',3e5,3],['Mid-size studio deal',1.2e6,7],['Premium library deal',4e6,12]];
 const ORIG_TIERS=[{n:'Low budget',c:1.5e6,days:30,q:0},{n:'Mid budget',c:6e6,days:45,q:1.2},{n:'High budget',c:2e7,days:60,q:2.4}];
 const ORIG_GENRES=['Drama','Comedy','Crime','Romance','Thriller','Fantasy','Documentary','Horror'];
+// Glowbox's existing subscriber base by region (fictional), absorbed when it merges with your service
+const GLOW_SUBS={na:1.2e6,latam:3e5,uk:2.5e5,eu:4e5,nordic:6e4,anz:9e4,jp:1.5e5,kr:6e4};
+const GLOW_NAME='Glowbox';
 const svcR=k=>SVC_REGIONS.find(r=>r.k===k);
 const SVC_LAUNCH=4e7,regLaunchCost=R=>Math.round(R.hh*R.arpu*3e5);
 function newSvc(name){return{name,logo:Object.assign({},DEF_LOGO,{shape:'tv',fill:'radial',bg:'#6d28d9',bg2:'#1e0b3a',acc:'#38f2ff',fg:'#ffffff',ic:'#38f2ff',icon:'film',font:'wide',effect:'glow',ribbon:'0',text:name.slice(0,14),sub:'STREAMING',border:'single',layout:'top'}),
@@ -1990,6 +1982,7 @@ function newSvc(name){return{name,logo:Object.assign({},DEF_LOGO,{shape:'tv',fil
 function syncSvcPlat(){const p=TV_PLATS.find(x=>x.k==='svc');if(p)p.n=S&&S.svc?`Your Streamer · ${S.svc.name}`:'Your Streamer'}
 const catKey=f=>(f.kind==='show'?'s':'f')+f.id;
 const catEligible=()=>S.films.filter(f=>f.done||f.svcOrig).concat(S.shows.filter(f=>f.done||f.svcOrig));
+// ---- 12-slot lineup ----
 const SLOTS=12;
 function svcSlots(){const v=S.svc;if(!v.slots){v.slots=Object.keys(v.catalog||{}).slice(0,SLOTS);while(v.slots.length<SLOTS)v.slots.push(null)}return v.slots}
 const onCat=f=>!!(S.svc&&svcSlots().includes(catKey(f)));
@@ -2009,14 +2002,29 @@ function slotPickClick(e){const b=e.target.closest('[data-pk]');if(!b||b.disable
  if(a==='close'){PK=null;closeModal();render();return}
  if(a==='empty'){sl[PK.i]=null}else{const j=sl.indexOf(a);if(j>=0&&j!==PK.i)sl[j]=sl[PK.i];sl[PK.i]=a;const f=findByKey(a);if(f)toast(`"${titleOf(f)}" is now in slot ${PK.i+1}`,'g')}
  PK=null;closeModal();render()}
-function catScore(){if(!S.svc)return 0;let sc=0;catEligible().forEach(f=>{if(!onCat(f))return;const q=Math.pow(((f.critic||50)+(f.audience||50))/200,1.5);sc+=q*(f.kind==='show'?1.3:1)*(f.trophy?1.3:1)*(f.svcOrig?1.5:1)});
- S.svc.origs.forEach(o=>{if(o.done)sc+=o.q/10*1.2});return sc+SVC_LIB[S.svc.lib][2]}
+// ---- merging Glowbox into your service ----
+const glowMerged=()=>!!(S&&S.svc&&S.svc.merged);
+function offerMerge(){if(!S||!S.svc||!own('stream')||S.svc.merged||!$('modal').classList.contains('hidden'))return;
+ const add=Object.values(GLOW_SUBS).reduce((a,b)=>a+b,0);modalKind='merge';
+ $('mbox').innerHTML=`<div class="card decision" style="margin:0"><div class="dim small">BOARDROOM – STREAMING MERGER</div><h2>Merge ${esc(GLOW_NAME)} into ${esc(S.svc.name)}?</h2>
+ <p style="margin:8px 0">You now own both <b>${esc(GLOW_NAME)}</b> and your own service <b>${esc(S.svc.name)}</b>. They're combining into one global streamer: ${esc(GLOW_NAME)}'s <b class="g">${fmtN(add)} subscribers</b> join yours, its markets are switched on, and its library adds content appeal.</p>
+ <p class="dim small" style="margin-bottom:6px">Which brand should the combined service use?</p>
+ <button type="button" class="choice" data-mg="mine"><b>Keep "${esc(S.svc.name)}"</b><span class="dim small">Your name and logo. ${esc(GLOW_NAME)} subscribers are moved across.</span></button>
+ <button type="button" class="choice" data-mg="glow"><b>Rebrand as "${esc(GLOW_NAME)}"</b><span class="dim small">Use the established ${esc(GLOW_NAME)} name. You keep your logo design, and can change both any time.</span></button></div>`;
+ $('modal').classList.remove('hidden')}
+function doMerge(useGlow){const v=S.svc,old=v.name;let added=0;
+ for(const k in GLOW_SUBS){let r=v.regions[k];if(!r||!r.on){v.regions[k]=r={on:1,subs:0,mkt:1,off:0,day:S.day,talent:0,morale:0}}r.subs+=GLOW_SUBS[k];added+=GLOW_SUBS[k]}
+ v.merged=1;if(useGlow){v.name=GLOW_NAME;v.logo=Object.assign({},v.logo,{text:GLOW_NAME.toUpperCase()})}
+ syncSvcPlat();log(`${GLOW_NAME} merges into ${useGlow?'your service, now branded '+GLOW_NAME:old}: +${fmtN(added)} subscribers across ${Object.keys(GLOW_SUBS).length} markets.`,'y');toast(`Merged! ${v.name} now has ${fmtN(svcTotalSubs())} subscribers`,'g');floatTxt('MERGED!','#a78bfa');checkAch()}
+function mergeClick(e){const b=e.target.closest('[data-mg]');if(!b)return;doMerge(b.dataset.mg==='glow');closeModal();render()}
+function catScore(){if(!S.svc)return 0;let sc=0;catEligible().forEach(f=>{if(!onCat(f))return;sc+=appealOf(f)});
+ S.svc.origs.forEach(o=>{if(o.done)sc+=o.q/10*1.2});return sc+SVC_LIB[S.svc.lib][2]+(S.svc.merged?8:0)}
 const svcContent=()=>1-Math.exp(-catScore()/14);
 const svcTotalSubs=()=>S.svc?Object.values(S.svc.regions).reduce((a,r)=>a+(r.on?r.subs:0),0):0;
 function regLocal(k){return Math.min(.25,S.svc.origs.filter(o=>o.done&&o.reg===k).reduce((a,o)=>a+o.q/10*.08,0))}
 function regTarget(k){const R=svcR(k),r=S.svc.regions[k],v=S.svc;if(!r||!r.on)return 0;
  const priceF=clamp(Math.pow(9.99/SVC_PRICES[v.price],.85),.4,1.6),adF=v.ads?(R.arpu<.5?1.4:1.22):1,brand=.7+.3*S.rep/100;
- const pen=clamp(.32*svcContent()*brand*priceF*adF+SVC_MKT[r.mkt][2]+.03*r.off+.02*v.tech+regLocal(k)+(r.morale>S.day?.03:0)+(v.prem?.01:0),0,.72);
+ const pen=clamp(.32*svcContent()*brand*priceF*adF+SVC_MKT[r.mkt][2]+.03*r.off+.02*v.tech+regLocal(k)+(r.morale>S.day?.03:0)+(v.prem?.01:0)+(v.merged&&GLOW_SUBS[k]?.015:0),0,.72);
  return R.hh*1e6*pen}
 function regARPU(k){const R=svcR(k),v=S.svc,adSh=v.ads?.4:0,premSh=v.prem?.18:0;
  return R.arpu*(SVC_PRICES[v.price]*(1-adSh)+adSh*(AD_PRICES[v.adPrice]+4)+(1-adSh)*premSh*7)}
@@ -2035,20 +2043,25 @@ function tickSvc(){if(!S.svc)return;const v=S.svc;
 const chipSet=(act,cur,arr,lab,dis)=>`<div class="chips">${arr.map((x,i)=>`<button type="button" class="chip ${cur===i?'on':''}" data-a="${act}" data-v="${i}" ${dis?'disabled':''}>${lab(x,i)}</button>`).join('')}</div>`;
 function pane_stream(){if(!S.svc){const lock=S.office<3;
   return `<div class="cols"><div class="card"><h3>Launch Your Own Streaming Service</h3><p style="margin-bottom:10px">Take your films and shows direct to viewers. Build a global subscription service region by region.</p>
-  <ul class="small" style="padding-left:18px;line-height:1.8;margin-bottom:12px"><li><b>Name and design</b> your service and its logo.</li><li><b>Choose your catalog</b> – pick which of your films and series stream on it, and license extra libraries.</li><li><b>Set pricing</b> – standard price, an <b>ad-supported tier</b> and a <b>premium 4K tier</b>.</li><li><b>Expand by region</b> with marketing budgets and local offices.</li><li><b>Make local originals</b> in regions where you have an office, and <b>travel</b> to visit your regional offices.</li></ul>
+  <ul class="small" style="padding-left:18px;line-height:1.8;margin-bottom:12px"><li><b>Name and design</b> your service and its logo.</li><li><b>Choose your lineup</b> – pick the 12 films and series that stream on it, and license extra libraries.</li><li><b>Set pricing</b> – standard price, an <b>ad-supported tier</b> and a <b>premium 4K tier</b>.</li><li><b>Expand by region</b> with marketing budgets and local offices.</li><li><b>Make local originals</b> in regions where you have an office, and <b>travel</b> to visit your regional offices.</li>${own('stream')?`<li class="g">You own <b>${GLOW_NAME}</b> – when you launch, its subscribers can merge into your new service.</li>`:`<li>Buy <b>${GLOW_NAME} Streaming</b> in the Empire tab and its subscribers can merge into your service.</li>`}</ul>
   <div class="row"><span class="dim small">Platform build ${fmt(SVC_LAUNCH)} · launches in North America</span><button type="button" class="btn" data-a="svclaunch" data-cost="${SVC_LAUNCH}" ${lock?'data-lock="1"':''} ${S.money<SVC_LAUNCH||lock?'disabled':''}>${lock?'Needs Soundstage Lot HQ':'Launch Service – '+fmt(SVC_LAUNCH)}</button></div></div>
-  <div class="card"><h3>How Streaming Works</h3><div class="kv small"><span>Subscribers</span><span>Grow toward a target set by your catalog, price, marketing, offices and reputation</span><span>Revenue</span><span>Subscriptions + ad tier income, adjusted for local prices</span><span>Costs</span><span>Delivery per subscriber, marketing, offices, licensed libraries</span><span>Catalog</span><span>Titles on your service earn half their usual licensing royalties</span></div></div></div>`}
+  <div class="card"><h3>How Streaming Works</h3><div class="kv small"><span>Subscribers</span><span>Grow toward a target set by your catalog, price, marketing, offices and reputation</span><span>Revenue</span><span>Subscriptions + ad tier income, adjusted for local prices</span><span>Costs</span><span>Delivery per subscriber, marketing, offices, licensed libraries</span><span>Lineup</span><span>Titles on your service earn half their usual licensing royalties</span></div></div></div>`}
  const v=S.svc,F=svcFlows(),tot=svcTotalSubs(),cs=svcContent(),elig=catEligible(),onN=elig.filter(onCat).length;
- let h=`<div class="cols"><div class="card"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap;gap:14px"><div style="width:84px;flex:none;line-height:0">${logoSVG(v.logo,84)}</div><div style="flex:1"><h3 style="margin:0">${esc(v.name)}</h3><div class="dim small">Launched ${dateStr(v.day0)} · ${Object.values(v.regions).filter(r=>r.on).length}/${SVC_REGIONS.length} regions live</div>
+ let h=`<div class="cols"><div class="card"><div class="row" style="justify-content:flex-start;flex-wrap:nowrap;gap:14px"><div style="width:84px;flex:none;line-height:0">${logoSVG(v.logo,84)}</div><div style="flex:1"><h3 style="margin:0">${esc(v.name)}</h3><div class="dim small">Launched ${dateStr(v.day0)} · ${Object.values(v.regions).filter(r=>r.on).length}/${SVC_REGIONS.length} regions live${v.merged?` · <span class="g">merged with ${GLOW_NAME}</span>`:''}</div>
   <div class="row small" style="justify-content:flex-start;gap:16px;margin-top:6px"><span>Subscribers <b class="g">${fmtN(tot)}</b></span><span>Revenue <b class="y">${fmt(F.rev)}/day</b></span><span>Net <b class="${F.rev-F.cost>=0?'g':'r'}">${fmt(F.rev-F.cost)}/day</b></span></div>
-  <div class="row" style="justify-content:flex-start;gap:6px;margin-top:8px"><button type="button" class="btn ghost sm" data-a="svclogo">Design Logo</button><button type="button" class="btn ghost sm" data-a="svcname">Rename</button></div></div></div></div>
-  <div class="card"><h3>Content Appeal</h3><div class="bar vio"><i style="width:${cs*100}%"></i></div><div class="kv small"><span>Appeal</span><span>${Math.round(cs*100)}/100</span><span>Titles on service</span><span>${onN} of ${elig.length}</span><span>Local originals</span><span>${v.origs.filter(o=>o.done).length} released · ${v.origs.filter(o=>!o.done).length} in production</span></div>
+  <div class="row" style="justify-content:flex-start;gap:6px;margin-top:8px"><button type="button" class="btn ghost sm" data-a="svclogo">Design Logo</button><button type="button" class="btn ghost sm" data-a="svcname">Rename</button>${own('stream')&&!v.merged?`<button type="button" class="btn gold sm" data-a="svcmerge">Merge ${GLOW_NAME}</button>`:''}</div></div></div></div>
+  <div class="card"><h3>Content Appeal</h3><div class="bar vio"><i style="width:${cs*100}%"></i></div><div class="kv small"><span>Appeal</span><span>${Math.round(cs*100)}/100</span><span>Titles in lineup</span><span>${onN} of ${SLOTS} slots</span><span>Local originals</span><span>${v.origs.filter(o=>o.done).length} released · ${v.origs.filter(o=>!o.done).length} in production</span>${v.merged?`<span>${GLOW_NAME} library</span><span class="g">+8 appeal</span>`:''}</div>
   <div class="fld" style="margin-top:8px"><label>Licensed third-party library</label>${chipSet('svclib',v.lib,SVC_LIB,x=>`${x[0]}${x[1]?' · '+fmt(x[1])+'/day':''}`)}</div></div></div>
  <div class="cols"><div class="card"><h3>Pricing & Tiers</h3><div class="fld"><label>Standard monthly price (US$; scaled to local prices in each region)</label>${chipSet('svcprice',v.price,SVC_PRICES,x=>'$'+x)}</div>
   <div class="fld"><label>Ad-supported tier</label><div class="chips"><button type="button" class="chip ${v.ads?'on':''}" data-a="svcads" data-v="1">On</button><button type="button" class="chip ${!v.ads?'on':''}" data-a="svcads" data-v="0">Off</button></div>${v.ads?`<div style="margin-top:6px">${chipSet('svcadp',v.adPrice,AD_PRICES,x=>'$'+x+'/mo')}</div>`:''}<div class="dim small" style="margin-top:4px">Cheaper plan with ads: more sign-ups (especially in lower-income regions), ~40% of subscribers pick it, plus ad revenue.</div></div>
   <div class="fld"><label>Premium 4K tier (+$7)</label><div class="chips"><button type="button" class="chip ${v.prem?'on':''}" data-a="svcprem" data-v="1">On</button><button type="button" class="chip ${!v.prem?'on':''}" data-a="svcprem" data-v="0">Off</button></div></div></div>
   <div class="card"><h3>Daily Streaming P&L</h3><div class="kv small"><span>Subscription & ad revenue</span><span class="g">${fmt(F.rev)}</span><span>Delivery, ops & content amortisation</span><span class="r">-${fmt(F.cdn)}</span><span>Marketing</span><span class="r">-${fmt(F.mkt)}</span><span>Regional offices</span><span class="r">-${fmt(F.off)}</span><span>Licensed library</span><span class="r">-${fmt(F.lib)}</span><span>Platform operations</span><span class="r">-${fmt(F.base)}</span><span><b>Net per day</b></span><span class="${F.rev-F.cost>=0?'g':'r'}"><b>${fmt(F.rev-F.cost)}</b></span><span>Lifetime revenue</span><span>${fmt(v.revTot)}</span></div>
   <div class="row" style="margin-top:10px"><span class="small">Technology: <b>${SVC_TECH[v.tech][0]}</b></span>${v.tech<3?`<button type="button" class="btn sm" data-a="svctech" data-cost="${SVC_TECH[v.tech+1][1]}" ${S.money<SVC_TECH[v.tech+1][1]?'disabled':''}>Upgrade to ${SVC_TECH[v.tech+1][0]} – ${fmt(SVC_TECH[v.tech+1][1])}</button>`:'<span class="g small">Top tech</span>'}</div></div></div>`;
+ const sl=svcSlots(),filled=sl.filter(Boolean).length;
+ h+=`<div class="card"><div class="row"><h3 style="margin:0">Streaming Lineup</h3><span class="row" style="gap:6px"><span class="small dim">${filled}/${SLOTS} slots filled</span><button type="button" class="btn ghost sm" data-a="svcfill">Auto-fill best titles</button><button type="button" class="btn ghost sm" data-a="svcclear">Clear all</button></span></div>
+  <p class="dim small" style="margin:4px 0 10px">The 12 titles streaming on ${esc(v.name)}. Click a poster to change the title in that slot. Titles here count toward content appeal but earn half their usual licensing royalties; originals premiered on your service count extra.</p>
+  <div class="pgrid">${sl.map((k,i)=>{const f=findByKey(k);return f?`<button type="button" class="pslot" data-a="svcslot" data-v="${i}" title="Change title"><span class="pp">${posterSVG(f,f.poster,120)}</span><span class="pt">${esc(titleOf(f))}${f.trophy?' 🏆':''}</span><span class="pm">${f.kind==='show'?'Series':'Film'} · ${f.critic}%${f.svcOrig?' · <b class="y">Original</b>':''} · <span class="g">+${appealOf(f).toFixed(2)}</span></span></button>`
+   :`<button type="button" class="pslot empty" data-a="svcslot" data-v="${i}"><span class="pp"><span class="plus">+</span><span class="small dim">Slot ${i+1}<br>Add a title</span></span></button>`}).join('')}</div></div>`;
  h+=`<div class="card"><h3>Regions</h3><p class="dim small" style="margin-bottom:8px">You are currently in <b>${esc((svcR(S.loc)||SVC_REGIONS[0]).city)}</b>. Travel to visit regional offices for bonuses.</p><div class="grid">${SVC_REGIONS.map(R=>{const r=v.regions[R.k],lc=regLaunchCost(R);
   if(!r||!r.on)return `<div class="rev upg" style="margin:0"><div class="row"><b>${R.flag} ${R.n}</b>${tag('Not launched')}</div><span class="small dim">${R.hh}M broadband homes · price index ×${R.arpu}</span><button type="button" class="btn sm" data-a="svcreg" data-k="${R.k}" data-cost="${lc}" ${S.money<lc?'disabled':''}>Launch – ${fmt(lc)}</button></div>`;
   const tg=regTarget(R.k),pen=r.subs/(R.hh*1e6),oc=r.off<3?Math.round(SVC_OFF[r.off+1][1]*R.hh*R.arpu):0,live=v.origs.find(o=>o.reg===R.k&&!o.done);
@@ -2059,12 +2072,7 @@ function pane_stream(){if(!S.svc){const lock=S.office<3;
   <div class="row" style="justify-content:flex-start;gap:6px">${r.off<3?`<button type="button" class="btn ghost sm" data-a="svcoff" data-k="${R.k}" data-cost="${oc}" ${S.money<oc?'disabled':''}>${r.off?'Upgrade':'Open'} office – ${fmt(oc)}</button>`:''}
   <button type="button" class="btn ghost sm" data-a="travel" data-k="${R.k}">${S.loc===R.k?'Visit office':'Travel here'}</button>
   ${r.off>=1?(live?`<span class="small o">Filming "${esc(live.title)}" · ${live.left}d</span>`:`<button type="button" class="btn blue sm" data-a="svcorig" data-k="${R.k}">Local Original</button>`):''}</div></div>`}).join('')}</div></div>`;
- const sl=svcSlots(),filled=sl.filter(Boolean).length;
- h+=`<div class="card"><div class="row"><h3 style="margin:0">Streaming Lineup</h3><span class="row" style="gap:6px"><span class="small dim">${filled}/${SLOTS} slots filled</span><button type="button" class="btn ghost sm" data-a="svcfill">Auto-fill best titles</button><button type="button" class="btn ghost sm" data-a="svcclear">Clear all</button></span></div>
-  <p class="dim small" style="margin:4px 0 10px">The 12 titles streaming on ${esc(v.name)}. Click a poster to change the title in that slot. Titles here count toward content appeal but earn half their usual licensing royalties; originals premiered on your service count extra.</p>
-  <div class="pgrid">${sl.map((k,i)=>{const f=findByKey(k);return f?`<button type="button" class="pslot" data-a="svcslot" data-v="${i}" title="Change title"><span class="pp">${posterSVG(f,f.poster,120)}</span><span class="pt">${esc(titleOf(f))}${f.trophy?' 🏆':''}</span><span class="pm">${f.kind==='show'?'Series':'Film'} · ${f.critic}%${f.svcOrig?' · <b class="y">Original</b>':''} · <span class="g">+${appealOf(f).toFixed(2)}</span></span></button>`
-   :`<button type="button" class="pslot empty" data-a="svcslot" data-v="${i}"><span class="pp"><span class="plus">+</span><span class="small dim">Slot ${i+1}<br>Add a title</span></span></button>`}).join('')}</div>
-  ${v.origs.length?`<h3 style="margin:14px 0 6px">Local Originals</h3>${v.origs.slice().reverse().map(o=>`<div class="assetRow small"><span><b>${esc(o.title)}</b> <span class="dim">· ${o.genre} · ${svcR(o.reg).n} · ${ORIG_TIERS[o.tier].n}</span></span><span>${o.done?`Quality <b class="${o.q>=6.5?'g':'o'}">${o.q.toFixed(1)}</b>`:`<span class="o">In production · ${o.left} days</span>`}</span></div>`).join('')}`:''}</div>`;
+ if(v.origs.length)h+=`<div class="card"><h3>Local Originals</h3>${v.origs.slice().reverse().map(o=>`<div class="assetRow small"><span><b>${esc(o.title)}</b> <span class="dim">· ${o.genre} · ${svcR(o.reg).n} · ${ORIG_TIERS[o.tier].n}</span></span><span>${o.done?`Quality <b class="${o.q>=6.5?'g':'o'}">${o.q.toFixed(1)}</b>`:`<span class="o">In production · ${o.left} days</span>`}</span></div>`).join('')}</div>`;
  return h}
 let OD=null;
 function openOrig(k){OD={k,tier:0,genre:ORIG_GENRES[0],title:randShowTitle()};modalKind='orig';drawOrig()}
@@ -2153,7 +2161,6 @@ function xmarkSVG(L,size,wide){L=Object.assign({},DEF_LOGO,L);const W=wide?200:1
  const body=`<g shape-rendering="crispEdges">${x}</g>`+(L.layout==='only'?'':line(Sb,sTop,s2)+line(T,mTop,s1)+line(Tg,tTop,s3));
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${size}" height="${wide?Math.round(size/2):size}">${body}</svg>`}
 const GAME_LOGO={shape:'xmark',fill:'solid',bg:'#d9d9d9',bg2:'#a9a9a9',acc:'#ffffff',fg:'#ffffff',font:'pixel',effect:'shadow',sub:'UNIVERSAL',text:'MOVIE STUDIO HERO',upper:'1',tagline:'',layout:'text'};
-// ===================== PIXEL FACES FOR TALENT =====================
 const LOOKC=new Map(),FACEC=new Map();
 const cleanN=n=>String(n||'').replace(' (You)','');
 function lookFor(name){name=String(name||'');if(S&&(name.endsWith('(You)')||name===S.char.name))return S.char;
@@ -2163,10 +2170,8 @@ function faceURL(look){const k=JSON.stringify(look);let u=FACEC.get(k);if(u)retu
  g.drawImage(sprite(look,{}),0,0,20,18,0,0,60,54);u=c.toDataURL();if(FACEC.size>400)FACEC.clear();FACEC.set(k,u);return u}
 const talLook=d=>d.self?S.char:lookFor(d.n);
 const faceWrap=(d,html)=>`<span class="tl"><img class="face" src="${faceURL(talLook(d))}" alt=""><span>${html}</span></span>`;
-// ===================== STARRING YOURSELF =====================
 function selfActor(co){const roles=S.selfRoles||0,act=+clamp(.8+roles*.25+S.rep*.01,.8,3).toFixed(1),star=+clamp(.2+Math.log10(1+S.fans)/3+roles*.1,.2,2.6).toFixed(1);
  return{n:S.char.name+' (You)',self:1,star:co?+(star*.9).toFixed(1):star,act,spec:S.selfGenre||null,risk:.15,c:0,note:roles?`You – ${roles} previous role${roles>1?'s':''}. Free, and you improve with every role.`:'You – a screen debut! Free, and you improve with every role.'}}
-// ===================== SEQUELS: RETURNING TALENT & KEEP-EVERYTHING =====================
 function talentSave(ch){return{dirT:Object.assign({},ch.dir,{self:ch.dir.self||String(ch.dir.n).endsWith('(You)')?1:0}),leadT:Object.assign({},ch.lead),costarT:Object.assign({},ch.costar),
  lead:cleanN(ch.lead.n),costar:cleanN(ch.costar.n),selfLead:!!(ch.lead.self||ch.costar.self),dirSelf:String(ch.dir.n).endsWith('(You)')}}
 const ix=(arr,v)=>Math.max(0,arr.indexOf(v));
@@ -2186,14 +2191,13 @@ function keepSame(){const P=W.preset,cf=P.prevCfg;if(!cf)return;const tv=isTVW()
  if(tv){ch.fmt=P.fmt||TV_FORMATS[cf.fmt];let t=Math.min(cf.ttier,TV_TIERS.filter(x=>x.lv<=S.tv.lv).length-1);ch.ttier=t;ch.tier=t;ch.eps={n:ch.fmt.eps.includes(cf.eps)?cf.eps:ch.fmt.eps[0]};
   W.ch=ch;W.tal=addReturning(genTalentC(TV_TIERS[t].c*10*ch.fmt.cm*.6,t,true));
   ch.room=pk(TV_ROOM,cf.room);ch.sup=pk(SUPS,cf.sup);ch.loc=pk(LOCS,cf.loc,l=>!(l.max!=null&&t>l.max)&&!(l.min&&t<l.min));ch.vfx=pk(VFX,cf.vfx,v=>S.equip.vfx>=v.need);
-  ch.plat=pk(TV_PLATS,cf.plat,p=>!(p.own&&!own(p.own))&&!(p.minT!=null&&t<p.minT)&&!(p.maxT!=null&&t>p.maxT));ch.drop=pk(TV_DROPS,cf.drop,d=>!d.streamOnly||ch.plat.stream);ch.mkt=pk(MKT,cf.mkt)}
+  ch.plat=pk(TV_PLATS,cf.plat,p=>!(p.own&&!own(p.own))&&!(p.minT!=null&&t<p.minT)&&!(p.maxT!=null&&t>p.maxT)&&!(p.k==='glow'&&glowMerged()));ch.drop=pk(TV_DROPS,cf.drop,d=>!d.streamOnly||ch.plat.stream);ch.mkt=pk(MKT,cf.mkt)}
  else{let t=cf.tier;while(t>0&&TIERS[t].off>S.office)t--;ch.tier=t;W.ch=ch;W.tal=addReturning(genTalent(t));
   ch.script=pk(SCRIPTS,cf.script);ch.polish=pk(POLISH,cf.polish);ch.sup=pk(SUPS,cf.sup);ch.loc=pk(LOCS,cf.loc,l=>!(l.max!=null&&t>l.max)&&!(l.min&&t<l.min));ch.sched=pk(SCHED,cf.sched);ch.music=pk(MUSIC,cf.music);
   ch.vfx=pk(VFX,cf.vfx,v=>S.equip.vfx>=v.need);ch.mkt=pk(MKT,cf.mkt);ch.addons=(cf.addons||[]).slice();ch.dist=pk(DIST,cf.dist,d=>d.k!=='svc'||S.svc);ch.intl=(ch.dist.k==='stream'||ch.dist.k==='svc')?INTL[0]:pk(INTL,cf.intl);ch.win=WINDOWS[cf.win]||WINDOWS[0];ch.comp=W.comp[cf.win]||null}
  ch.dir=W.tal.dirs.find(x=>x.ret)||W.tal.dirs[0];ch.lead=W.tal.leads.find(x=>x.ret)||W.tal.leads[0];
  W.chem={};W.tal.costars.forEach((x,i)=>W.chem[i]=+r(-1,1.3).toFixed(2));const ci=W.tal.costars.findIndex(x=>x.ret&&!(x.self&&ch.lead.self));ch.costar=W.tal.costars[ci>=0?ci:0];if(ci>=0)W.chem[ci]=P.prevChem!=null?P.prevChem:.5;
  W.i=W.steps.findIndex(s=>s[0]==='title');toast('Same team and setup as last time – review and greenlight!','g');drawWizard()}
-// ===================== TEST SCREENING ROOM =====================
 let SC=null;
 const SCR_POS={script:["The story kept me guessing the whole way.","Loved the twists – didn't see that ending coming!","The dialogue was so sharp."],direction:["Beautifully paced, never boring.","Every scene felt confident.","The big set piece was incredible."],acting:["{lead} was incredible.","{lead} and {co} have amazing chemistry.","I'd watch {lead} in anything now."],craft:["Looks stunning on the big screen.","The music gave me chills.","The effects blew me away."],fit:["Exactly my kind of {kind}.","This is going to be huge with my friends.","Perfect for a night out."]};
 const SCR_NEG={script:["The plot lost me halfway through.","The ending felt rushed.","Some lines made the room groan."],direction:["The middle really dragged.","Felt about 20 minutes too long.","The tone was all over the place."],acting:["I didn't buy {lead} in the role.","{lead} and {co} had zero spark.","The supporting cast felt flat."],craft:["Some effects looked unfinished.","Hard to hear the dialogue at times.","It looked a bit cheap."],fit:["Not sure who this {kind} is for.","Not really my thing.","My kids got bored."]};
@@ -2279,6 +2283,7 @@ const ACH=[
  ['global','🌍','Global Footprint','Own 3 theme parks',()=>S.parks.length>=3,{m:5e7,rep:5}],
  ['billion','💎','Billionaire','Have $1B in the bank',()=>S.money>=1e9,{rep:5}],
  ['svc','📡','Streaming Pioneer','Launch your own streaming service',()=>!!S.svc,{rep:3}],
+ ['merger','🤝','Streaming Merger','Merge Glowbox into your own service',()=>glowMerged(),{rep:4}],
  ['svc10','📈','Ten Million Club','Reach 10M streaming subscribers',()=>svcTotalSubs()>=1e7,{m:5e7,rep:4}],
  ['svcglobal','🌐','Global Streamer','Launch your service in 6 regions',()=>S.svc&&Object.values(S.svc.regions).filter(r=>r.on).length>=6,{m:1e8,rep:5}],
  ['localhero','🎬','Local Hero','Release a local original series',()=>S.svc&&S.svc.origs.some(o=>o.done),{fans:10000}],
@@ -2559,7 +2564,7 @@ const TUT=[
  {t:'Scandals & Decisions',art:'emo:📰 ⚠️ 🛡️',b:()=>`<ul><li>Random crises – tabloid storms, leaks, strikes, lawsuits, merger offers – <b>pause the game</b> until you choose.</li><li>Choices cost money, time or reputation. Some are gambles.</li><li>Crisis Managers, Lawyers, Security, Craft Services and Production Insurance soften the blows.</li></ul>`},
  {t:'Grow Your Studio',art:'emo:🏢 📷 👥',b:()=>`<ul><li><b>Upgrades</b>: bigger HQs unlock bigger budgets; buy 13 kinds of equipment and 10 Studio Perks.</li><li><b>Staff</b>: hire writers, marketers, producers, TV execs and more.</li><li><b>Goals</b>: ${ACH.length} achievements that pay rewards when unlocked.</li></ul>`},
  {t:'Your TV Studio',art:'emo:📺 🎬 🔁',b:()=>`<ul><li>Once you reach the Strip-Mall Suite HQ, build a <b>TV studio</b> in the TV tab.</li><li>Choose a format, season length, platform and release strategy, then cast and order the series.</li><li>TV runs <b>alongside</b> your films. Hit shows get <b>renewed</b>.</li><li><b>Tie-ins</b> link films and shows both ways.</li></ul>`},
- {t:'Build an Empire',art:'emo:🎢 🛳️ 🌍',b:()=>`<ul><li><b>Theme parks</b> unlock after you've made <b>5 movies from different franchises</b>. Each park has <b>5 zones</b> you theme with your movie IPs and attractions.</li><li>Launch a <b>cruise line</b> with ${ROUTES.length} routes, and <b>buy or merge with rival studios</b> in the Empire tab.</li><li><b>Stream</b>: launch your own streaming service, pick its catalog, set prices and ad tiers, grow region by region, make local originals and fly out to visit your offices.</li><li><b>Map</b>: see your parks, ships, streaming markets and where you are.</li></ul><p class="g" style="margin-top:8px"><b>Ready? Press New Movie to make your first film!</b></p>`}];
+ {t:'Build an Empire',art:'emo:🎢 🛳️ 🌍',b:()=>`<ul><li><b>Theme parks</b> unlock after you've made <b>5 movies from different franchises</b>. Each park has <b>5 zones</b> you theme with your movie IPs and attractions.</li><li>Launch a <b>cruise line</b> with ${ROUTES.length} routes, and <b>buy or merge with rival studios</b> in the Empire tab.</li><li><b>Stream</b>: launch your own streaming service, pick its lineup, set prices and ad tiers, grow region by region, make local originals and fly out to visit your offices. Buy Glowbox to merge its subscribers in.</li><li><b>Map</b>: see your parks, ships, streaming markets and where you are.</li></ul><p class="g" style="margin-top:8px"><b>Ready? Press New Movie to make your first film!</b></p>`}];
 function openTutorial(start){tutI=start||0;modalKind='tut';drawTut()}
 function drawTut(){const p=TUT[tutI],last=tutI===TUT.length-1;let art='';
  if(p.art==='poster')art=posterSVG({title:'Your First Hit',genre:'Comedy',dist:'wide',rating:'Parental Guidance',lead:'Tess Valdane',costar:'Dax Moxley',dir:S.char.name},{tag:'Every legend has a beginning.'},90);
@@ -2594,7 +2599,8 @@ $('pane').addEventListener('click',e=>{if(!S)return;const mk=e.target.closest('[
   case'editlogo':openLogoEditor(false);break;
   case'editchar':openCharEditor(false);break;
   case'editpark':openParkEditor(id,0);break;
-  case'svclaunch':if(!S.svc&&S.office>=3&&S.money>=SVC_LAUNCH)askModal('Launch Your Streaming Service','Name your new streaming service.','Launch for '+fmt(SVC_LAUNCH),n=>{n=(n||'').trim().slice(0,24);if(!n||S.svc||!spend(SVC_LAUNCH))return;S.svc=newSvc(n);catEligible().slice().sort((x,y)=>appealOf(y)-appealOf(x)).forEach(f=>svcAdd(catKey(f)));syncSvcPlat();log(`${S.name} launches its own streaming service, ${n}, in North America!`,'y');toast(`${n} is live!`,'g');floatTxt('STREAMING!','#a78bfa');checkAch();render()},S.name.split(' ')[0]+'+');break;
+  case'svclaunch':if(!S.svc&&S.office>=3&&S.money>=SVC_LAUNCH)askModal('Launch Your Streaming Service','Name your new streaming service.','Launch for '+fmt(SVC_LAUNCH),n=>{n=(n||'').trim().slice(0,24);if(!n||S.svc||!spend(SVC_LAUNCH))return;S.svc=newSvc(n);catEligible().slice().sort((x,y)=>appealOf(y)-appealOf(x)).forEach(f=>svcAdd(catKey(f)));syncSvcPlat();log(`${S.name} launches its own streaming service, ${n}, in North America!`,'y');toast(`${n} is live!`,'g');floatTxt('STREAMING!','#a78bfa');checkAch();render();if(own('stream'))setTimeout(offerMerge,50)},S.name.split(' ')[0]+'+');break;
+  case'svcmerge':offerMerge();break;
   case'svcname':askModal('Rename Service','Enter a new name for your streaming service.','Rename',n=>{n=(n||'').trim().slice(0,24);if(n){S.svc.name=n;syncSvcPlat();log(`The streaming service rebrands as ${n}.`);render()}},S.svc.name);break;
   case'svclogo':openLogoEditor(false,'svc');break;
   case'svcprice':S.svc.price=+v;render();break;
@@ -2621,7 +2627,7 @@ $('pane').addEventListener('click',e=>{if(!S)return;const mk=e.target.closest('[
   case'office':{const nx=OFFICES[S.office+1];if(nx&&spend(nx.c)){S.office++;log(`${S.name} moves into ${nx.n}!`,'y');toast(`New HQ: ${nx.n}`,'g');floatTxt('NEW HQ!','#7cc4ff');checkAch();render()}break}
   case'tvbuild':if(!S.tv.lv&&S.office>=1&&spend(TVLV[1].c)){S.tv.lv=1;log(`${S.name} opens a TV studio: ${TVLV[1].n}!`,'y');toast('TV studio open!','g');floatTxt('ON AIR!','#a78bfa');checkAch();render()}break;
   case'tvup':{const nx=TVLV[S.tv.lv+1];if(nx&&spend(nx.c)){S.tv.lv++;log(`TV studio upgraded to ${nx.n}.`,'y');toast(`TV studio: ${nx.n}`,'g');render()}break}
-  case'buyco':{const C=COMPANIES.find(x=>x.k===k);if(!S.companies[k]&&spend(C.c)){S.companies[k]={lv:1};log(`${S.name} acquires ${C.n}!`,'y');toast(`Acquired ${C.n}`,'g');checkAch();render()}break}
+  case'buyco':{const C=COMPANIES.find(x=>x.k===k);if(!S.companies[k]&&spend(C.c)){S.companies[k]={lv:1};log(`${S.name} acquires ${C.n}!`,'y');toast(`Acquired ${C.n}`,'g');checkAch();render();if(k==='stream')offerMerge()}break}
   case'invest':{const C=COMPANIES.find(x=>x.k===k),o=S.companies[k];if(o&&o.lv<5&&spend(C.c*.6*o.lv)){o.lv++;log(`Invested in ${C.n} (Lv${o.lv}).`);render()}break}
   case'rivbuy':{const r=RIVAL_STUDIOS.find(x=>x.k===k);if(r&&!S.rivals[k]&&S.office>=r.off&&spend(rivalVal(r)*1.25)){absorbRival(k,'buy');render()}break}
   case'rivmerge':{const r=RIVAL_STUDIOS.find(x=>x.k===k);if(r&&!S.rivals[k]&&S.office>=r.off&&spend(rivalVal(r)*.45)){absorbRival(k,'merge');render()}break}
@@ -2660,8 +2666,9 @@ $('mbox').addEventListener('change',e=>{if(modalKind==='park'&&e.target.matches(
 $('mbox').addEventListener('click',e=>{
  if(modalKind==='awards'){const b=e.target.closest('[data-aw]');if(b)awClick(b.dataset.aw);return}
  if(modalKind==='orig'){origClick(e);return}
- if(modalKind==='svcpick'){slotPickClick(e);return}
  if(modalKind==='trip'){tripClick(e);return}
+ if(modalKind==='svcpick'){slotPickClick(e);return}
+ if(modalKind==='merge'){mergeClick(e);return}
  if(modalKind==='park'){const z=e.target.closest('[data-pz]');if(z){PE.z=+z.dataset.pz;const zz=S.parks.find(x=>x.id===PE.pid).zones[PE.z];PE.ride=zz?zz.ride:'coaster';PE.ip='';drawParkEditor();return}
   const pr=e.target.closest('[data-pr]');if(pr){PE.ride=pr.dataset.pr;drawParkEditor();return}
   const pa=e.target.closest('[data-pa]');if(pa)parkAction(pa.dataset.pa);return}
@@ -2682,7 +2689,7 @@ $('mbox').addEventListener('click',e=>{
   case'spinoff':if(!S.tvProd)spinOff(S.films,mid,true);break;
   case'movie':if(!S.prod)spinOff(S.shows,mid,false);break}});
 const edFirstActive=()=>(modalKind==='logo'||modalKind==='char')&&edFirst;
-document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!S)return;if(modalKind==='trip'){TR=null;closeModal();render();return}if(modalKind==='screen'){SC=null;$('mbox').classList.remove('awm');if(S.pending)showDecision();return}if(modalKind==='orig'){closeModal();return}if(modalKind==='tut'){endTutorial();return}if(modalKind==='poster'){posterBack();return}if(modalKind==='park'){parkAction('close');return}if(['wiz','film','show','logo','char','ask'].includes(modalKind)&&!edFirstActive())closeModal()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!S)return;if(modalKind==='trip'){TR=null;closeModal();render();return}if(modalKind==='screen'){SC=null;$('mbox').classList.remove('awm');if(S.pending)showDecision();return}if(modalKind==='orig'||modalKind==='svcpick'){closeModal();render();return}if(modalKind==='tut'){endTutorial();return}if(modalKind==='poster'){posterBack();return}if(modalKind==='park'){parkAction('close');return}if(['wiz','film','show','logo','char','ask'].includes(modalKind)&&!edFirstActive())closeModal()});
 
 // ===================== PIXEL SCENE =====================
 const cv=$('scene'),CW=320,CH=170;cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
@@ -2764,7 +2771,6 @@ function scene(){fr++;const o=S?S.office:0;
  R(204,82,26,3,'#8b5e34');R(204,82,26,1,'#a97441');R(205,85,24,7,'#6f4826');R(208,86,8,5,'#5e3d20');
  R(208,74,8,8,'#2a2a30');R(209,75,6,2,'#4a4a55');R(211,78,2,2,'#c0392b');R(219,78,3,4,'#f4f4f4');R(219,79,3,1,'#8b5e34');R(223,79,3,3,'#f6c94c');
  if((fr>>3)%4<2)R(220,75,1,2,'#ffffff88');
- R(181,61,14,21,'#6b4a2c');R(182,62,12,19,'#8a6440');R(183,63,10,17,'#bfe3ff');R(184,64,3,8,'#e9f6ff');R(189,70,2,6,'#d6eefc');R(183,79,10,1,'#9cc6e6');
  R(0,96,CW,74,FLOOR[0]);for(let y=96,row=0;y<CH;y+=8,row++){R(0,y,CW,1,FLOOR[1]);for(let x=(row%2)*20;x<CW;x+=40)R(x,y,1,8,FLOOR[1]);
   for(let g=0;g<14;g++){const gx=((g*53+row*31)%CW);R(gx,y+3+(g%3),6,1,shade(FLOOR[0],.93))}}
  R(0,96,CW,2,'#00000030');
@@ -2776,82 +2782,35 @@ function scene(){fr++;const o=S?S.office:0;
  const plant=(x,y)=>{R(x,y+10,9,9,'#a0522d');R(x+1,y+10,7,2,'#b8693e');R(x,y+18,9,1,'#6a3418');R(x+4,y,1,10,'#2e7d32');R(x+1,y+2,4,3,'#43a047');R(x+5,y+1,4,3,'#388e3c');R(x+2,y+6,3,2,'#66bb6a');R(x+5,y+5,3,3,'#43a047');R(x+3,y-2,3,2,'#4caf50')};
  plant(2,98);if(o>=2)plant(190,98);
  if(o>=2){R(178,112,9,8,'#9fd3f5');R(179,113,3,5,'#cfeaff');R(177,120,11,20,'#e8e8ea');R(186,120,2,20,'#c7c7cb');R(180,124,2,2,'#3d8bd6');R(184,124,2,2,'#e2553f')}
- // ---------- daily routine: staff arrive in the morning, go home at dusk; you sleep in the office ----------
- const ph=(fr%4800)/4800,DOORX=-16,COF=[224,76],MECOF=[210,76],MIR=[197,76],BED=[200,124];
- const seg=(pts,t)=>{if(t<=pts[0][2])return[pts[0][0],pts[0][1],0];for(let k=1;k<pts.length;k++){const A=pts[k-1],B=pts[k];if(t<=B[2]){const u=(t-A[2])/Math.max(1e-6,B[2]-A[2]);return[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,(A[0]!==B[0]||A[1]!==B[1])?1:0]}}const Z=pts[pts.length-1];return[Z[0],Z[1],0]};
- const wf=()=>[0,1,0,2][(fr>>3)%4];
- const bubble=(x,y,txt)=>{cx.font='bold 5px "Segoe UI",Arial,sans-serif';const w=Math.ceil(cx.measureText(txt).width)+6;R(x,y-8,w,9,'#ffffff');R(x+2,y+1,2,2,'#ffffff');R(x,y-8,w,1,'#dfe6f2');cx.fillStyle='#1d1622';cx.fillText(txt,x+3,y-1.5)};
- function staffAt(i,dx,dy){const rowY=dy===114?84:112,sx=dx+4,a0=.035+i*.009,l0=.555+i*.007,cof=i%3===1;
-  if(ph<a0||ph>=l0+.024)return{m:'away'};
-  if(ph>=l0){const p=seg([[sx,rowY,l0],[DOORX,rowY,l0+.024]],ph);return{m:'walk',x:p[0],y:p[1],mv:p[2]}}
-  const pts=cof?[[DOORX,rowY,a0],[COF[0],COF[1],a0+.022],[COF[0],COF[1],a0+.036],[sx,rowY,a0+.058]]:[[DOORX,rowY,a0],[sx,rowY,a0+.026]];
-  const end=pts[pts.length-1][2];if(ph>=end)return{m:'seat',coffee:cof&&ph<.3};
-  const p=seg(pts,ph);return{m:'walk',x:p[0],y:p[1],mv:p[2],coffee:cof&&ph>=a0+.028,brew:cof&&ph>=a0+.022&&ph<a0+.036}}
- // daybed (doubles as a couch during the day)
- const sleeping=S&&(ph<.03||ph>=.66);
- R(186,150,40,3,'#4a2f18');R(186,153,40,9,'#6f4826');R(187,154,38,1,'#8b5e34');R(187,162,2,5,'#3e2a18');R(223,162,2,5,'#3e2a18');
- R(186,143,3,12,'#5a3a22');R(223,145,3,10,'#5a3a22');R(189,147,34,6,sleeping?'#e8ecf4':'#7a3a4a');R(189,147,34,1,sleeping?'#ffffff':'#9a4a5a');
- R(190,143,10,5,sleeping?'#ffffff':'#c0606e');R(191,143,8,1,'#ffffff');
- const cap=Math.min(8,OFFICES[o].cap),n=S?Math.min(staffCount(),cap):0,walkers=[];
- for(let i=0;i<cap;i++){const col=i%4,row=i>>2,dx=14+col*42,dy=row?142:114,st=i<n?staffAt(i,dx,dy):{m:'none'},seated=st.m==='seat';
+ const cap=Math.min(8,OFFICES[o].cap),n=S?Math.min(staffCount(),cap):0;
+ for(let i=0;i<cap;i++){const col=i%4,row=i>>2,dx=14+col*42,dy=row?142:114;
   R(dx+4,dy-15,14,13,'#2b2f3d');R(dx+5,dy-14,12,1,'#3d4357');
-  if(seated)drawPerson(dx+4,dy-21,st.coffee?Object.assign({},LOOKS[i],{held:'coffee'}):LOOKS[i],{seated:1,blink:(fr+i*41)%200<6,arm:((fr>>3)+i)%2,talk:(fr+i*90)%600<60});
-  if(st.m==='walk')walkers.push([st,i]);
+  if(i<n)drawPerson(dx+4,dy-21,LOOKS[i],{seated:1,blink:(fr+i*41)%200<6,arm:((fr>>3)+i)%2,talk:(fr+i*90)%600<60});
   R(dx,dy,34,3,'#8b5e34');R(dx,dy,34,1,'#a97441');R(dx+1,dy+3,32,6,'#6f4826');R(dx+2,dy+4,12,4,'#5e3d20');R(dx+7,dy+5,2,1,'#c9a06a');R(dx+1,dy+9,2,6,'#4a2f18');R(dx+31,dy+9,2,6,'#4a2f18');
-  R(dx+20,dy-11,13,10,'#141414');R(dx+21,dy-10,11,8,seated?'#1d3b5a':'#0c0c0c');R(dx+25,dy-1,3,1,'#333');
-  if(seated){for(let k=0;k<3;k++)R(dx+22,dy-9+k*2,2+(((fr>>4)+k+i)%8),1,['#5ad1ff','#f6c94c','#7ee08a'][k]);R(dx+2,dy-3,3,3,'#e8e8e8');R(dx+14,dy-2,5,2,'#d8d8d8');R(dx+14,dy-3,4,1,'#f4f4f4')}
-  else if(i<n){R(dx+3,dy-2,6,2,'#c9b48a');R(dx+22,dy-3,1,1,(fr>>5)%2?'#ffb020':'#5a3a10')}
+  R(dx+20,dy-11,13,10,'#141414');R(dx+21,dy-10,11,8,i<n?'#1d3b5a':'#0c0c0c');R(dx+25,dy-1,3,1,'#333');
+  if(i<n){for(let k=0;k<3;k++)R(dx+22,dy-9+k*2,2+(((fr>>4)+k+i)%8),1,['#5ad1ff','#f6c94c','#7ee08a'][k]);R(dx+2,dy-3,3,3,'#e8e8e8');R(dx+14,dy-2,5,2,'#d8d8d8');R(dx+14,dy-3,4,1,'#f4f4f4')}
   else{R(dx+3,dy-2,6,2,'#c9b48a')}}
- walkers.forEach(([st,i])=>{const L=st.coffee?Object.assign({},LOOKS[i],{held:'coffee'}):LOOKS[i];drawPerson(st.x,st.y,L,{walk:st.mv?wf():0,blink:(fr+i*30)%200<6});
-  if(st.brew){bubble(st.x+12,st.y-8,'Brewing…');R(214,71-((fr>>3)%4),1,2,'#ffffffaa');R(217,70-((fr>>2)%4),1,2,'#ffffff88')}
-  else if(!st.mv&&!st.brew&&ph<.3&&st.x>150)bubble(st.x+12,st.y-8,'Morning!')});
- let ME=S?S.char:DEF_CHAR;if(S&&ph>=.095&&ph<.2)ME=Object.assign({},S.char,{held:'coffee'});
- const crewHome=ph>=.6||ph<.1;
- // where you are right now
- const meNormal=()=>{if(S&&S.prod){const p=S.prod;return p.selfLead?[250,112]:[244,142]}const t=(Math.sin(fr/180)+1)/2;return[20+t*150,140]};
- let meMode='normal',mePos=null,meMv=0;
- if(S){if(sleeping)meMode='sleep';
-  else if(ph<.05){meMode='wake';mePos=BED}
-  else if(ph<.065){const p=seg([[BED[0],BED[1],.05],[MIR[0],MIR[1],.065]],ph);mePos=p;meMv=p[2];meMode='walk'}
-  else if(ph<.085){meMode='ready';mePos=MIR}
-  else if(ph<.095){const p=seg([[MIR[0],MIR[1],.085],[MECOF[0],MECOF[1],.095]],ph);mePos=p;meMv=p[2];meMode='walk'}
-  else if(ph<.11){meMode='coffee';mePos=MECOF}
-  else if(ph<.122){const nn=meNormal(),p=seg([[MECOF[0],MECOF[1],.11],[nn[0],nn[1],.122]],ph);mePos=p;meMv=p[2];meMode='walk'}
-  else if(ph>=.6&&ph<.63){const nn=meNormal(),p=seg([[nn[0],nn[1],.6],[BED[0],BED[1],.63]],ph);mePos=p;meMv=p[2];meMode='walk'}
-  else if(ph>=.63){meMode='bedtime';mePos=BED}}
- if(S&&S.prod){const p=S.prod,green=GENRES[p.genre].vfx,onSet=!crewHome;
+ const ME=S?S.char:DEF_CHAR;
+ if(S&&S.prod){const p=S.prod,green=GENRES[p.genre].vfx;
   if(green){R(232,92,78,50,'#2fae4a');R(232,92,78,2,'#279a40');for(let x=236;x<308;x+=12)R(x,96,1,44,'#33b850')}
   else{R(234,92,74,46,'#4a3f5e');R(234,92,74,2,'#5a4f70');R(250,100,18,14,'#2a2440');R(251,101,16,12,'#7cc4ff55');R(282,104,16,26,'#5a3a2a');R(283,105,14,24,'#6a4632')}
-  if(onSet){cx.fillStyle='rgba(255,240,180,0.13)';cx.beginPath();cx.moveTo(300,100);cx.lineTo(236,150);cx.lineTo(284,150);cx.closePath();cx.fill()}
-  R(305,100,1,44,'#333');R(301,144,9,2,'#333');R(299,95,9,7,'#222');R(299,97,2,3,onSet?'#fff6c8':'#44443a');
+  cx.fillStyle='rgba(255,240,180,0.13)';cx.beginPath();cx.moveTo(300,100);cx.lineTo(236,150);cx.lineTo(284,150);cx.closePath();cx.fill();
+  R(305,100,1,44,'#333');R(301,144,9,2,'#333');R(299,95,9,7,'#222');R(299,97,2,3,'#fff6c8');
   for(let i=0;i<40;i++)R(212+i*2,152+Math.round(Math.sin(i/3)*1.5),2,1,'#1a1a1a');
-  if(onSet){const acting=p.selfLead&&meMode==='normal';
-   if(!p.selfLead||acting)drawPerson(250,112,acting?ME:CREW[1],{talk:1,blink:fr%160<6});
-   if(p.tier>=2)drawPerson(266,114,CREW[3],{blink:(fr+50)%170<6});
-   drawPerson(284,118,CREW[2],{});line(295,135,268,103,'#8a8a8a');R(265,100,6,4,'#555');R(266,101,4,2,'#777');
-   drawPerson(194,118,CREW[0],{})}
-  camera(212,118);if(!onSet){R(209,116,20,12,'#2a2f3d');R(209,116,20,1,'#3d4357')}
+  drawPerson(250,112,p.selfLead?ME:CREW[1],{talk:1,blink:fr%160<6});
+  if(p.tier>=2)drawPerson(266,114,CREW[3],{blink:(fr+50)%170<6});
+  drawPerson(284,118,CREW[2],{});line(295,135,268,103,'#8a8a8a');R(265,100,6,4,'#555');R(266,101,4,2,'#777');
+  drawPerson(194,118,CREW[0],{});camera(212,118);
   R(226,150,12,2,'#8b5e34');R(226,140,12,5,'#1c1c1c');R(227,145,1,8,'#5e3d20');R(237,145,1,8,'#5e3d20');
-  if(onSet){if(!p.selfLead){if(meMode==='normal')drawPerson(244,142,ME,{talk:(fr%240)<80,blink:fr%200<6})}
-   else if(!p.dirSelf)drawPerson(244,142,lookFor(p.dir),{talk:(fr%240)<80,blink:fr%200<6});
-   else{R(229,137,6,4,'#e2553f');R(228,138,1,2,'#333');R(235,136,1,6,'#e2553f')}
-   if(fr%300<36){const up=fr%300<18;R(260,126,8,5,'#111');for(let i=0;i<8;i+=3)R(260+i,126,1,5,'#fff');R(260,up?121:125,8,2,'#eee')}
-   cx.fillStyle=(fr>>5)%2?'#ff4040':'#661818';cx.beginPath();cx.arc(196,101,2,0,7);cx.fill();cx.fillStyle='#ffffff';cx.font='bold 6px "Segoe UI",Arial,sans-serif';cx.fillText('REC',200,103)}}
+  if(!p.selfLead)drawPerson(244,142,ME,{talk:(fr%240)<80,blink:fr%200<6});
+  else if(!p.dirSelf)drawPerson(244,142,lookFor(p.dir),{talk:(fr%240)<80,blink:fr%200<6});
+  else{R(229,137,6,4,'#e2553f');R(228,138,1,2,'#333');R(235,136,1,6,'#e2553f')}
+  if(fr%300<36){const up=fr%300<18;R(260,126,8,5,'#111');for(let i=0;i<8;i+=3)R(260+i,126,1,5,'#fff');R(260,up?121:125,8,2,'#eee')}
+  cx.fillStyle=(fr>>5)%2?'#ff4040':'#661818';cx.beginPath();cx.arc(196,101,2,0,7);cx.fill();cx.fillStyle='#ffffff';cx.font='bold 6px "Segoe UI",Arial,sans-serif';cx.fillText('REC',200,103)}
  else{R(270,130,16,13,'#7a5a3a');R(270,130,16,1,'#93704a');R(270,136,16,1,'#5e4428');R(286,124,14,19,'#6b4d30');R(286,124,14,1,'#86633e');R(288,126,10,2,'#d8c08a');
   R(300,104,1,40,'#333');R(296,99,9,6,'#222');R(244,140,10,10,'#3a3a44');R(245,141,8,8,'#555560');R(248,144,2,2,'#222');
   cx.fillStyle='#ffffff40';cx.font='bold 8px "Segoe UI",Arial,sans-serif';cx.fillText('STAGE 1',236,122);
-  if(S&&meMode==='normal'){const t=(Math.sin(fr/180)+1)/2,px=20+t*150,mv=Math.abs(Math.cos(fr/180))>.15;drawPerson(px,140,ME,{walk:mv?wf():0,blink:fr%200<6})}}
- // you: sleeping, waking, getting ready, coffee, heading to bed
- if(S&&meMode==='sleep'){cx.save();cx.translate(189,158);cx.rotate(-Math.PI/2);cx.drawImage(sprite(Object.assign({},S.char,{held:'none',head:'none',eyew:'none',extra:'none'}),{blink:1}),0,0);cx.restore();
-  R(201,142,24,13,'#3d5aa8');R(201,142,24,1,'#5a7ad0');for(let k=0;k<4;k++)R(204+k*5,146,2,1,'#2c4488');R(201,154,24,1,'#2c4488');R(201,142,1,13,'#5a7ad0');
-  const zt=(fr>>4)%3;cx.fillStyle='#e6ecff';cx.font='bold 5px "Segoe UI",Arial,sans-serif';cx.font='bold 7px "Segoe UI",Arial,sans-serif';cx.fillText('z',194,138-zt*2);if(zt>0)cx.fillText('z',199,132-zt*2);if(zt>1)cx.fillText('Z',205,125-zt);
-  cx.fillStyle='rgba(255,210,140,0.10)';cx.beginPath();cx.arc(230,138,10,0,7);cx.fill();R(228,138,4,6,'#c9a227');R(229,136,2,2,'#fff3c4')}
- else if(S&&mePos){const L=meMode==='ready'?Object.assign({},ME,{held:'none'}):ME;
-  drawPerson(mePos[0],mePos[1],L,{walk:meMv?wf():0,arm:(meMode==='wake'||meMode==='ready')?((fr>>3)%2):0,talk:meMode==='coffee'&&(fr>>4)%3===0,blink:meMode==='bedtime'?(fr>>5)%2:fr%200<6});
-  if(meMode==='wake')bubble(mePos[0]+12,mePos[1]-8,ph<.04?'*yawn*':'Good morning!');
-  if(meMode==='ready'){bubble(mePos[0]+12,mePos[1]-8,ph<.075?'Brushing teeth…':'Looking good!');if((fr>>3)%3===0){R(mePos[0]-2,mePos[1]+2,1,1,'#ffffff');R(mePos[0]+15,mePos[1]-1,1,1,'#ffffff')}}
-  if(meMode==='coffee'){bubble(mePos[0]+12,mePos[1]-8,'Coffee time!');R(214,71-((fr>>3)%4),1,2,'#ffffffaa');R(212,70-((fr>>2)%4),1,2,'#ffffff88')}
-  if(meMode==='bedtime')bubble(mePos[0]+12,mePos[1]-8,'Night, everyone…')}
+  if(S){const t=(Math.sin(fr/180)+1)/2,px=20+t*150,mv=Math.abs(Math.cos(fr/180))>.15;drawPerson(px,140,ME,{walk:mv?[0,1,0,2][(fr>>3)%4]:0,blink:fr%200<6})}}
  if(S&&S.pending&&(fr>>4)%2){R(0,0,CW,3,'#ff5c6c');R(0,CH-3,CW,3,'#ff5c6c')}
  if(night){cx.fillStyle='rgba(10,14,40,0.18)';cx.fillRect(0,0,CW,CH)}
  if(!scene.vg){const g=cx.createRadialGradient(CW/2,CH/2,CH*.45,CW/2,CH/2,CW*.62);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,10,0.38)');scene.vg=g}cx.fillStyle=scene.vg;cx.fillRect(0,0,CW,CH);
@@ -2904,7 +2863,7 @@ function titleScreen(){modalKind='title';gameLogoImg($('signLogo'),100,false);$(
  gameLogoImg($('tsLogo'),560,true);$('startBtn').addEventListener('click',go);$('studioName').addEventListener('keydown',e=>{if(e.key==='Enter')go()});setTimeout(()=>$('studioName').focus(),50)}
 let acc=0,started=false,timers=false;
 function start(){if(started)return;started=true;acc=0;refreshLogo();render();
- if(S.pending)showDecision();else if(!S.tutSeen)openTutorial(0);
+ if(S.pending)showDecision();else if(!S.tutSeen)openTutorial(0);else setTimeout(offerMerge,400);
  if(timers)return;timers=true;
  setInterval(()=>{if(!S)return;acc+=S.speed*.25;let n=0;while(acc>=1&&n<8){acc-=1;n++;tickDay()}if(S.speed===0)acc=0},250);setInterval(save,5000)}
 try{let d=JSON.parse(localStorage.getItem(KEY)||'null');
