@@ -97,6 +97,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#ffffff08}
 .mbox{background:var(--panel);border:3px solid var(--edge);box-shadow:inset 0 0 0 2px var(--line),0 30px 80px #000c;border-radius:12px;max-width:960px;width:100%;max-height:94vh;overflow:auto;padding:20px}
 .mbox h2{font-size:22px;margin-bottom:4px}
 .hidden{display:none!important}
+.modal.cine{backdrop-filter:none;-webkit-backdrop-filter:none;background:#000000e6}
 .wz{display:grid;grid-template-columns:1fr 250px;gap:16px}
 .stepper{display:flex;gap:3px;margin:6px 0 14px;flex-wrap:wrap}
 .stepper i{height:6px;flex:1;min-width:8px;background:var(--panel3);border:1px solid var(--edge)}
@@ -111,6 +112,12 @@ tr.click{cursor:pointer}tr.click:hover td{background:#ffffff08}
 .opt .oc{display:block;margin-top:6px;color:var(--gold);font-weight:600}
 .opt .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
 .tl{display:flex;gap:10px;align-items:flex-start}
+.cols>*,.cols2>*,.wz>*,.editor>*,.fd>*,.grid>*{min-width:0}.kv>span{min-width:0;overflow-wrap:anywhere}.card{min-width:0}
+.chead{cursor:pointer;user-select:none}.chead h3,.card>h3.chead{cursor:pointer}.chev{margin-left:auto;font-size:12px;color:var(--dim);transition:transform .15s;padding-left:6px}
+.card.collapsed>*:not(.chead){display:none!important}.card.collapsed>.chead,.card.collapsed>h3.chead{margin-bottom:0}.card.collapsed .chev{transform:rotate(-90deg)}
+.card table td:first-child{min-width:130px}
+.ctool{display:flex;gap:6px;justify-content:flex-end;margin:-4px 0 8px}
+@media(max-width:760px){table{font-size:12px}th,td{padding:6px 4px}.tab{padding:9px 11px}}
 img.face{width:48px;height:43px;flex:none;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid var(--edge);border-radius:6px;background:radial-gradient(circle at 50% 40%,#2a5bd7,#0a1a48 75%)}
 .ts .glogo svg{width:min(560px,92%);height:auto;filter:drop-shadow(0 6px 0 #000)}
 .ts .glogo img{width:min(560px,92%);height:auto;display:block;image-rendering:auto}
@@ -587,8 +594,11 @@ const SR_NOTES=['Sitcom veteran','Prestige TV auteur','Former staff writer','Net
 const LEAD_NOTES=['Action hero','Comedy darling','Method actor','Former child star','Social media sensation','Stage veteran','Rising heartthrob','Indie darling','Box-office draw','Comeback kid'];
 const TW={a:['Midnight','Crimson','Last','Silent','Electric','Broken','Golden','Savage','Hidden','Neon','Frozen','Wild','Lonely','Infinite','Rogue','Velvet','Burning','Lucky','Final','Phantom','Hollow','Paper','Scarlet','Distant','Restless'],
  n:['Highway','Protocol','Summer','Kingdom','Heist','Echo','Horizon','Diner','Orbit','Paradise','Frequency','Badge','Lullaby','Saloon','Comet','Basement','Waltz','Cartel','Garden','Signal','Mirage','Dynasty','Prom','Reckoning','Lighthouse','Carousel','Undertow','Monarch']};
-const randTitle=()=>{const a=pick(TW.a),n=pick(TW.n);return pick([`${a} ${n}`,`The ${a} ${n}`,`${n} of the ${a}`,`A ${a} ${n}`])};
-const randShowTitle=()=>pick([randTitle(),`${pick(TW.n)} Street`,`The ${pick(TW.n)}s`,`${pick(TW.a)} County`,`${pick(TW.n)} & Co.`,`Inside ${pick(TW.n)}`]);
+TW.a.push('Crystal','Iron','Silver','Wicked','Forgotten','Shattered','Midsummer','Electric','Secret','Endless','Neon','Savage','Quiet','Fearless','Haunted','Royal','Copper','Feral','Sapphire','Thunder','Tiny','Big','Lost','Brave','Sudden','Blue','Northern','Dark','Bright','Second');
+ TW.n.push('Empire','Tide','Run','Heart','Code','Harbor','Island','Witness','Crown','Rebellion','Frontier','Melody','Storm','Mission','Legacy','Kingdom','Garden','Express','Detective','Station','Galaxy','Dragon','Summit','Circus','Detour','Hotel','Vendetta','Voyage','Promise','Rooftop');
+ const PLACES=['Paris','Tokyo','Brooklyn','Malibu','Vegas','Rome','Havana','Mars','Alaska','Monaco','Seoul','the Valley','Sunset Boulevard','Nowhere','Main Street'];
+ const randTitle=()=>{const a=pick(TW.a),n=pick(TW.n),a2=pick(TW.a);return pick([`${a} ${n}`,`The ${a} ${n}`,`${n} of the ${a}`,`A ${a} ${n}`,`${n} in ${pick(PLACES)}`,`Return to ${n}`,`Beyond the ${n}`,`Operation ${n}`,`${a} Hearts`,`Last Night at the ${n}`,`${pick(FN.f.concat(FN.m))}'s ${n}`,`The ${n} Job`,`${a} & ${a2}`,`Escape from ${pick(PLACES)}`,`${n}`,`The ${n} Diaries`,`Under the ${a} Sky`,`Tales from the ${n}`])};
+const randShowTitle=()=>pick([randTitle(),`${pick(TW.n)} Street`,`The ${pick(TW.n)}s`,`${pick(TW.a)} County`,`${pick(TW.n)} & Co.`,`Inside ${pick(TW.n)}`,`${pick(PLACES)} Nights`,`The ${pick(TW.n)} Files`,`${pick(TW.n)} High`,`Welcome to ${pick(PLACES)}`,`${pick(TW.a)} Hospital`,`${pick(FN.f.concat(FN.m))} & ${pick(FN.f.concat(FN.m))}`,`Precinct ${ri(9,99)}`,`The ${pick(TW.a)} Hour`,`${pick(TW.n)} Academy`]);
 const TAGS=['Some secrets refuse to stay buried.','One summer changed everything.','The rules were made to be broken.','Every legend has a beginning.','Nobody saw this coming.','Love is the wildest ride of all.','The truth is out there – somewhere.','Run.','Home is where the heart breaks.','This time, it\'s personal.','Fortune favours the bold.','The night is just getting started.'];
 // ----- film reviews -----
 const OUTLETS=['The LA Reel','Silver Screen Weekly','Boxtrack','Celluloid Courier','Marquee Daily','Frame & Focus','Pacific Picture Post','The Dailies','Reel Talk Review','Klieg Light'];
@@ -1060,7 +1070,27 @@ const POSTER_PRESETS=[
  ['Space Epic',{bgs:'gradient',c1:'#0a0f2c',c2:'#1b6ca8',acc:'#7cc4ff',txt:'#ffffff',font:'wide',fx:'glow',art:'starfield',pos:'top',frame:'none'}],
  ['Family',{bgs:'gradient',c1:'#38bdf8',c2:'#f6c94c',acc:'#f97316',txt:'#ffffff',font:'round',fx:'outline',art:'sunset',pos:'top',frame:'none'}],
  ['Horror',{bgs:'vignette',c1:'#4a0d12',c2:'#050505',acc:'#e5e7eb',txt:'#ff3b3b',font:'cond',fx:'glow',art:'moonlit',pos:'bottom',frame:'none'}],
- ['Art Deco',{bgs:'rays',c1:'#111111',c2:'#2a2412',acc:'#d8b45a',txt:'#d8b45a',font:'elegant',fx:'none',art:'spotlights',pos:'center',frame:'deco'}]];
+ ['Art Deco',{bgs:'rays',c1:'#111111',c2:'#2a2412',acc:'#d8b45a',txt:'#d8b45a',font:'elegant',fx:'none',art:'spotlights',pos:'center',frame:'deco'}],
+ ['Summer Smash',{bgs:'rays',c1:'#facc15',c2:'#f97316',acc:'#ffffff',txt:'#ffffff',font:'cond',fx:'outline',art:'sunset',pos:'bottom',frame:'none'}],
+ ['Midnight Thriller',{bgs:'vignette',c1:'#1e293b',c2:'#020617',acc:'#ef4444',txt:'#ffffff',font:'wide',fx:'shadow',art:'skyline',pos:'bottom',frame:'thin'}],
+ ['Pastel Rom-Com',{bgs:'gradient',c1:'#fbcfe8',c2:'#a5b4fc',acc:'#be185d',txt:'#ffffff',font:'round',fx:'outline',art:'duo',pos:'top',frame:'none'}],
+ ['Western Dust',{bgs:'solid',c1:'#d97706',c2:'#78350f',acc:'#fde68a',txt:'#3e2412',font:'slab',fx:'none',art:'sunset',pos:'bottom',frame:'double'}],
+ ['Cosmic Odyssey',{bgs:'vignette',c1:'#312e81',c2:'#020617',acc:'#c4b5fd',txt:'#ffffff',font:'futur',fx:'glow',art:'starfield',pos:'center',frame:'none'}],
+ ['Fantasy Quest',{bgs:'gradient',c1:'#065f46',c2:'#0f172a',acc:'#fbbf24',txt:'#fef3c7',font:'gothic',fx:'shadow',art:'mountains',pos:'top',frame:'deco'}],
+ ['Creature Feature',{bgs:'split',c1:'#14532d',c2:'#020617',acc:'#84cc16',txt:'#d9f99d',font:'stencil',fx:'glow',art:'moonlit',pos:'bottom',frame:'none'}],
+ ['Festival Darling',{bgs:'solid',c1:'#fef3c7',c2:'#fde68a',acc:'#7c2d12',txt:'#7c2d12',font:'elegant',fx:'none',art:'emblem',icon:'star',pos:'center',frame:'double'}],
+ ['Ocean Epic',{bgs:'gradient',c1:'#0ea5e9',c2:'#0c4a6e',acc:'#e0f2fe',txt:'#ffffff',font:'wide',fx:'shadow',art:'waves',pos:'top',frame:'none'}],
+ ['Neon Nights',{bgs:'solid',c1:'#0b0b14',c2:'#1a0b2e',acc:'#ff3ea5',txt:'#38f2ff',font:'futur',fx:'glow',art:'skyline',pos:'center',frame:'thin'}],
+ ['War Drama',{bgs:'vignette',c1:'#4d5639',c2:'#1b1e14',acc:'#e5e7eb',txt:'#f5f5f4',font:'stencil',fx:'shadow',art:'hero',pos:'bottom',frame:'none'}],
+ ['Musical Lights',{bgs:'rays',c1:'#7c3aed',c2:'#1e1b4b',acc:'#fde047',txt:'#ffffff',font:'script',fx:'glow',art:'spotlights',icon:'note',pos:'center',frame:'deco'}],
+ ['Retro Drive-In',{bgs:'split',c1:'#e2553f',c2:'#1e3a8a',acc:'#fff3c4',txt:'#fff3c4',font:'script',fx:'outline',art:'sunset',pos:'top',frame:'thin'}],
+ ['Minimalist',{bgs:'solid',c1:'#ffffff',c2:'#e5e7eb',acc:'#111111',txt:'#111111',font:'sans',fx:'none',art:'emblem',pos:'center',frame:'none'}],
+ ['Superhero Saga',{bgs:'rays',c1:'#1f4bb0',c2:'#991b1b',acc:'#facc15',txt:'#ffffff',font:'cond',fx:'outline',art:'hero',pos:'bottom',frame:'none'}],
+ ['Crime Pulp',{bgs:'gradient',c1:'#fde047',c2:'#b91c1c',acc:'#111111',txt:'#111111',font:'slab',fx:'shadow',art:'skyline',pos:'top',frame:'thin'}],
+ ['True Story',{bgs:'solid',c1:'#1c2326',c2:'#111111',acc:'#f6c94c',txt:'#ffffff',font:'mono',fx:'none',art:'emblem',icon:'camera',pos:'bottom',frame:'thin'}],
+ ['Holiday Magic',{bgs:'gradient',c1:'#b91c1c',c2:'#14532d',acc:'#fef3c7',txt:'#ffffff',font:'round',fx:'glow',art:'mountains',pos:'top',frame:'double'}],
+ ['Disaster Event',{bgs:'vignette',c1:'#7b3f00',c2:'#111111',acc:'#f97316',txt:'#ffffff',font:'cond',fx:'outline',art:'sunset',pos:'bottom',frame:'none'}],
+ ['Sports Glory',{bgs:'rays',c1:'#1e8449',c2:'#0b3d1f',acc:'#f4d03f',txt:'#ffffff',font:'wide',fx:'outline',art:'hero',pos:'bottom',frame:'thin'}]];
 const RATE_SHORT={'All Ages':'AA','Parental Guidance':'PG','Teen 13+':'13+','Mature 17+':'17+'};
 function defPoster(genre,dist,tag){const c=(GENRES[genre]||GENRES.Drama).col;return{sub:'',tag:tag||pick(TAGS),rel:dist==='stream'?'STREAMING SOON':dist==='tv'?'NEW SERIES':'ONLY IN CINEMAS',art:GENRE_ART[genre]||'emblem',icon:GENRE_ICON[genre]||'star',bgs:'gradient',c1:c[0],c2:c[1],acc:'#f6c94c',txt:'#ffffff',font:'cond',fx:'shadow',pos:'bottom',upper:'1',credits:'1',logo:'1',badge:'1',quote:'1',frame:'none'}}
 function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -1215,7 +1245,7 @@ function genTalentC(c,t,tv){const d=agentDisc();
  const mk=()=>{const star=+r(.4,2.4+t*.1).toFixed(1),act=+r(.6,3).toFixed(1);return{n:person(),star,act,spec:pick(GK),risk:+r(0,1).toFixed(2),c:Math.round(c*(.02+.05*star+.02*act)*d),note:pick(LEAD_NOTES)}};
  const leads=[{n:person(),star:.2,act:+r(.6,1.6).toFixed(1),spec:pick(GK),risk:.1,c:Math.round(c*.01*d),note:'Unknown newcomer'}];for(let i=0;i<5;i++)leads.push(mk());
  const costars=[{n:person(),star:.2,act:+r(.5,1.5).toFixed(1),spec:pick(GK),risk:.1,c:Math.round(c*.006*d),note:'Unknown newcomer'}];for(let i=0;i<4;i++){const x=mk();x.c=Math.round(x.c*.6);costars.push(x)}
- leads.push(selfActor(false));costars.push(selfActor(true));
+ const ss=superFor(c,t,tv);ss[0].forEach(x=>leads.push(x));ss[1].forEach(x=>costars.push(x));leads.push(selfActor(false));costars.push(selfActor(true));
  return{dirs,leads,costars}}
 const genTalent=t=>genTalentC(TIERS[t].c,t,false);
 function genComp(){return WINDOWS.map(w=>{const cr=w.crowd==null?1:w.crowd;if(!chance(.45*cr+.1*(cr>0)))return null;return{rival:pick(activeRivals()),title:randTitle(),genre:pick(GK),aud:pick(AUD),str:ri(1,3)}})}
@@ -1279,8 +1309,8 @@ function buildOpts(k,ch){const c=wizBase(ch),G=ch.genre?GENRES[ch.genre]:null,tv
  case'script':return SCRIPTS.map(s=>O(s.n,s.d,s,0,ch.script===s,c*s.f*(s.pub&&own('publish')?.5:1),(s.buzz>1?tag('+Buzz','g'):'')+(s.award?tag('Awards','y'):'')+(s.risk?tag('Legal risk','r'):'')+(s.writers?tag(`${sv('writer')} staff writers`):'')+(s.pub&&own('publish')?tag('Publisher discount','g'):'')));
  case'polish':return POLISH.map(s=>O(s.n,s.d+(s.days?`<br><span class="dim">+${s.days} days</span>`:''),s,0,ch.polish===s,c*s.f,s.chem?tag('+Chemistry','g'):''));
  case'dir':return W.tal.dirs.map(d=>O(d.n,faceWrap(d,`${d.note}<br>Skill ${stars(d.sk)} <span class="dim">(${(+d.sk).toFixed(1)})</span>${d.spec?`<br>Specialty: ${d.spec}`:''}<br>Ego: ${d.ego>.7?'<span class="r">Diva</span>':d.ego>.4?'<span class="o">Demanding</span>':'<span class="g">Easygoing</span>'}`),d,0,ch.dir===d,d.c,(d.ret?tag('Returning','y'):'')+(d.spec===ch.genre?tag('Genre specialist','g'):'')+(d.ego>.7?tag('Overrun risk','r'):'')));
- case'lead':return W.tal.leads.map(d=>O(d.n,faceWrap(d,`${d.note}<br>Star power ${stars(d.star)} · Acting ${stars(d.act)}<br>Known for: ${d.spec||'—'}`),d,0,ch.lead===d,d.c,(d.ret?tag('Returning','y'):'')+(d.self?tag('You star in it','g'):'')+(d.self&&ch.dir&&ch.dir.self?tag('Actor-director','y'):'')+(d.spec===ch.genre?tag('Genre match','g'):'')+(d.risk>.75?tag('Tabloid magnet','r'):'')+(hasPerk('school')&&d.note==='Unknown newcomer'?tag('Film-school trained','g'):'')));
- case'costar':return W.tal.costars.map((d,i)=>{const ch2=W.chem[i];const lab=ch2>.8?['Sparks fly','g']:ch2>.2?['Good rapport','g']:ch2>-.3?['Unknown','']:['Awkward','r'];const dup=d.self&&ch.lead&&ch.lead.self;return O(d.n,faceWrap(d,`${d.note}<br>Star ${stars(d.star)} · Acting ${stars(d.act)}`),d,dup,ch.costar===d,d.c,(dup?tag('You are already the lead','r'):'')+(d.ret?tag('Returning','y'):'')+(d.self?tag('You co-star','g'):'')+tag('Chemistry: '+lab[0],lab[1])+(d.risk>.75?tag('Tabloid magnet','r'):''))});
+ case'lead':return W.tal.leads.map(d=>O(d.n,faceWrap(d,`${d.note}<br>Star power ${stars(d.star)} · Acting ${stars(d.act)}<br>Known for: ${d.spec||'—'}`),d,d.superstar&&(d.refused||S.rep<d.minRep),ch.lead===d,d.c,superTags(d)+(d.ret?tag('Returning','y'):'')+(d.self?tag('You star in it','g'):'')+(d.self&&ch.dir&&ch.dir.self?tag('Actor-director','y'):'')+(d.spec===ch.genre?tag('Genre match','g'):'')+(d.risk>.75?tag('Tabloid magnet','r'):'')+(hasPerk('school')&&d.note==='Unknown newcomer'?tag('Film-school trained','g'):'')));
+ case'costar':return W.tal.costars.map((d,i)=>{const ch2=W.chem[i];const lab=ch2>.8?['Sparks fly','g']:ch2>.2?['Good rapport','g']:ch2>-.3?['Unknown','']:['Awkward','r'];const dup=d.self&&ch.lead&&ch.lead.self;return O(d.n,faceWrap(d,`${d.note}<br>Star ${stars(d.star)} · Acting ${stars(d.act)}`),d,dup||(d.superstar&&(d.refused||S.rep<d.minRep)),ch.costar===d,d.c,superTags(d)+(dup?tag('You are already the lead','r'):'')+(d.ret?tag('Returning','y'):'')+(d.self?tag('You co-star','g'):'')+tag('Chemistry: '+lab[0],lab[1])+(d.risk>.75?tag('Tabloid magnet','r'):''))});
  case'sup':return SUPS.map(s=>O(s.n,s.d,s,0,ch.sup===s,c*s.f,(s.buzz>1?tag('+Buzz','g'):'')+(s.risk?tag('Ego risk','r'):'')));
  case'loc':{const qualNow=curCosts(ch).t;return LOCS.map(l=>{const lockMax=l.max!=null&&ch.tier>l.max,lockMin=l.min&&ch.tier<l.min;const fit=l.good.includes(ch.genre);const reg=REGIONS[l.reg];
   const est=rebateInfo(Object.assign({},ch,{loc:l}),qualNow+c*l.c);
@@ -1324,8 +1354,8 @@ function drawWizard(){const tv=isTVW(),st=W.steps[W.i],k=st[0],ch=W.ch,C=curCost
  ${ch.loc?(()=>{const rb=rebateInfo(ch,C.qual);return `<div class="ln" style="border:0"><span class="dim">Est. tax rebate</span><span class="num ${rb.amt?'y':'dim'}">${rb.amt?fmt(rb.amt):'—'}</span></div>`})():''}</div></div>`;
  $('mbox').innerHTML=h;$('modal').classList.remove('hidden');$('mbox').scrollTop=0;
  const ti=$('wTitle');if(ti)ti.addEventListener('input',()=>{ch.title=ti.value;$('wPost').innerHTML=posterSVG(wizFilm(ch),ch.poster,120)})}
-function wizClick(t){const w=t.closest('[data-w],[data-o]');if(!w)return;const k=W.steps[W.i][0],tv=isTVW();
- if(w.dataset.o!=null){const o=W.opts[+w.dataset.o];if(!o||o.dis)return;
+function wizClick(t){if(W.neg){const ng=t.closest('[data-ng]');if(ng&&!ng.disabled)negClick(ng.dataset.ng);return}const w=t.closest('[data-w],[data-o]');if(!w)return;const k=W.steps[W.i][0],tv=isTVW();
+ if(w.dataset.o!=null){const o=W.opts[+w.dataset.o];if(!o||o.dis)return;if((k==='lead'||k==='costar')&&o.val.superstar&&!o.val.signed){openNeg(k,+w.dataset.o);return}
   if(k==='addons'){const a=W.ch.addons,j=a.indexOf(o.val);if(j>=0)a.splice(j,1);else a.push(o.val);drawWizard();return}
   if(k==='tier'){if(W.ch.tier!==o.val||!W.tal){W.ch=Object.assign({addons:[]},W.preset,{tier:o.val});W.tal=addReturning(genTalent(o.val))}}
   else if(k==='fmt'){if(W.ch.fmt!==o.val){W.ch=Object.assign({addons:[]},W.preset,{fmt:o.val});W.tal=null}}
@@ -1375,9 +1405,9 @@ function greenlight(){const ch=W.ch,C=costs(ch);if(C.t>S.money)return;
   overrun:clamp(.1+ch.dir.ego*.25+ch.sched.risk-sv('prod')*.03,0,.6),
   poster,tagline:poster.tag,sub:poster.sub||'',tieId:tie?tie.id:null,tieName:tie?tie.name:null,
   buzz,costL:C.L,cost:C.t,prodCost:C.qual,rebate:rb.amt,rebateReg:ch.loc.reg,parts,qBase,qMod:0,days,left:days,phase:'Pre-Production',events:[],sequelOf:ch.sequelOf||null,ipId:ch.ipId||(tie?tie.id:null),tested:false};
- Object.assign(S.prod,talentSave(ch),{cfg:filmCfg(ch)});if(ch.lead.self||ch.costar.self){S.selfRoles=(S.selfRoles||0)+1;S.selfGenre=ch.genre;log(`${S.char.name} steps in front of the camera to star in "${ch.title}"!`,'y')}
+ Object.assign(S.prod,talentSave(ch),{cfg:filmCfg(ch)});{const bk=(ch.lead.backend||0)+(ch.costar.backend||0);if(bk)S.prod.cofin=(S.prod.cofin||0)+bk}if(ch.lead.self||ch.costar.self){S.selfRoles=(S.selfRoles||0)+1;S.selfGenre=ch.genre;log(`${S.char.name} steps in front of the camera to star in "${ch.title}"!`,'y')}
  log(`"${ch.title}" is greenlit! A ${t.n} ${ch.genre}${tie?` tied to ${tie.name}`:''} with a ${fmt(C.t)} budget.`,'y');
- toast(`"${ch.title}" greenlit!`,'g');closeModal();render()}
+ toast(`"${ch.title}" greenlit!`,'g');closeModal();render();if(awayReg(ch.loc.reg))openFlight(S.prod,false)}
 
 // ===================== REVIEWS (film and TV have their own language) =====================
 function makeReviews(f){const tv=f.kind==='show',P=f.parts,list=Object.keys(P).sort((a,b)=>P[b]-P[a]),best=list[0],worst=list[list.length-1];
@@ -1486,9 +1516,9 @@ function greenlightTV(){const ch=W.ch,C=costsTV(ch);if(C.t>S.money)return;
   awardBoost:(ch.fmt.award||0)+(ch.plat.award||0)+(hasPerk('awards')?.15:0),
   poster,tagline:poster.tag,sub:poster.sub||'',tieId:tie?tie.id:null,tieName:tie?tie.name:null,ipId:ch.ipId||(tie?tie.id:null),
   buzz,costL:C.L,cost:C.t,prodCost:C.qual,rebate:rb.amt,rebateReg:ch.loc.reg,parts,qBase,qMod:0,days,left:days,phase:'Development',events:[],tested:false};
- Object.assign(S.tvProd,talentSave(ch),{cfg:tvCfg(ch)});if(ch.lead.self||ch.costar.self){S.selfRoles=(S.selfRoles||0)+1;S.selfGenre=ch.genre;log(`${S.char.name} will star in "${ch.title}"!`,'y')}
+ Object.assign(S.tvProd,talentSave(ch),{cfg:tvCfg(ch)});{const bk=(ch.lead.backend||0)+(ch.costar.backend||0);if(bk)S.tvProd.cofin=bk}if(ch.lead.self||ch.costar.self){S.selfRoles=(S.selfRoles||0)+1;S.selfGenre=ch.genre;log(`${S.char.name} will star in "${ch.title}"!`,'y')}
  log(`${ch.plat.n} orders ${season>1?'Season '+season+' of ':''}"${ch.title}" – a ${ch.fmt.n}${tie?` tied to ${tie.name}`:''}, ${ch.eps.n} episodes, ${fmt(C.t)}.`,'y');
- toast(`"${ch.title}" ordered to series!`,'g');closeModal();render()}
+ toast(`"${ch.title}" ordered to series!`,'g');closeModal();render();if(awayReg(ch.loc.reg))openFlight(S.tvProd,true)}
 const showLabel=f=>`${f.baseTitle||f.title}${f.season>1?' · S'+f.season:''}`;
 function releaseShow(p){const G=GENRES[p.genre],F=TV_FORMATS.find(x=>x.k===p.fmt),PL=TV_PLATS.find(x=>x.k===p.plat),DR=TV_DROPS.find(x=>x.k===p.drop),q=clamp(p.qBase+p.qMod,1,10);
  const critic=Math.round(clamp(q*10+F.crit+(G.prestige?2:0)+S.equip.color*.5+r(-7,7),3,99));
@@ -1702,7 +1732,7 @@ function tickInvest(){INVEST.forEach(a=>{const v=S.inv[a.k];if(!v)return;S.inv[a
  S.ventures=S.ventures.filter(v=>{v.left--;if(v.left>0)return true;const rr=Math.random();const m=rr<.45?0:rr<.7?r(.5,1.5):rr<.9?r(2,4):r(6,15);const pay=Math.round(v.stake*m);S.money+=pay;S.stats.inc+=pay;
   log(m===0?`Startup ${v.n} folds. Your ${fmt(v.stake)} stake is lost.`:`Startup ${v.n} ${m>=2?'is acquired':'returns capital'}: your ${fmt(v.stake)} stake pays ${fmt(pay)} (${m.toFixed(1)}×).`,m>=1?'g':'r');
   toast(m===0?`${v.n} folded`:`${v.n} paid ${fmt(pay)}`,m>=1?'g':'r');return false})}
-function tickDay(){if(S.pending||modalKind==='tut'||modalKind==='awards'||modalKind==='trip'||modalKind==='merge')return;
+function tickDay(){if(modalKind==='flight'||modalKind==='pvisit')return;if(S.pending||modalKind==='tut'||modalKind==='awards'||modalKind==='trip'||modalKind==='merge')return;
  if(S.awardsQ.length&&$('modal').classList.contains('hidden')){const q=S.awardsQ.shift();if(S.autoSkip){const f=(q.k==='show'?S.shows:S.films).find(x=>x.id===q.id);if(f&&f.nom)quickAward(f);checkAch()}else{openAwards(q);return}}
  S.day++;
  if(S.day>=S.trendUntil){let n=pick(GK);while(n===S.trend)n=pick(GK);S.trend=n;S.trendUntil=S.day+90;log(`Audiences are craving ${n} right now (+25% box office).`,'y')}
@@ -1720,7 +1750,7 @@ function tickDay(){if(S.pending||modalKind==='tut'||modalKind==='awards'||modalK
    if(p.left===Math.floor(p.days/2)&&chance(.35)){const ev=pick([['The table read gets a standing ovation.',.35],['A guest star agrees to a cameo.',.3],['The writers crack the season arc.',.4],['A key set burns down (no one hurt).',-.4],['The lead loses their voice for a week.',-.3]]);p.qMod+=ev[1];p.events.push(ev[0]);log(`"${p.title}": ${ev[0]}`,ev[1]>0?'g':'r')}
    if(p.left<=0)releaseShow(p)}}
  S.films.forEach(f=>{if(f.done)return;f.dayInWeek++;if(f.dayInWeek>=3){f.dayInWeek=0;const w=weights(f.decay,f.nWeeks);const g=f.total*w[f.weeks.length];f.weeks.push(g);f.gross+=g;const inc=g*(f.share==null?1:f.share)*(1-(f.cofin||0));f.rev=(f.rev||0)+inc;S.money+=inc;S.stats.inc+=inc;if(f.weeks.length>=f.nWeeks)closeRun(f)}});
- S.shows.forEach(f=>{if(f.done)return;f.dayInWeek++;if(f.dayInWeek>=3){f.dayInWeek=0;const w=weights(clamp(f.decay,.4,.98),f.nWeeks),i=f.weeks.length;const g=f.total*w[i];f.weeks.push(g);f.views.push(+(f.avgViews*w[i]*f.nWeeks*(.92+Math.random()*.16)).toFixed(2));f.gross+=g;S.money+=g;S.stats.inc+=g;if(f.weeks.length>=f.nWeeks)closeShow(f)}});
+ S.shows.forEach(f=>{if(f.done)return;f.dayInWeek++;if(f.dayInWeek>=3){f.dayInWeek=0;const w=weights(clamp(f.decay,.4,.98),f.nWeeks),i=f.weeks.length;const g=f.total*w[i];f.weeks.push(g);f.views.push(+(f.avgViews*w[i]*f.nWeeks*(.92+Math.random()*.16)).toFixed(2));const inc=g*(1-(f.cofin||0));f.gross+=g;S.money+=inc;S.stats.inc+=inc;if(f.weeks.length>=f.nWeeks)closeShow(f)}});
  S.rebates=S.rebates.filter(rb=>{if(S.day<rb.due)return true;const reg=REGIONS[rb.reg];
   if(!S.pending&&chance((reg.audit||.05)*(1-sv('tax')*.15))&&$('modal').classList.contains('hidden')){trigger(findDef('audit'),{reg:rb.reg,amt:rb.amt,title:rb.title});return false}
   S.money+=rb.amt;S.stats.inc+=rb.amt;log(`${reg.n} pays ${fmt(rb.amt)} for "${rb.title}".`,'g');toast(`Tax rebate received: ${fmt(rb.amt)}`,'g');return false});
@@ -1949,10 +1979,11 @@ function drawParkEditor(){const p=S.parks.find(x=>x.id===PE.pid);if(!p){closeMod
   <div class="fld"><label>Retheme to another franchise (${fmt(cRe)})</label>${ipSel}<button type="button" class="btn ghost sm" style="margin-top:6px" data-pa="retheme" ${!PE.ip||PE.ip===z.ip||S.money<cRe?'disabled':''}>Retheme Zone</button></div>`}
  $('mbox').innerHTML=`<div class="row"><div><div class="dim small">THEME PARK DESIGNER · ${esc(site.n)}</div><h2>${esc(p.name)}</h2></div><button type="button" class="btn ghost sm" data-pa="close">Done</button></div>
  <div class="row small" style="margin:6px 0 10px;justify-content:flex-start;gap:16px"><span>${S.day<p.closedUntil?'<span class="r">Opening soon</span>':`<b class="g">${fmtN(s.vis)}</b> visitors/day`}</span><span>Satisfaction <b>${Math.round(p.sat)}%</b></span><span>Zones themed <b>${p.zones.filter(Boolean).length}/5</b></span><span>Net <b class="g">${fmt(s.rev-s.up)}/day</b></span><span>Bank <b class="y">${fmt(S.money)}</b></span></div>
- <div class="cols"><div class="parkmap">${parkSVG(p)}</div><div class="card" style="margin:0">${side}</div></div>
+ ${(()=>{const AP=autoPlan(p),cost=AP.plan.length*cBuild,aff=Math.floor(S.money/cBuild),n=Math.min(AP.plan.length,aff);return AP.plan.length?`<div class="rev row" style="margin:0 0 10px"><span class="small"><b>Auto-fill</b> <span class="dim">${AP.tpl?`copies the layout of <b>${esc(AP.tpl.name)}</b> (franchises & attractions), then fills any gaps with your most famous franchises.`:'fills empty zones with your most famous film franchises and a suitable attraction for each.'}</span></span><button type="button" class="btn gold sm" data-pa="auto" ${n?'':'disabled'}>Auto-fill ${n} zone${n!==1?'s':''} – ${fmt(n*cBuild)}</button></div>`:''})()}<div class="cols"><div class="parkmap">${parkSVG(p)}</div><div class="card" style="margin:0">${side}</div></div>
  <p class="dim small" style="margin-top:8px">Tap a zone on the map to edit it. Zones with famous franchises and better attractions draw more visitors.</p>`;
  $('modal').classList.remove('hidden')}
 function parkAction(a){const p=S.parks.find(x=>x.id===PE.pid),site=PARK_SITES.find(x=>x.k===p.site),z=p.zones[PE.z];
+ if(a==='auto'){const AP=autoPlan(p);let n=0;AP.plan.forEach(q=>{if(spend(site.c*.12)){p.zones[q.i]={ip:q.ip,lv:1,ride:q.ride};n++}});if(n){log(`${p.name} auto-fills ${n} zone${n>1?'s':''}${AP.tpl?` based on ${AP.tpl.name}`:''}.`,'y');toast(`${n} zone${n>1?'s':''} built`,'g');checkAch()}updateHeader();drawParkEditor();return}
  if(a==='close'){PE=null;closeModal();render();return}
  if(a==='build'&&!z&&PE.ip&&spend(site.c*.12)){p.zones[PE.z]={ip:PE.ip,lv:1,ride:PE.ride};log(`"${ipById(PE.ip).name}" Land opens at ${p.name} with a ${RIDES[PE.ride].n}!`,'y');toast('New zone opened!','g');checkAch()}
  if(a==='up'&&z&&z.lv<3&&spend(site.c*.1*z.lv)){z.lv++;log(`${ipById(z.ip).name} Land at ${p.name} expands to level ${z.lv}.`)}
@@ -2174,7 +2205,7 @@ const LOOKC=new Map(),FACEC=new Map();
 const cleanN=n=>String(n||'').replace(' (You)','');
 function lookFor(name){name=String(name||'');if(S&&(name.endsWith('(You)')||name===S.char.name))return S.char;
  let l=LOOKC.get(name);if(l)return l;const first=name.split(' ')[0],g=FN.f.includes(first)?'f':FN.m.includes(first)?'m':'x';
- l=randomLook(g,bgSeed(hashStr(name)));if(l.head==='crown'||l.head==='tophat')l.head='none';LOOKC.set(name,l);return l}
+ const SSL=superOf(name);l=randomLook(SSL?SSL.g:g,bgSeed(hashStr(name)));if(SSL){l.outfit=SSL.g==='f'?pick(['gown','sequin','dress']):pick(['tux','suit','leather']);l.extra=pick(['pin','watch','necklace']);l.mouth='grin'}if(l.head==='crown'||l.head==='tophat')l.head='none';LOOKC.set(name,l);return l}
 function faceURL(look){const k=JSON.stringify(look);let u=FACEC.get(k);if(u)return u;const c=document.createElement('canvas');c.width=60;c.height=54;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
  g.drawImage(sprite(look,{}),0,0,20,18,0,0,60,54);u=c.toDataURL();if(FACEC.size>400)FACEC.clear();FACEC.set(k,u);return u}
 const talLook=d=>d.self?S.char:lookFor(d.n);
@@ -2261,6 +2292,183 @@ function drawScreening(){if(!SC)return;const c=$('scCv');if(!c)return;const a=c.
  AR(a,0,150,320,30,'#120c18');AR(a,0,150,320,2,'#2a1f34');for(let i=4;i<320;i+=26)AR(a,i,160,14,2,'#ffd77a33');
  a.fillStyle=`rgba(90,130,255,${.05+.05*fl})`;a.fillRect(0,0,320,150);if(cut){a.fillStyle='rgba(255,255,255,.05)';a.fillRect(0,0,320,180)}}
 
+// ===================== v15: LOCATIONS, FLIGHTS, SUPERSTARS, PARK VISITS =====================
+function locKind(p,isTV){const n=p.loc||'',vfx=GENRES[p.genre]&&GENRES[p.genre].vfx;
+ if(isTV&&/Garage|Backlot Soundstage/.test(n))return 'tvset';
+ if(/Garage/.test(n))return 'garage';if(/Backlot|Soundstages|Gold Coast Studios|London Backlot/.test(n))return vfx?'green':'studio';
+ if(/Downtown/.test(n))return 'city';if(/Mojave|Albuquerque/.test(n))return 'desert';if(/Malibu/.test(n))return 'beach';if(/Asylum/.test(n))return 'asylum';
+ if(/Mansion/.test(n))return 'mansion';if(/Docks/.test(n))return 'docks';if(/Stadium/.test(n))return 'stadium';if(/Bayou/.test(n))return 'bayou';
+ if(/Vancouver/.test(n))return 'forest';if(/Budapest/.test(n))return 'oldtown';if(/New Zealand/.test(n))return 'mountains';return 'studio'}
+function drawLoc(g,x,y,w,h,kind,t){const F=(a,b,c,d,col)=>{g.fillStyle=col;g.fillRect(Math.round(x+a*w),Math.round(y+b*h),Math.max(1,Math.round(c*w)),Math.max(1,Math.round(d*h)))};
+ const sky=(c1,c2)=>{for(let i=0;i<6;i++)F(0,i*.11,1,.12,mix(c1,c2,i/5))};
+ switch(kind){
+ case'green':F(0,0,1,1,'#2fae4a');for(let i=.05;i<1;i+=.15)F(i,.04,.01,.92,'#33b850');F(0,.88,1,.12,'#279a40');F(.45,.45,.06,.08,'#1d7a33');break;
+ case'garage':F(0,0,1,1,'#6b6f78');for(let i=0;i<1;i+=.12)F(0,i,1,.01,'#5e626a');F(.06,.15,.3,.35,'#3a3f4a');for(let i=0;i<4;i++)F(.08+i*.07,.2,.02,.12,'#9aa4b2');F(.6,.2,.3,.06,'#8b5e34');F(.62,.1,.05,.1,'#c0392b');F(.72,.12,.05,.08,'#1f4bb0');F(0,.82,1,.18,'#4f4034');break;
+ case'studio':F(0,0,1,1,'#4a3f5e');F(0,0,1,.03,'#5a4f70');F(.2,.15,.24,.28,'#2a2440');F(.21,.17,.22,.24,'#7cc4ff55');F(.64,.24,.2,.52,'#5a3a2a');F(.65,.26,.18,.48,'#6a4632');F(.8,.5,.02,.04,'#f6c94c');F(0,.82,1,.18,'#3a3048');break;
+ case'tvset':F(0,0,1,1,'#7a5a8a');for(let i=0;i<1;i+=.1)F(i,0,.04,.8,'#86669a');F(.08,.12,.22,.3,'#2a2440');F(.09,.14,.2,.26,'#9ec3e6');F(.6,.18,.14,.6,'#8b5e34');F(.61,.2,.12,.56,'#a97441');F(.3,.55,.36,.2,'#be185d');F(.3,.5,.36,.07,'#d6336c');F(.32,.75,.04,.07,'#5a1032');F(.6,.75,.04,.07,'#5a1032');F(.86,.3,.04,.45,'#c9a227');F(.83,.24,.1,.08,'#fff3c4');F(0,.82,1,.18,'#5a4a3c');break;
+ case'city':sky('#5aa7e4','#bfe3f5');[[0,.35],[.12,.2],[.22,.45],[.34,.1],[.48,.3],[.6,.05],[.72,.25],[.86,.15]].forEach(([bx,by],i)=>{F(bx,by,.11,.72-by,['#56637d','#4a566e','#626f8a'][i%3]);for(let wy=by+.05;wy<.68;wy+=.08)for(let wx=bx+.015;wx<bx+.1;wx+=.03)F(wx,wy,.012,.03,'#a9c0dd')});F(0,.72,1,.28,'#3a3a44');for(let i=0;i<1;i+=.12)F(i+((t/400)%.12),.85,.05,.015,'#f6c94c');F(.05,.6,.01,.12,'#222');F(.04,.58,.03,.03,'#ffd77a');break;
+ case'desert':sky('#f6c94c','#f97316');F(.7,.12,.08,.14,'#fff3c4');F(.05,.4,.22,.32,'#b4532a');F(.08,.36,.16,.05,'#c2410c');F(.6,.48,.3,.24,'#9a3412');F(0,.7,1,.3,'#e9b872');F(.42,.5,.03,.22,'#3f7d3a');F(.38,.56,.04,.02,'#3f7d3a');F(.38,.52,.015,.06,'#3f7d3a');F(.46,.54,.04,.02,'#3f7d3a');F(.49,.5,.015,.06,'#3f7d3a');break;
+ case'beach':sky('#38bdf8','#bae6fd');F(.75,.1,.07,.12,'#fff3c4');F(0,.5,1,.2,'#0e7490');for(let i=0;i<1;i+=.1)F(i+((t/300)%.1),.55,.05,.015,'#7dd3fc');F(0,.68,1,.32,'#f3d9a4');F(.15,.25,.015,.45,'#6b4a2c');[[-1,0],[1,0],[-1,1],[1,1],[0,-1]].forEach(([dx,dy])=>F(.15+dx*.04,.24+dy*.03,.05,.02,'#2e7d32'));F(.6,.62,.12,.04,'#e2553f');F(.65,.5,.01,.12,'#eee');break;
+ case'asylum':sky('#0b0f2c','#2a1747');F(.8,.08,.07,.12,'#e5e7eb');F(.15,.2,.7,.5,'#2b2f3d');F(.12,.16,.76,.05,'#1a1d28');F(.45,.06,.1,.14,'#2b2f3d');for(let i=0;i<6;i++)for(let j=0;j<3;j++)F(.2+i*.11,.28+j*.13,.04,.06,(i+j+((t>>5)%3))%4?'#141824':'#ffd77a');F(0,.7,1,.3,'#1f2a1f');break;
+ case'mansion':sky('#5aa7e4','#fde68a');F(.1,.25,.8,.45,'#e5d9bd');F(.05,.18,.9,.08,'#7a2e2e');F(.4,.08,.2,.12,'#e5d9bd');F(.42,.04,.16,.05,'#7a2e2e');for(let i=0;i<6;i++)F(.15+i*.12,.32,.05,.1,'#7cc4ff');F(.46,.5,.08,.2,'#5a3a2a');for(let i=0;i<5;i++)F(.14+i*.16,.48,.02,.22,'#fff');F(0,.7,1,.3,'#3f7d3a');break;
+ case'docks':sky('#7c8aa0','#c9d3e6');F(0,.45,1,.25,'#1e3a5f');F(.7,.05,.02,.45,'#c0392b');F(.55,.05,.2,.02,'#c0392b');F(.56,.07,.005,.18,'#333');F(.1,.4,.12,.12,'#c2410c');F(.24,.44,.12,.08,'#1f4bb0');F(.12,.32,.1,.08,'#065f46');F(0,.66,1,.34,'#6b6f78');for(let i=0;i<1;i+=.08)F(i,.66,.005,.34,'#5e626a');break;
+ case'stadium':sky('#1e3a8a','#3b82f6');F(0,.22,1,.25,'#4b5563');for(let i=0;i<1;i+=.02)F(i,.25+((i*37)%3)*.05,.01,.02,['#ef4444','#f6c94c','#fff','#38bdf8'][(i*91|0)%4]);F(.08,0,.02,.22,'#9aa4b2');F(.04,0,.1,.05,'#fff3c4');F(.88,0,.02,.22,'#9aa4b2');F(.84,0,.1,.05,'#fff3c4');F(0,.47,1,.53,'#16a34a');for(let i=0;i<1;i+=.2)F(i,.47,.1,.53,'#15803d');F(.49,.47,.01,.53,'#fff');break;
+ case'bayou':sky('#4d5639','#9aa66b');F(0,.55,1,.45,'#2f3b1e');for(let i=0;i<1;i+=.12)F(i+((t/500)%.12),.65,.06,.01,'#5a6b38');[.1,.35,.65,.88].forEach((bx,i)=>{F(bx,.1+i%2*.05,.03,.5,'#3e2a18');F(bx-.06,.1+i%2*.05,.15,.08,'#3a4a2a');for(let k=0;k<4;k++)F(bx-.05+k*.04,.18+i%2*.05,.01,.1,'#8a9a6a')});break;
+ case'forest':sky('#94a3b8','#e2e8f0');F(0,.3,1,.2,'#64748b');[[.15,.22],[.4,.15],[.7,.25]].forEach(([bx,by])=>{for(let k=0;k<6;k++)F(bx-.12+k*.02,by+k*.04,.28-k*.04,.04,'#475569');F(bx-.02,by-.02,.04,.04,'#fff')});for(let i=0;i<14;i++){const bx=i*.075,by=.4+(i%3)*.05;for(let k=0;k<5;k++)F(bx+.03-k*.008,by+k*.05,.01+k*.016,.05,'#14532d');F(bx+.03,by+.25,.01,.06,'#3e2a18')}F(0,.72,1,.28,'#1f4d2b');break;
+ case'oldtown':sky('#fbcfe8','#fde68a');[[0,.3],[.14,.2],[.28,.35],[.42,.12],[.56,.28],[.7,.22],[.84,.32]].forEach(([bx,by],i)=>{F(bx,by,.13,.72-by,['#d6b48a','#c9a27a','#e0c39c'][i%3]);for(let k=0;k<5;k++)F(bx+.065-k*.012,by-.02-k*.02,.024*k+.01,.02,'#7a2e2e');for(let wy=by+.06;wy<.65;wy+=.1){F(bx+.02,wy,.03,.05,'#4a3020');F(bx+.08,wy,.03,.05,'#4a3020')}});F(.45,.02,.01,.1,'#7a2e2e');F(0,.72,1,.28,'#8a8178');for(let i=0;i<1;i+=.05)for(let j=.74;j<1;j+=.06)F(i+(j*10%2)*.025,j,.02,.02,'#7a7268');break;
+ case'mountains':sky('#60a5fa','#dbeafe');[[.05,.15,.35],[.35,.05,.4],[.65,.12,.35]].forEach(([bx,by,bw])=>{for(let k=0;k<10;k++){const ww=bw*(k+1)/10;F(bx+bw/2-ww/2,by+k*.05,ww,.05,k<3?'#f8fafc':'#64748b')}});F(0,.6,1,.4,'#4d7c0f');for(let i=0;i<1;i+=.07)F(i,.6,.03,.04,'#3f6212');F(.2,.75,.6,.05,'#38bdf8');break}}
+// ---------- flight to location ----------
+let FL=null,CONTCV=null;
+const fmp=(lon,lat)=>[(lon+180)/360*320,(82-lat)/150*160+10];
+function contCanvas(){if(CONTCV)return CONTCV;const c=document.createElement('canvas');c.width=320;c.height=180;const g=c.getContext('2d');
+ const sea=g.createLinearGradient(0,0,0,180);sea.addColorStop(0,'#0d2463');sea.addColorStop(1,'#050d2a');g.fillStyle=sea;g.fillRect(0,0,320,180);
+ g.strokeStyle='rgba(255,255,255,.06)';for(let lon=-150;lon<=150;lon+=30){const[x]=fmp(lon,0);g.beginPath();g.moveTo(x,0);g.lineTo(x,180);g.stroke()}
+ for(let lat=-60;lat<=60;lat+=30){const[,y]=fmp(0,lat);g.beginPath();g.moveTo(0,y);g.lineTo(320,y);g.stroke()}
+ g.fillStyle='#2c5ab8';for(let lat=80;lat>=-62;lat-=3)for(let lon=-178;lon<=180;lon+=3){if(CONT.some(P=>inPoly(lon,lat,P))){const[x,y]=fmp(lon,lat);g.fillRect(Math.round(x)-1,Math.round(y)-1,2,2)}}
+ CONTCV=c;return c}
+function openFlight(p,isTV){if(!p)return;const reg=REGIONS[p.reg];if(!reg||!awayReg(p.reg))return;
+ FL={p,isTV,reg,kind:locKind(p,isTV),t0:fr,phase:-1};modalKind='flight';
+ $('mbox').classList.add('awm');$('mbox').innerHTML=`<div class="awstage"><canvas id="flCv" width="320" height="180"></canvas><div class="awtitle" id="flTitle"></div></div><div class="awpanel" id="flPanel"></div>`;
+ $('modal').classList.remove('hidden')}
+const flPhase=t=>t<175?0:t<395?1:2;
+function flPanel(){const P=$('flPanel'),T=$('flTitle');if(!P||!FL)return;const ph=FL.phase,p=FL.p,city=FL.reg.city,what=FL.isTV?'series':'film';
+ T.innerHTML=ph===0?`DEPARTING LAX<small>${esc(String(p.title).toUpperCase())}</small>`:ph===1?`LOS ANGELES → ${esc(city.toUpperCase())}<small>EN ROUTE TO THE ${FL.isTV?'SERIES':'FILM'} SHOOT</small>`:`ON LOCATION<small>${esc(city.toUpperCase())}</small>`;
+ P.innerHTML=ph<2?`<div class="row"><span class="small">${ph===0?`${esc(S.char.name)} boards the ${hasPerk('jet')?'studio private jet':'overnight flight'} to ${esc(city)} for "${esc(p.title)}".`:`Flying to ${esc(p.loc)}. The crew and gear are already on their way.`}</span><button type="button" class="btn ghost sm" data-fl="skip">Skip to set</button></div>`
+ :`<h3>🎬 Rolling on location in ${esc(city)}</h3><p class="small" style="margin:6px 0 10px">The ${what} crew sets up at <b>${esc(p.loc)}</b>. ${FL.reg.rate?`Shooting here qualifies for the <span class="y">${esc(FL.reg.n)}</span>.`:''} ${p.selfLead?`${esc(S.char.name)} is in front of the camera today.`:`${esc(S.char.name)} watches from the director's monitor.`}</p><div class="row"><span class="dim small">You can see the shoot in your studio view until it wraps.</span><button type="button" class="btn gold" data-fl="done">Continue</button></div>`}
+function flClick(e){const b=e.target.closest('[data-fl]');if(!b||!FL)return;if(b.dataset.fl==='skip'){FL.t0=fr-400;return}FL=null;$('mbox').classList.remove('awm');closeModal();render()}
+const spr=(a,o,t,x,y,s)=>a.drawImage(sprite(o,t),Math.round(x),Math.round(y),Math.round(SPW*s),Math.round(SPH*s));
+function sidePlane(a,x,y,col){a.fillStyle='#f4f6fb';a.fillRect(x,y,92,14);a.beginPath();a.arc(x+92,y+7,7,-Math.PI/2,Math.PI/2);a.fill();a.fillRect(x-10,y+3,10,9);
+ a.beginPath();a.moveTo(x-10,y+3);a.lineTo(x-4,y-14);a.lineTo(x+6,y-14);a.lineTo(x+10,y);a.closePath();a.fillStyle=col;a.fill();
+ a.fillStyle=col;a.fillRect(x-10,y+9,102,2);for(let i=0;i<12;i++){a.fillStyle='#1d3b5a';a.fillRect(x+10+i*6,y+4,3,3)}a.fillStyle='#9aa6bd';a.fillRect(x+26,y+3,6,10);
+ a.fillStyle='#c9d3e6';a.beginPath();a.moveTo(x+40,y+10);a.lineTo(x+60,y+10);a.lineTo(x+34,y+20);a.lineTo(x+26,y+20);a.fill();a.fillStyle='#7c879e';a.fillRect(x+38,y+14,12,5)}
+function topPlane(a,x,y,ang){a.save();a.translate(x,y);a.rotate(ang);a.fillStyle='#f4f6fb';a.fillRect(-7,-1.5,14,3);a.beginPath();a.moveTo(7,-1.5);a.lineTo(9,0);a.lineTo(7,1.5);a.fill();
+ a.beginPath();a.moveTo(1,0);a.lineTo(-3,6);a.lineTo(-1,6);a.lineTo(3,0);a.lineTo(-1,-6);a.lineTo(-3,-6);a.fill();a.fillRect(-8,-3,2,6);a.restore()}
+function crewScene(a,t,p,isTV,yb){const ME=S.char,lead=(p.leadT&&p.leadT.self)||(!p.leadT&&p.selfLead)?ME:lookFor(p.lead),co=p.costarT&&p.costarT.self?ME:lookFor(p.costar);
+ a.fillStyle='rgba(255,240,180,.12)';a.beginPath();a.moveTo(290,yb-80);a.lineTo(150,yb+10);a.lineTo(250,yb+10);a.fill();AR(a,288,yb-86,12,8,'#222');AR(a,293,yb-78,2,90,'#333');
+ AR(a,70,yb-34,20,12,'#111');AR(a,90,yb-31,8,6,'#151515');AR(a,97,yb-30,2,4,'#7fd0ff');AR(a,78,yb-22,2,24,'#444');AR(a,72,yb,14,2,'#444');AR(a,72,yb-32,4,3,(t>>4)%2?'#ff3b3b':'#661111');
+ spr(a,CREW[0],{},48,yb-46,1.5);
+ spr(a,lead,{talk:1,blink:t%160<6},168,yb-50,1.6);spr(a,co,{blink:(t+50)%170<6,talk:(t>>6)%2},200,yb-50,1.6);
+ spr(a,CREW[2],{},236,yb-46,1.5);a.strokeStyle='#8a8a8a';a.beginPath();a.moveTo(258,yb-40);a.lineTo(206,yb-62);a.stroke();AR(a,200,yb-66,10,5,'#555');
+ const chairMe=!p.selfLead,who=chairMe?ME:(p.dirSelf?null:lookFor(p.dir));AR(a,112,yb-8,22,3,'#8b5e34');AR(a,112,yb-22,22,8,'#1c1c1c');AR(a,114,yb-5,2,6,'#5e3d20');AR(a,130,yb-5,2,6,'#5e3d20');
+ if(who)spr(a,who,{talk:(t%240)<80,blink:t%200<6},110,yb-46,1.5);else{AR(a,118,yb-28,10,6,'#e2553f')}
+ if(t%220<40){a.fillStyle='#fff';a.font='bold 12px Bahnschrift,Segoe UI,Arial';a.textAlign='center';a.fillText(t%220<20?'ACTION!':'',160,40);a.textAlign='left';const up=t%220<20;AR(a,150,yb-70,16,10,'#111');for(let i=0;i<16;i+=5)AR(a,150+i,yb-70,2,10,'#fff');AR(a,150,up?yb-78:yb-72,16,3,'#eee')}
+ if(isTV){const on=(t>>5)%2;AR(a,240,22,46,12,'#1a0a0c');AR(a,242,24,42,8,on?'#e02d3c':'#4a1a1f');a.fillStyle=on?'#fff':'#8a5058';a.font='bold 7px Bahnschrift,Segoe UI,Arial';a.fillText('APPLAUSE',245,31)}}
+function drawFlight(){if(!FL)return;const c=$('flCv');if(!c)return;const a=c.getContext('2d'),t=fr-FL.t0;a.imageSmoothingEnabled=false;const ph=flPhase(t);if(ph!==FL.phase){FL.phase=ph;flPanel()}
+ if(ph===0){const sk=a.createLinearGradient(0,0,0,180);sk.addColorStop(0,'#3f8fd8');sk.addColorStop(1,'#f2c48a');a.fillStyle=sk;a.fillRect(0,0,320,180);
+  for(let i=0;i<3;i++){const cx0=((t/3+i*120)%400)-40;AR(a,cx0,20+i*14,30,5,'#ffffffcc');AR(a,cx0+6,16+i*14,16,4,'#ffffffcc')}
+  AR(a,0,96,110,40,'#cbd5e1');AR(a,0,96,110,3,'#94a3b8');for(let i=0;i<9;i++)AR(a,6+i*11,104,7,14,'#7cc4ff');a.fillStyle='#1e3a8a';a.font='bold 9px Bahnschrift,Segoe UI,Arial';a.fillText('LAX',8,124);AR(a,84,56,10,40,'#94a3b8');AR(a,78,50,22,8,'#1e293b');AR(a,80,52,18,4,'#7cc4ff');
+  AR(a,0,136,320,44,'#3a3a44');for(let i=0;i<320;i+=24)AR(a,i,156,12,2,'#f6c94c');AR(a,0,136,320,2,'#555');
+  let px=120,py=118;if(t>100){px+=Math.pow(t-100,2)*.06}if(t>145)py-=(t-145)*1.6;
+  if(t<104){for(let i=0;i<7;i++)AR(a,136+i*2,132-i*3,4,2,'#9aa4b2');AR(a,134,112,2,22,'#9aa4b2')}
+  sidePlane(a,px,py,S.logo.bg||'#1f4bb0');
+  if(t<72)spr(a,S.char,{walk:[0,1,0,2][(t>>3)%4]},-10+t*2,96,1.25);else if(t<96){const u=(t-72)/24;spr(a,S.char,{walk:[0,1,0,2][(t>>3)%4]},134+u*12,96-u*20,1.25)}
+  if(t>150){a.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<6;i++)a.fillRect(px-20-i*10,py+12+i,8,2)}}
+ else if(ph===1){a.drawImage(contCanvas(),0,0);const u=clamp((t-175)/200,0,1),[lx,ly]=fmp(-118.3,34),[dx,dy]=fmp(FL.reg.ll[0],FL.reg.ll[1]);
+  const wrap=FL.reg.ll[0]>100;const pt=s=>{if(!wrap){const mx=(lx+dx)/2,my=Math.min(ly,dy)-30;return[(1-s)*(1-s)*lx+2*(1-s)*s*mx+s*s*dx,(1-s)*(1-s)*ly+2*(1-s)*s*my+s*s*dy]}
+   if(s<.5){const k=s/.5;return[lx+(-12-lx)*k,ly+(ly-8-ly)*Math.sin(k*Math.PI)*.0+(dy-ly)*k*.4]}const k=(s-.5)/.5;return[332+(dx-332)*k,ly+(dy-ly)*(.4+.6*k)]};
+  a.fillStyle='#f6c94c';for(let s=0;s<u;s+=.02){const[x,y]=pt(s);a.fillRect(Math.round(x),Math.round(y),1,1)}
+  [[lx,ly,'LOS ANGELES'],[dx,dy,FL.reg.city.toUpperCase()]].forEach(([x,y,n],i)=>{a.fillStyle=i?'#4fd88a':'#8fd3ff';a.beginPath();a.arc(x,y,3,0,7);a.fill();a.font='bold 7px Bahnschrift,Segoe UI,Arial';a.fillStyle='#fff';a.fillText(n,Math.min(260,x+5),y-5)});
+  const[x1,y1]=pt(u),[x0,y0]=pt(Math.max(0,u-.01));topPlane(a,x1,y1,Math.atan2(y1-y0,x1-x0)||0);
+  a.fillStyle='rgba(0,0,0,.45)';a.fillRect(0,162,320,18);a.fillStyle='#fff';a.font='bold 8px Bahnschrift,Segoe UI,Arial';a.fillText(`✈ ${Math.round(u*100)}% · ${hasPerk('jet')?'Studio private jet':'Flight SH-'+(100+(FL.p.id||7)%900)}`,8,174)}
+ else{drawLoc(a,0,0,320,150,FL.kind,t);AR(a,0,150,320,30,'#2a2620');AR(a,0,150,320,2,'#44403a');for(let i=0;i<60;i++)AR(a,40+i*4,158+Math.round(Math.sin(i/3)*1.5),3,1,'#111');crewScene(a,t-395,FL.p,FL.isTV,152)}}
+// ---------- superstars & negotiations (all fictional) ----------
+const SUPERSTARS=[
+ {n:'Valentina Starke',g:'f',star:3.6,act:3,spec:'Action',minRep:20,note:'Three-time Golden Reel winner'},
+ {n:'Dorian Ashcombe',g:'m',star:3.8,act:2.7,spec:'Superhero',minRep:30,note:'The highest-paid hero in town'},
+ {n:'Marisol Quintero',g:'f',star:3.3,act:3.4,spec:'Drama',minRep:25,note:'Critics call her the actor of her generation'},
+ {n:'Jaxon Reyes-Holt',g:'m',star:3.2,act:2.8,spec:'Comedy',minRep:15,note:'Box-office comedy king'},
+ {n:'Aurelia Vance',g:'f',star:3.5,act:2.9,spec:'Romance',minRep:20,note:'Global heartthrob'},
+ {n:'Theo Blackwood',g:'m',star:3.1,act:3.3,spec:'Thriller',minRep:25,note:'Intense method legend'},
+ {n:'Kiko Hayashida',g:'x',star:3.4,act:3,spec:'Sci-Fi',minRep:20,note:'Space-opera icon'},
+ {n:'Imogen Fairweather',g:'f',star:3.3,act:3.1,spec:'Fantasy',minRep:20,note:'Fantasy franchise royalty'},
+ {n:'Rocco Bellanti',g:'m',star:3,act:3.2,spec:'Crime',minRep:20,note:'Gangster-movie great'},
+ {n:'Sunny Adeyemi',g:'f',star:3.2,act:3,spec:'Musical',minRep:15,note:'Chart-topping singer and actor'},
+ {n:'Beau Calloway',g:'m',star:3,act:2.9,spec:'Western',minRep:15,note:'Rugged Western star'},
+ {n:'Noor Al-Rashidi',g:'f',star:3.1,act:3.2,spec:'Horror',minRep:15,note:'Scream queen turned A-lister'},
+ {n:'Ellis Montgomery-Shaw',g:'x',star:3.7,act:3.3,spec:'War',minRep:35,note:'Prestige-picture powerhouse'},
+ {n:'Penelope Okonkwo',g:'f',star:3.4,act:3.2,spec:'Mystery',minRep:20,note:'Streaming-era superstar'}];
+const DEMANDS=['A private trailer with a sauna','Final say on the poster','Their personal chef on set','First-class travel for the whole entourage','A producer credit','No shooting before 10am','Approval of their co-star','A custom wardrobe budget'];
+const superOf=n=>SUPERSTARS.find(x=>x.n===n);
+function superFor(c,t,tv){if(t<2)return[[],[]];const pool=SUPERSTARS.slice().sort(()=>Math.random()-.5).slice(0,3);
+ const mk=(s,co)=>{const ask=Math.round(Math.min(3e7,Math.max(c*.04,c*(.05+.03*s.star)))*(co?.7:1)*agentDisc());return{n:s.n,superstar:1,star:co?+(s.star*.9).toFixed(1):s.star,act:s.act,spec:s.spec,risk:.55,c:ask,ask,minRep:s.minRep,demand:pick(DEMANDS),note:`⭐ Superstar · ${s.note}`}};
+ return[[mk(pool[0],0),mk(pool[1],0)],[mk(pool[2],1)]]}
+const superTags=d=>d.superstar?tag('⭐ Superstar','y')+(d.signed?tag('Signed','g'):d.refused?tag('Walked away','r'):S.rep<d.minRep?tag(`Needs ${d.minRep} reputation`,'r'):tag('Negotiation required','o'))+(d.backend?tag(`${Math.round(d.backend*100)}% of gross`,'o'):''):'';
+const negChance=off=>clamp(.55+S.rep/300+sv('agent')*.04+(own('agency')?.08:0)-off*1.6,.08,.9);
+const chanceLab=p=>p>=.6?'<span class="g">good chance</span>':p>=.35?'<span class="y">fair chance</span>':'<span class="r">long shot</span>';
+function openNeg(k,i){W.neg={k,i,d:W.opts[i].val,msg:''};drawNeg()}
+function drawNeg(){const N=W.neg,d=N.d,role=N.k==='lead'?(isTVW()?'Series Lead':'Lead Role'):'Co-Star',p10=negChance(.1),p25=negChance(.25),pts=N.k==='lead'?6:4;
+ const ch=(k,t,desc,dis)=>`<button type="button" class="choice" data-ng="${k}" ${dis?'disabled style="opacity:.45"':''}><b>${t}</b><span class="dim small">${desc}</span></button>`;
+ $('mbox').innerHTML=`<div class="row"><div><div class="dim small">CONTRACT NEGOTIATION · ${role}</div><h2>⭐ ${esc(d.n)}</h2></div><button type="button" class="btn ghost sm" data-ng="cancel">Back</button></div>
+ <div class="card" style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-top:10px"><img class="face" style="width:96px;height:86px" src="${faceURL(lookFor(d.n))}" alt=""><div style="flex:1;min-width:200px"><div class="kv small"><span>Star power</span><span>${stars(d.star)} (${d.star.toFixed(1)})</span><span>Acting</span><span>${stars(d.act)} (${d.act.toFixed(1)})</span><span>Known for</span><span>${d.spec}</span><span>Agent's asking fee</span><span class="y"><b>${fmt(d.ask)}</b></span><span>Contract demand</span><span>${esc(d.demand)}</span><span>Your bank</span><span>${fmt(S.money)}</span></div>
+ <p class="dim small" style="margin-top:6px">Superstars bring huge buzz, bigger audiences and better awards chances – but their agents play hardball. Casting Agents, Marquee Talent Agency and reputation improve your odds.</p></div></div>
+ ${N.msg?`<div class="rev">${N.msg}</div>`:''}
+ ${ch('accept',`Pay the full asking fee – ${fmt(d.ask)}`,'They sign immediately.')}
+ ${ch('c10',`Counter-offer at ${fmt(d.ask*.9)} (−10%)`,`${chanceLab(p10)}. If they say no, they might walk away.`,d.firm)}
+ ${ch('c25',`Lowball at ${fmt(d.ask*.75)} (−25%)`,`${chanceLab(p25)}. Risky.`,d.firm)}
+ ${ch('pts',`Offer ${fmt(d.ask*.55)} plus ${pts}% of the gross`,`A lower fee up front, but they take a share of every dollar the ${isTVW()?'season':'film'} earns.`,d.noPts)}
+ ${ch('walk','Walk away','Choose someone else for the role.')}`;
+ $('mbox').scrollTop=0}
+function negClick(a){const N=W.neg,d=N.d;
+ const sign=(fee,bk,msg)=>{d.c=Math.round(fee);d.signed=1;d.backend=bk;d.note=`⭐ Superstar · signed for ${fmt(d.c)}${bk?` + ${Math.round(bk*100)}% of gross`:''}`;W.neg=null;log(`${d.n} signs on! ${msg}`,'y');toast(`⭐ ${d.n} signs on!`,'g');
+  wizClick({closest:s=>s.includes('data-o')?{dataset:{o:String(N.i)}}:null})};
+ switch(a){
+ case'cancel':W.neg=null;drawWizard();break;
+ case'accept':sign(d.ask,0,`Full fee of ${fmt(d.ask)} agreed.`);break;
+ case'c10':case'c25':{if(d.firm)return;const off=a==='c10'?.1:.25;if(chance(negChance(off)))sign(d.ask*(1-off),0,`Their agent accepts ${fmt(d.ask*(1-off))}.`);
+  else if(chance(.45)){d.refused=1;W.neg=null;log(`${d.n} walks away from negotiations.`,'r');toast(`${d.n} walks away from the table`,'r');drawWizard()}
+  else{d.firm=1;N.msg=`<span class="o">${esc(d.n)}'s agent rejects the offer: "${fmt(d.ask)} is our number." No more haggling on the fee.</span>`;drawNeg()}break}
+ case'pts':{if(d.noPts)return;if(chance(.8))sign(d.ask*.55,N.k==='lead'?.06:.04,'A backend deal is agreed.');else{d.noPts=1;N.msg=`<span class="o">"We don't do points deals." Try another offer.</span>`;drawNeg()}break}
+ case'walk':d.refused=1;W.neg=null;drawWizard();break}}
+// ---------- theme park visits & auto-fill ----------
+const RIDE_FOR={Horror:'dark',Thriller:'dark',Mystery:'dark',Crime:'dark',Drama:'dark',Animation:'family',Romance:'family',Musical:'show',Comedy:'show',Sports:'show',Documentary:'show',Fantasy:'water',Disaster:'water',Western:'water'};
+function parkTemplate(p){return S.parks.filter(x=>x!==p&&x.zones.some(Boolean)).sort((a,b)=>b.zones.filter(Boolean).length-a.zones.filter(Boolean).length)[0]||null}
+function autoPlan(p){const tpl=parkTemplate(p),used=new Set(p.zones.filter(Boolean).map(z=>z.ip)),ips=filmIPs().slice().sort((a,b)=>b.fame-a.fame),plan=[];
+ for(let i=0;i<5;i++){if(p.zones[i])continue;let pk=null;const tz=tpl&&tpl.zones[i];
+  if(tz&&ipById(tz.ip)&&!used.has(tz.ip))pk={ip:tz.ip,ride:tz.ride};
+  else{const tp=tpl?tpl.zones.find(z=>z&&ipById(z.ip)&&!used.has(z.ip)):null;if(tp)pk={ip:tp.ip,ride:tp.ride};else{const ip=ips.find(x=>!used.has(x.id));if(ip)pk={ip:ip.id,ride:RIDE_FOR[ip.genre]||'coaster'}}}
+  if(pk){used.add(pk.ip);plan.push(Object.assign({i},pk))}}
+ return{tpl,plan}}
+let PV=null;
+function openParkVisit(id){const p=S.parks.find(x=>x.id===id);if(!p)return;const open=S.day>=p.closedUntil,fresh=S.day-(p.lastVisit==null?-999:p.lastVisit)>=30;
+ PV={p,t0:fr,done:{},msg:'',bonus:open&&fresh,open,crowd:Array.from({length:16},(_,i)=>({look:LOOKS[i%LOOKS.length],x:Math.random()*320,y:132+(i%4)*9,v:(Math.random()<.5?-1:1)*(.25+Math.random()*.35)}))};
+ if(PV.bonus)p.lastVisit=S.day;modalKind='pvisit';
+ $('mbox').classList.add('awm');$('mbox').innerHTML=`<div class="awstage"><canvas id="pvCv" width="320" height="180"></canvas><div class="awtitle">${esc(p.name.toUpperCase())}<small>${open?'PRODUCER VISIT':'CONSTRUCTION TOUR'}</small></div></div><div class="awpanel" id="pvPanel"></div>`;
+ $('modal').classList.remove('hidden');pvPanel()}
+function pvPanel(){const P=$('pvPanel');if(!P||!PV)return;const p=PV.p,s=parkStats(p);
+ const ch=(k,t,d,dis)=>`<button type="button" class="choice" data-pv="${k}" ${dis?'disabled style="opacity:.45"':''}><b>${t}</b><span class="dim small">${d}</span></button>`,B=PV.bonus;
+ P.innerHTML=`<h3>🎢 ${esc(S.char.name)} visits ${esc(p.name)}</h3><p class="small dim" style="margin:6px 0">${PV.open?`${fmtN(s.vis)} visitors today · satisfaction ${Math.round(p.sat)}% · ${p.zones.filter(Boolean).length}/5 zones themed`:'The park is still under construction – hard hats on!'}${PV.open&&!B?' · <span class="o">You visited recently, so there are no bonuses this time. Enjoy the rides!</span>':''}</p>${PV.msg?`<p style="margin:6px 0 10px">${PV.msg}</p>`:''}`+
+  (PV.open?ch('ride','Ride the headline attraction with fans',B?'+1% fans and lots of selfies.':'Just for fun.',PV.done.ride)+ch('inspect','Inspect operations backstage',B?'+6 guest satisfaction.':'Everything looks in order.',PV.done.inspect)+ch('sign','Sign autographs on Main Street',B?'+1 reputation.':'Fans love it.',PV.done.sign)+(p.parade?ch('show','Watch the Night Spectacular',B?'+2% fans.':'A magical evening.',PV.done.show):'')
+   :ch('inspect','Walk the construction site','See how the build is going.',PV.done.inspect))+
+  `<div class="row" style="margin-top:10px"><span></span><button type="button" class="btn gold" data-pv="close">Leave the Park</button></div>`}
+function pvClick(e){const b=e.target.closest('[data-pv]');if(!b||b.disabled||!PV)return;const a=b.dataset.pv,p=PV.p,B=PV.bonus;
+ if(a==='close'){PV=null;$('mbox').classList.remove('awm');closeModal();render();return}
+ PV.done[a]=1;
+ if(a==='ride'){if(B){const d=Math.floor(S.fans*.01)+300;S.fans+=d;PV.msg=`Screams, laughs and a viral selfie. +${fmtN(d)} fans.`}else PV.msg='What a ride!'}
+ if(a==='inspect'){if(!PV.open)PV.msg='The crews are on schedule. Opening soon!';else if(B){p.sat=Math.min(100,p.sat+6);PV.msg='You fix queue bottlenecks and add shade. +6 satisfaction.'}else PV.msg='Everything is running smoothly.'}
+ if(a==='sign'){if(B){S.rep=clamp(S.rep+1,0,100);PV.msg='A long line of happy fans. +1 reputation.'}else PV.msg='Fans line up for photos.'}
+ if(a==='show'){if(B){const d=Math.floor(S.fans*.02)+500;S.fans+=d;PV.msg=`Fireworks light up the sky. +${fmtN(d)} fans.`}else PV.msg='The fireworks are spectacular.'}
+ if(B)log(`Park visit to ${p.name}: ${PV.msg}`);updateHeader();pvPanel()}
+function drawParkVisit(){if(!PV)return;const c=$('pvCv');if(!c)return;const a=c.getContext('2d'),t=fr-PV.t0,p=PV.p;a.imageSmoothingEnabled=false;
+ const sk=a.createLinearGradient(0,0,0,130);sk.addColorStop(0,PV.done.show?'#0b0f2c':'#5aa7e4');sk.addColorStop(1,PV.done.show?'#3b1d5a':'#bfe3f5');a.fillStyle=sk;a.fillRect(0,0,320,130);
+ if(PV.done.show)for(let i=0;i<6;i++){const ph=(t+i*40)%120,fx=40+i*48,fy=60-ph*.3;if(ph>40){const rr=(ph-40)*.4;['#ff5c6c','#f6c94c','#7cc4ff','#4fd88a'].forEach((col,k)=>{for(let j=0;j<8;j++){const an=j*Math.PI/4+k*.2;AR(a,fx+Math.cos(an)*rr*(1+k*.2),fy+Math.sin(an)*rr*(1+k*.2),2,2,col)}})}}
+ else for(let i=0;i<3;i++){const cx0=((t/4+i*130)%420)-50;AR(a,cx0,14+i*12,34,6,'#ffffffcc');AR(a,cx0+8,10+i*12,18,5,'#ffffffcc')}
+ a.fillStyle='#4f8a4a';a.beginPath();a.moveTo(0,110);for(let x=0;x<=320;x+=8)a.lineTo(x,104-Math.sin(x/40)*8);a.lineTo(320,130);a.lineTo(0,130);a.fill();
+ p.zones.forEach((z,i)=>{const zx=6+i*63,ip=z?ipById(z.ip):null,col=ip?(GENRES[ip.genre]||GENRES.Drama).col:['#6b6f78','#3a3f4a'];
+  AR(a,zx,62,58,64,col[0]);AR(a,zx,62,58,3,col[1]);AR(a,zx+2,66,54,58,mix(col[0],'#ffffff',.15));
+  if(!PV.open||!z){for(let k=0;k<58;k+=8)AR(a,zx+k,110,4,16,'#f6c94c');AR(a,zx,110,58,2,'#111');a.fillStyle='#111';a.font='bold 6px Bahnschrift,Segoe UI,Arial';a.fillText(z?'OPENING SOON':'ZONE '+(i+1),zx+4,104);return}
+  const rd=z.ride;
+  if(rd==='coaster'){a.strokeStyle='#fff';a.lineWidth=1.5;a.beginPath();for(let k=0;k<=58;k+=2){const yy=96-Math.abs(Math.sin((k+10)/9))*24;k?a.lineTo(zx+k,yy):a.moveTo(zx+k,yy)}a.stroke();for(let k=4;k<58;k+=10)AR(a,zx+k,96-Math.abs(Math.sin((k+10)/9))*24,1,26,'#ffffff88');const ck=((t*.8)%58),cy2=96-Math.abs(Math.sin((ck+10)/9))*24;AR(a,zx+ck-3,cy2-4,7,4,'#ff3b3b')}
+  if(rd==='family'){const wx=zx+29,wy=88;a.strokeStyle='#fff';a.beginPath();a.arc(wx,wy,18,0,7);a.stroke();for(let k=0;k<8;k++){const an=k*Math.PI/4+t/60;a.beginPath();a.moveTo(wx,wy);a.lineTo(wx+Math.cos(an)*18,wy+Math.sin(an)*18);a.stroke();AR(a,wx+Math.cos(an)*18-2,wy+Math.sin(an)*18,5,4,['#ff5c6c','#f6c94c','#7cc4ff','#4fd88a'][k%4])}AR(a,wx-1,wy,2,30,'#ddd')}
+  if(rd==='dark'){AR(a,zx+8,80,42,38,'#2a1a3a');a.fillStyle='#4a2a6a';a.beginPath();a.moveTo(zx+4,80);a.lineTo(zx+29,64);a.lineTo(zx+54,80);a.fill();AR(a,zx+24,100,10,18,'#000');AR(a,zx+26,102,6,4,(t>>4)%2?'#a78bfa':'#5b21b6');AR(a,zx+14,86,6,6,'#f6c94c');AR(a,zx+38,86,6,6,'#f6c94c')}
+  if(rd==='water'){AR(a,zx+4,74,8,44,'#8b5e34');a.strokeStyle='#7dd3fc';a.lineWidth=4;a.beginPath();a.moveTo(zx+8,74);a.quadraticCurveTo(zx+26,76,zx+52,114);a.stroke();a.lineWidth=1;const u=(t%90)/90;AR(a,zx+8+u*40,74+u*u*38,8,4,'#8b5e34');if(u>.85)for(let k=0;k<6;k++)AR(a,zx+44+k*3,108-k%3*4,2,2,'#e0f2fe');AR(a,zx,116,58,4,'#38bdf8')}
+  if(rd==='show'){AR(a,zx+6,82,46,36,'#7a0d18');AR(a,zx+10,88,38,26,(t>>5)%2?'#f6c94c':'#e0b23a');AR(a,zx+10,88,8,26,'#a5182a');AR(a,zx+40,88,8,26,'#a5182a');spr(a,LOOKS[(i+3)%LOOKS.length],{talk:1},zx+20,84,.9)}
+  a.fillStyle='#fff';a.font='bold 6px Bahnschrift,Segoe UI,Arial';const nm=(ip?ip.name:'?').slice(0,13);a.fillText(nm,zx+3,60)});
+ AR(a,0,126,320,54,'#d9c08a');for(let i=0;i<320;i+=16)AR(a,i,126,8,1,'#c8ae78');
+ for(let k=0;k<4;k++){const bx=40+k*80;AR(a,bx,118,1,10,'#666');['#ff5c6c','#f6c94c','#7cc4ff'].forEach((col,j)=>{a.fillStyle=col;a.beginPath();a.arc(bx-3+j*3,114-j*2+Math.sin(t/20+j)*1,3,0,7);a.fill()})}
+ PV.crowd.forEach((m,i)=>{m.x+=m.v;if(m.x>330)m.x=-20;if(m.x<-20)m.x=330;spr(a,m.look,{walk:[0,1,0,2][((t+i*7)>>3)%4]},m.x,m.y-10,.9)});
+ const px=Math.min(150,-30+t*.9),mv=px<150,ME=Object.assign({},S.char,{held:PV.done.ride?'popcorn':S.char.held});spr(a,ME,{walk:mv?[0,1,0,2][(t>>3)%4]:0,blink:t%150<6,talk:!mv&&(t>>5)%3===0},px,118,1.6);
+ if(!PV.open){a.fillStyle='rgba(246,201,76,.15)';a.fillRect(0,0,320,180)}}
+
 // ===================== ACHIEVEMENTS =====================
 const ACH=[
  ['first_film','🎬','Lights, Camera, Action','Release your first film',()=>S.films.length>=1,{m:500}],
@@ -2299,6 +2507,8 @@ const ACH=[
  ['jetset','✈️','Jet Setter','Travel to 3 regional offices',()=>(S.trips||0)>=3,{rep:2}],
  ['bigteam','👥','Big Team','Employ 50 staff',()=>staffCount()>=50,{rep:3}],
  ['selfstar','🌟','Triple Threat','Star in 3 of your own productions',()=>(S.selfRoles||0)>=3,{fans:15000,rep:3}],
+ ['superstar','⭐','Star Power','Sign a superstar',()=>S.films.concat(S.shows).some(f=>f.leadT&&f.leadT.superstar||f.costarT&&f.costarT.superstar)||!!(S.prod&&(S.prod.leadT||{}).superstar)||!!(S.tvProd&&(S.tvProd.leadT||{}).superstar),{fans:20000,rep:3}],
+ ['parkvisit','🎡','Park Ambassador','Visit one of your theme parks',()=>S.parks.some(p=>p.lastVisit!=null),{rep:2}],
  ['empire','🏰','Media Empire','Top HQ, a theme park and a cruise ship',()=>S.won,{m:1e8,rep:10}]];
 const rewardTxt=R=>[R.m?fmt(R.m):'',R.rep?`+${R.rep} rep`:'',R.fans?`+${fmtN(R.fans)} fans`:''].filter(Boolean).join(' · ');
 function checkAch(){if(!S)return;ACH.forEach(([k,e,n,d,fn,R])=>{if(S.ach[k])return;let ok=false;try{ok=fn()}catch(x){}if(!ok)return;S.ach[k]=S.day+1;
@@ -2310,7 +2520,7 @@ let tab='studio',modalKind=null,sig='';
 const VERD={SMASH:'SMASH HIT',HIT:'HIT',SOLID:'SOLID',FLOP:'FLOP',BOMB:'BOMB'};
 const vbadge=f=>f.done?`<span class="vb ${f.verdict}">${VERD[f.verdict]}</span>`:`<span class="vb RUN">${f.dist==='stream'?'STREAMING':'IN CINEMAS'}</span>`;
 const sbadge=f=>f.done?`<span class="vb ${SVERD[f.verdict][0]}">${SVERD[f.verdict][1]}</span>`:`<span class="vb RUN">ON AIR</span>`;
-function closeModal(){PK=null;$('modal').classList.add('hidden');$('mbox').classList.remove('awm');SC=null;edTarget='studio';TR=null;OD=null;W=null;modalKind=null;edCtx=null;PE=null;if(S&&S.pending)showDecision()}
+function closeModal(){PK=null;FL=null;PV=null;if(W)W.neg=null;$('modal').classList.add('hidden');$('mbox').classList.remove('awm');SC=null;edTarget='studio';TR=null;OD=null;W=null;modalKind=null;edCtx=null;PE=null;if(S&&S.pending)showDecision()}
 function updateHeader(){if(!S)return;$('sMoney').textContent=fmt(S.money);$('stMoney').classList.toggle('neg',S.money<0);$('sDate').textContent=dateStr(S.day);$('sRep').textContent=Math.round(S.rep)+'/100';$('sFans').textContent=fmtN(S.fans);
  const n=S.lastNet||0;$('sNet').textContent=(n>=0?'+':'')+fmt(n);$('sNet').className=n>=0?'g':'r';
  document.querySelectorAll('#pane [data-cost]').forEach(b=>{b.disabled=S.money<+b.dataset.cost||(b.dataset.needdesk&&staffCount()>=OFFICES[S.office].cap)||!!b.dataset.lock});
@@ -2334,7 +2544,7 @@ function nextGoal(){if(!S.films.length)return 'Make your first movie! Press <b>N
 function pane_studio(){const live=S.films.filter(f=>!f.done);let h='<div class="cols"><div>';
  if(S.prod){const p=S.prod;h+=`<div class="card"><h3>Now Filming</h3><div class="row"><div><div style="font-size:19px;font-weight:700">${esc(p.title)}</div>${p.sub?`<div class="small bl">${esc(p.sub)}</div>`:''}<div class="dim small">${TIERS[p.tier].n} ${p.genre} · ${p.tone} · Dir. ${esc(p.dir)} · ${esc(p.lead)} & ${esc(p.costar)}${p.tieName?` · Tied to ${esc(p.tieName)}`:''}</div></div><span class="pill">${esc(p.loc)}</span></div>
   <div class="bar"><i id="ppBar" style="width:${(1-p.left/p.days)*100}%"></i></div><div class="row small"><span id="ppPhase" class="bl">${p.phase}</span><span class="dim"><b id="ppLeft">${p.left}</b> days left</span></div>
-  ${p.events.length?`<div class="small dim" style="margin-top:6px">On set: ${p.events.map(esc).join(' · ')}</div>`:''}${p.cofin?`<div class="small o">Co-financier takes ${pct(p.cofin)} of gross.</div>`:''}</div>`}
+  ${p.events.length?`<div class="small dim" style="margin-top:6px">On set: ${p.events.map(esc).join(' · ')}</div>`:''}${awayReg(p.reg)?`<button type="button" class="btn ghost sm" style="margin-top:8px" data-a="flyset" data-v="film">✈ Fly to the set in ${esc(REGIONS[p.reg].city)}</button>`:''}${p.cofin?`<div class="small o">Profit participants & co-financiers take ${pct(p.cofin)} of gross.</div>`:''}</div>`}
  else{const broke=S.money<TIERS[0].c&&!live.length&&!S.shows.some(f=>!f.done);
   h+=`<div class="card"><h3>Your film crew is ready</h3><p class="dim" style="margin-bottom:12px">Pitch a new picture: 21 creative and business decisions, from tone, casting and franchise tie-ins to tax incentives, release strategy and the poster.</p><button type="button" class="btn" data-a="new">New Movie</button></div>`;
   if(broke)h+=`<div class="card"><h3>Running on fumes</h3><p class="dim" style="margin-bottom:10px">You can't afford even a shoestring film. An angel investor will back you – for a price.</p><button type="button" class="btn ghost" data-a="angel">Accept $1,000 (−3 reputation)</button></div>`}
@@ -2363,7 +2573,7 @@ function pane_tv(){let h='';
  h+=`<div class="cols"><div>`;
  if(S.tvProd){const p=S.tvProd;h+=`<div class="card"><h3>Now Producing</h3><div class="row"><div><div style="font-size:19px;font-weight:700">${esc(p.title)}${p.season>1?` <span class="bl">· Season ${p.season}</span>`:''}</div><div class="dim small">${TV_TIERS[p.ttier].n} ${p.fmtN} · ${p.eps} eps · ${p.genre} · Showrunner ${esc(p.dir)} · ${esc(p.lead)} & ${esc(p.costar)}${p.tieName?` · Tied to ${esc(p.tieName)}`:''}</div></div><span class="pill">${esc(p.platN)}</span></div>
   <div class="bar vio"><i id="tpBar" style="width:${(1-p.left/p.days)*100}%"></i></div><div class="row small"><span id="tpPhase" class="bl">${p.phase}</span><span class="dim"><b id="tpLeft">${p.left}</b> days left</span></div>
-  ${p.events.length?`<div class="small dim" style="margin-top:6px">In the room: ${p.events.map(esc).join(' · ')}</div>`:''}</div>`}
+  ${p.events.length?`<div class="small dim" style="margin-top:6px">In the room: ${p.events.map(esc).join(' · ')}</div>`:''}${awayReg(p.reg)?`<button type="button" class="btn ghost sm" style="margin-top:8px" data-a="flyset" data-v="tv">✈ Fly to the set in ${esc(REGIONS[p.reg].city)}</button>`:''}</div>`}
  else h+=`<div class="card"><h3>Your TV crew is ready</h3><p class="dim" style="margin-bottom:12px">Develop a new series: format, budget, season length, genre, tie-ins, writers, showrunner, cast, filming base, platform and release strategy.</p><button type="button" class="btn" data-a="newshow">New Series</button></div>`;
  const airing=S.shows.filter(f=>!f.done);
  if(airing.length)h+=`<div class="card"><h3>Now On Air</h3>${airing.map(f=>`<div style="padding:8px 0;border-bottom:1px solid #ffffff0d;cursor:pointer" data-a="show" data-id="${f.id}"><div class="row"><b>${esc(showLabel(f))}</b><span class="small">${f.avgViews}M viewers · Critics <b class="${f.critic>=60?'g':'r'}">${f.critic}%</b> · Audience <b class="${f.audience>=60?'g':'r'}">${f.audience}%</b></span></div>
@@ -2396,7 +2606,7 @@ function pane_empire(){let h='';
   <div class="small dim">Satisfaction ${Math.round(p.sat)}% · Hotels Lv${p.hotel} · ${p.zones.filter(Boolean).length}/5 zones themed${p.parade?' · Night Spectacular':''}${p.fast?' · Express Pass':''}</div><div class="bar"><i style="width:${p.sat}%"></i></div>
   ${zoneChips(p)}
   <div class="row small" style="margin:6px 0"><span>Tickets:</span><div class="chips">${['Value $69','Standard $99','Premium $139'].map((t,i)=>`<button type="button" class="chip ${p.price===i?'on':''}" data-a="price" data-id="${p.id}" data-v="${i}">${t}</button>`).join('')}</div></div>
-  <div class="row" style="margin-top:8px;justify-content:flex-start;gap:6px"><button type="button" class="btn gold sm" data-a="editpark" data-id="${p.id}">Edit Park Zones</button>
+  <div class="row" style="margin-top:8px;justify-content:flex-start;gap:6px"><button type="button" class="btn gold sm" data-a="editpark" data-id="${p.id}">Edit Park Zones</button><button type="button" class="btn blue sm" data-a="visitpark" data-id="${p.id}">🎢 Visit Park</button>
   ${p.hotel<3?`<button type="button" class="btn ghost sm" data-a="hotel" data-id="${p.id}" data-cost="${s.site.c*.2*(p.hotel+1)}" ${S.money<s.site.c*.2*(p.hotel+1)?'disabled':''}>Resort Hotel – ${fmt(s.site.c*.2*(p.hotel+1))}</button>`:''}
   ${!p.parade?`<button type="button" class="btn ghost sm" data-a="parade" data-id="${p.id}" data-cost="${s.site.c*.1}" ${S.money<s.site.c*.1?'disabled':''}>Night Spectacular – ${fmt(s.site.c*.1)}</button>`:''}
   ${!p.fast?`<button type="button" class="btn ghost sm" data-a="fast" data-id="${p.id}" data-cost="${s.site.c*.08}" ${S.money<s.site.c*.08?'disabled':''}>Express Pass – ${fmt(s.site.c*.08)}</button>`:''}</div></div>`});
@@ -2507,7 +2717,16 @@ function pane_map(){const W2=720,H2=310,used=new Set(S.ships.map(s=>s.route));
 function render(){if(!S)return;sig=curSig();const P=$('pane');
  const f={studio:pane_studio,films:pane_films,tv:pane_tv,stream:pane_stream,empire:pane_empire,map:pane_map,upgrades:pane_upgrades,staff:pane_staff,finance:pane_finance,goals:pane_goals,menu:pane_menu}[tab];
  P.innerHTML=f?f():`<div class="card" id="log">${S.log.map(l=>`<div class="li ${l.c}"><span class="d">${dateStr(l.d)}</span>${esc(l.t)}</div>`).join('')||'<div class="dim">Quiet day in Hollywood.</div>'}</div>`;
- const fp=$('founderPrev');if(fp)fp.appendChild(charPreview(S.char,3));updateHeader()}
+ setupCollapse();const fp=$('founderPrev');if(fp)fp.appendChild(charPreview(S.char,3));updateHeader()}
+function setupCollapse(){if(!S)return;S.ui=S.ui||{};const col=S.ui.col||(S.ui.col={});let n=0;
+ document.querySelectorAll('#pane .card').forEach(c=>{const f=c.firstElementChild;if(!f)return;let head=null,h3=null;
+  if(f.tagName==='H3'){head=f;h3=f}else if(f.classList.contains('row')){h3=f.querySelector(':scope>h3');if(h3)head=f}
+  if(!head)return;const key=tab+':'+h3.textContent.replace('▾','').trim();head.classList.add('chead');head.dataset.ckey=key;if(!h3.querySelector('.chev'))h3.insertAdjacentHTML('beforeend','<span class="chev">▾</span>');if(col[key])c.classList.add('collapsed');n++});
+ if(n>=3)$('pane').insertAdjacentHTML('afterbegin','<div class="ctool"><button type="button" class="btn ghost sm" data-cx="1">Collapse all</button><button type="button" class="btn ghost sm" data-cx="0">Expand all</button></div>')}
+const DPRE=/(\d+\.\d\d)\d+/g;
+function dpFix(root){if(!root)return;if(root.nodeType===3){const v=root.nodeValue;if(/\d\.\d{3}/.test(v)){const nv=v.replace(DPRE,'$1');if(nv!==v)root.nodeValue=nv}return}
+ if(root.nodeType!==1||root.tagName==='SCRIPT'||root.tagName==='STYLE')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const v=x.nodeValue;if(/\d\.\d{3}/.test(v)){const nv=v.replace(DPRE,'$1');if(nv!==v)x.nodeValue=nv}}}
+new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')dpFix(m.target);else m.addedNodes.forEach(dpFix)})).observe(document.body,{childList:true,subtree:true,characterData:true});
 function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));render()}
 const ringH=(v,lab)=>`<div class="sc"><div class="ring" style="background:conic-gradient(${v>=60?'var(--green)':v>=40?'var(--orange)':'var(--red)'} ${v*3.6}deg,#20407f 0)"><span>${v}%</span></div><div class="small"><b>${lab}</b><br><span class="dim">${v>=60?'Fresh':'Rotten'}</span></div></div>`;
 const nomCat=f=>f.nomLost||(f.nom&&f.nom.cat)||'';
@@ -2567,7 +2786,7 @@ function spinOff(list,id,toTV){const f=list.find(x=>x.id===id);if(!f||!f.ipId)re
 let tutI=0;
 const TUT=[
  {t:'Welcome to Movie Studio Hero!',art:'char',b:()=>`<p>You are <b>${esc(S.char.name)}</b>, founder of <b>${esc(S.name)}</b>. You start with <b class="y">$1,000</b> and a garage in Reseda, Los Angeles.</p><p class="dim" style="margin-top:8px">Your goal: make movies and TV, reinvest the profits, and grow into a global media empire with theme parks and cruise lines. This quick guide takes about a minute.</p>`},
- {t:'Make a Movie',art:'poster',b:()=>`<ul><li>Press <b>New Movie</b> on the Studio tab to open the 21-step greenlight.</li><li><b>Match genre, tone, audience and rating</b> – the green and red tags show what fits.</li><li>Pick a director, cast with good <b>chemistry</b>, a location, music, effects and marketing.</li><li>Design the <b>poster</b> on the final step, then greenlight it.</li><li>Start small: a <b>Shoestring</b> comedy for families is a safe first film.</li><li>Want the spotlight? <b>Cast yourself</b> as the lead or co-star – you get better with every role.</li><li>At the test screening you can <b>watch the audience</b> react before deciding.</li></ul>`},
+ {t:'Make a Movie',art:'poster',b:()=>`<ul><li>Press <b>New Movie</b> on the Studio tab to open the 21-step greenlight.</li><li><b>Match genre, tone, audience and rating</b> – the green and red tags show what fits.</li><li>Pick a director, cast with good <b>chemistry</b>, a location, music, effects and marketing.</li><li>Design the <b>poster</b> on the final step, then greenlight it.</li><li>Start small: a <b>Shoestring</b> comedy for families is a safe first film.</li><li>Want the spotlight? <b>Cast yourself</b> as the lead or co-star – you get better with every role.</li><li>At the test screening you can <b>watch the audience</b> react before deciding.</li><li>Bigger budgets attract <b>⭐ Superstars</b> – negotiate their fee, or offer a share of the gross.</li><li>Shooting out of state or overseas? Watch your producer <b>fly to the location</b>.</li></ul>`},
  {t:'Release, Results & Awards',art:'emo:🍿 📈 🏆',b:()=>`<ul><li>Before release you get a <b>test screening</b> – re-edit or reshoot if the score is low.</li><li><b>Hits</b> pay bonuses; <b>flops</b> trigger investor claw-backs. Hits become <b>IPs</b>.</li><li>Great films can earn <b>Golden Reel</b> nominations and great shows <b>EFFIE</b> nominations – but only the very best win. Only nominees get an <b>invitation</b>: walk the red carpet, watch the envelope open and choose your acceptance speech. Every result shows whether it was nominated.</li><li>Box office is <b>worldwide gross</b> (max ≈ $3B). Your studio keeps about half, plus home entertainment, streaming and TV licensing after the cinema run.</li></ul>`},
  {t:'Money Matters',art:'emo:💵 📊 🏦',b:()=>`<ul><li><b>Net / day</b> in the header shows royalties minus payroll and upkeep.</li><li>Shoot where <b>tax incentives</b> pay – rebates arrive weeks after release.</li><li>In <b>Finance</b>, borrow money, invest spare cash in funds, or back risky startups.</li></ul>`},
  {t:'Scandals & Decisions',art:'emo:📰 ⚠️ 🛡️',b:()=>`<ul><li>Random crises – tabloid storms, leaks, strikes, lawsuits, merger offers – <b>pause the game</b> until you choose.</li><li>Choices cost money, time or reputation. Some are gambles.</li><li>Crisis Managers, Lawyers, Security, Craft Services and Production Insurance soften the blows.</li></ul>`},
@@ -2595,7 +2814,9 @@ $('pane').addEventListener('change',e=>{const t=e.target;if(!S)return;
  if(t.matches('[data-route]')){const s=S.ships.find(x=>x.id===t.dataset.id);s.route=+t.value;log(`${s.name} now sails the ${ROUTES[s.route].n} route from ${ROUTES[s.route].port}.`);render()}
  if(t.matches('[data-shipip]')){const s=S.ships.find(x=>x.id===t.dataset.id),c=SHIPS.find(x=>x.k===s.cls).c*.08;if(!t.value){s.ip=null;render();return}
   if(spend(c)){s.ip=t.value;log(`${s.name} is rethemed around "${ipById(t.value).name}".`,'y');toast('Ship rethemed','g')}else toast('Not enough cash to retheme.','r');render()}});
-$('pane').addEventListener('click',e=>{if(!S)return;const mk=e.target.closest('[data-mk]');if(mk&&tab==='map'){mapSel=mk.dataset.mk;const i=$('mapInfo');if(i){i.innerHTML=mapInfo();i.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+$('pane').addEventListener('click',e=>{if(!S)return;
+ const cxb=e.target.closest('[data-cx]');if(cxb){S.ui=S.ui||{};const col=S.ui.col||(S.ui.col={}),on=cxb.dataset.cx==='1';document.querySelectorAll('#pane .chead').forEach(h=>{col[h.dataset.ckey]=on;h.parentNode.classList.toggle('collapsed',on)});return}
+ const ch=e.target.closest('.chead');if(ch&&!e.target.closest('button,select,input,a')){S.ui=S.ui||{};const col=S.ui.col||(S.ui.col={}),c=ch.parentNode,on=!c.classList.contains('collapsed');c.classList.toggle('collapsed',on);col[ch.dataset.ckey]=on;return}const mk=e.target.closest('[data-mk]');if(mk&&tab==='map'){mapSel=mk.dataset.mk;const i=$('mapInfo');if(i){i.innerHTML=mapInfo();i.scrollIntoView({block:'nearest',behavior:'smooth'})}return}
  const a=e.target.closest('[data-a]');if(!a)return;let k=a.dataset.k,id=a.dataset.id,v=a.dataset.v;
  if(a.dataset.a.startsWith('svcmkt:')){S.svc.regions[a.dataset.a.slice(7)].mkt=+v;render();return}
  switch(a.dataset.a){
@@ -2608,6 +2829,8 @@ $('pane').addEventListener('click',e=>{if(!S)return;const mk=e.target.closest('[
   case'editlogo':openLogoEditor(false);break;
   case'editchar':openCharEditor(false);break;
   case'editpark':openParkEditor(id,0);break;
+  case'flyset':openFlight(v==='tv'?S.tvProd:S.prod,v==='tv');break;
+  case'visitpark':openParkVisit(id);break;
   case'svclaunch':if(!S.svc&&S.office>=3&&S.money>=SVC_LAUNCH)askModal('Launch Your Streaming Service','Name your new streaming service.','Launch for '+fmt(SVC_LAUNCH),n=>{n=(n||'').trim().slice(0,24);if(!n||S.svc||!spend(SVC_LAUNCH))return;S.svc=newSvc(n);catEligible().slice().sort((x,y)=>appealOf(y)-appealOf(x)).forEach(f=>svcAdd(catKey(f)));syncSvcPlat();log(`${S.name} launches its own streaming service, ${n}, in North America!`,'y');toast(`${n} is live!`,'g');floatTxt('STREAMING!','#a78bfa');checkAch();render();if(own('stream'))setTimeout(offerMerge,50)},S.name.split(' ')[0]+'+');break;
   case'svcmerge':offerMerge();break;
   case'svcname':askModal('Rename Service','Enter a new name for your streaming service.','Rename',n=>{n=(n||'').trim().slice(0,24);if(n){S.svc.name=n;syncSvcPlat();log(`The streaming service rebrands as ${n}.`);render()}},S.svc.name);break;
@@ -2678,6 +2901,8 @@ $('mbox').addEventListener('click',e=>{
  if(modalKind==='trip'){tripClick(e);return}
  if(modalKind==='svcpick'){slotPickClick(e);return}
  if(modalKind==='merge'){mergeClick(e);return}
+ if(modalKind==='flight'){flClick(e);return}
+ if(modalKind==='pvisit'){pvClick(e);return}
  if(modalKind==='park'){const z=e.target.closest('[data-pz]');if(z){PE.z=+z.dataset.pz;const zz=S.parks.find(x=>x.id===PE.pid).zones[PE.z];PE.ride=zz?zz.ride:'coaster';PE.ip='';drawParkEditor();return}
   const pr=e.target.closest('[data-pr]');if(pr){PE.ride=pr.dataset.pr;drawParkEditor();return}
   const pa=e.target.closest('[data-pa]');if(pa)parkAction(pa.dataset.pa);return}
@@ -2698,7 +2923,7 @@ $('mbox').addEventListener('click',e=>{
   case'spinoff':if(!S.tvProd)spinOff(S.films,mid,true);break;
   case'movie':if(!S.prod)spinOff(S.shows,mid,false);break}});
 const edFirstActive=()=>(modalKind==='logo'||modalKind==='char')&&edFirst;
-document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!S)return;if(modalKind==='trip'){TR=null;closeModal();render();return}if(modalKind==='screen'){SC=null;$('mbox').classList.remove('awm');if(S.pending)showDecision();return}if(modalKind==='orig'||modalKind==='svcpick'){closeModal();render();return}if(modalKind==='tut'){endTutorial();return}if(modalKind==='poster'){posterBack();return}if(modalKind==='park'){parkAction('close');return}if(['wiz','film','show','logo','char','ask'].includes(modalKind)&&!edFirstActive())closeModal()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!S)return;if(modalKind==='trip'||modalKind==='flight'||modalKind==='pvisit'){TR=null;closeModal();render();return}if(modalKind==='screen'){SC=null;$('mbox').classList.remove('awm');if(S.pending)showDecision();return}if(modalKind==='orig'||modalKind==='svcpick'){closeModal();render();return}if(modalKind==='tut'){endTutorial();return}if(modalKind==='poster'){posterBack();return}if(modalKind==='park'){parkAction('close');return}if(['wiz','film','show','logo','char','ask'].includes(modalKind)&&!edFirstActive())closeModal()});
 
 // ===================== PIXEL SCENE =====================
 const cv=$('scene'),CW=320,CH=170;cx=cv.getContext('2d');cx.imageSmoothingEnabled=false;
@@ -2748,7 +2973,9 @@ function updateSign(){const live=S?S.films.find(f=>!f.done):null,air=S?S.shows.f
  const l1=!S?'WELCOME TO':live?'NOW SHOWING':S.prod?'COMING SOON':air?'NOW ON AIR':S.tvProd?'NEW SERIES SOON':'NOW HIRING';
  const l2=!S?'MOVIE STUDIO HERO':live?live.title:S.prod?S.prod.title:air?showLabel(air):S.tvProd?S.tvProd.title:S.name;
  const k=l1+'|'+l2;if(k!==signKey){signKey=k;$('signL1').textContent=l1;$('signL2').textContent=l2;$('signL2').classList.toggle('long',l2.length>16)}}
-function scene(){fr++;const o=S?S.office:0;
+const CINE=['awards','flight','pvisit','screen','trip'];
+function scene(){fr++;const cineOpen=CINE.includes(modalKind)&&!$('modal').classList.contains('hidden');$('modal').classList.toggle('cine',cineOpen);if(cineOpen){if(modalKind==='awards')drawAwards();if(modalKind==='trip')drawCity();if(modalKind==='screen')drawScreening();if(modalKind==='flight')drawFlight();if(modalKind==='pvisit')drawParkVisit();requestAnimationFrame(scene);return}
+ const o=S?S.office:0;
  const WALL=[['#4b3f36','#3d332c'],['#45505e','#39434f'],['#4a5468','#3d4659'],['#2c3e6b','#24345c'],['#1f3266','#192a57'],['#14204a','#0f1a3d']][o];
  const FLOOR=[['#5b4a3c','#4f4034'],['#6b6f78','#5e626a'],['#8a6a48','#7a5c3d'],['#7a5a3e','#6a4d34'],['#2f2a3f','#27233a'],['#d8d4cc','#c6c1b8']][o];
  R(0,0,CW,96,WALL[0]);for(let x=0;x<CW;x+=16){R(x,4,1,56,WALL[1]);for(let y=10;y<58;y+=12)R(x+8,y,1,1,shade(WALL[0],1.12))}
@@ -2800,14 +3027,18 @@ function scene(){fr++;const o=S?S.office:0;
   if(i<n){for(let k=0;k<3;k++)R(dx+22,dy-9+k*2,2+(((fr>>4)+k+i)%8),1,['#5ad1ff','#f6c94c','#7ee08a'][k]);R(dx+2,dy-3,3,3,'#e8e8e8');R(dx+14,dy-2,5,2,'#d8d8d8');R(dx+14,dy-3,4,1,'#f4f4f4')}
   else{R(dx+3,dy-2,6,2,'#c9b48a')}}
  const ME=S?S.char:DEF_CHAR;
- if(S&&S.prod){const p=S.prod,green=GENRES[p.genre].vfx;
-  if(green){R(232,92,78,50,'#2fae4a');R(232,92,78,2,'#279a40');for(let x=236;x<308;x+=12)R(x,96,1,44,'#33b850')}
-  else{R(234,92,74,46,'#4a3f5e');R(234,92,74,2,'#5a4f70');R(250,100,18,14,'#2a2440');R(251,101,16,12,'#7cc4ff55');R(282,104,16,26,'#5a3a2a');R(283,105,14,24,'#6a4632')}
+ const PR=S?(S.prod||S.tvProd):null;
+ if(PR){const p=PR,isTV=!S.prod,kind=locKind(p,isTV),away=awayReg(p.reg),rg=REGIONS[p.reg]||REGIONS.LA;
+  drawLoc(cx,232,90,78,52,kind,fr);
+  const lab=away?'ON LOCATION · '+rg.city.toUpperCase():/studio|green|garage/.test(kind)?(isTV?'TV STAGE':'STAGE 1'):kind==='tvset'?'TV STAGE':'ON LOCATION · '+String(p.loc).split(',')[0].toUpperCase();
+  cx.font='bold 4px "Segoe UI",Arial,sans-serif';const lw=Math.min(76,Math.ceil(cx.measureText(lab).width)+4);R(233,91,lw,6,'rgba(0,0,0,.6)');cx.fillStyle='#ffd77a';cx.fillText(lab,235,95.5);
+  if(isTV){const on=(fr>>5)%2;R(262,80,28,8,'#1a0a0c');R(263,81,26,6,on?'#e02d3c':'#4a1a1f');cx.fillStyle=on?'#ffffff':'#8a5058';cx.font='bold 4.5px "Segoe UI",Arial,sans-serif';cx.fillText('APPLAUSE',265,85.6)}
   cx.fillStyle='rgba(255,240,180,0.13)';cx.beginPath();cx.moveTo(300,100);cx.lineTo(236,150);cx.lineTo(284,150);cx.closePath();cx.fill();
   R(305,100,1,44,'#333');R(301,144,9,2,'#333');R(299,95,9,7,'#222');R(299,97,2,3,'#fff6c8');
   for(let i=0;i<40;i++)R(212+i*2,152+Math.round(Math.sin(i/3)*1.5),2,1,'#1a1a1a');
-  drawPerson(250,112,p.selfLead?ME:CREW[1],{talk:1,blink:fr%160<6});
-  if(p.tier>=2)drawPerson(266,114,CREW[3],{blink:(fr+50)%170<6});
+  const leadSelf=p.leadT?!!p.leadT.self:!!p.selfLead,coSelf=!!(p.costarT&&p.costarT.self);
+  drawPerson(250,112,leadSelf?ME:lookFor(p.lead),{talk:1,blink:fr%160<6});
+  drawPerson(266,114,coSelf?ME:lookFor(p.costar),{blink:(fr+50)%170<6,talk:(fr>>6)%2});
   drawPerson(284,118,CREW[2],{});line(295,135,268,103,'#8a8a8a');R(265,100,6,4,'#555');R(266,101,4,2,'#777');
   drawPerson(194,118,CREW[0],{});camera(212,118);
   R(226,150,12,2,'#8b5e34');R(226,140,12,5,'#1c1c1c');R(227,145,1,8,'#5e3d20');R(237,145,1,8,'#5e3d20');
@@ -2829,6 +3060,8 @@ function scene(){fr++;const o=S?S.office:0;
  if(modalKind==='awards')drawAwards();
  if(modalKind==='trip')drawCity();
  if(modalKind==='screen')drawScreening();
+ if(modalKind==='flight')drawFlight();
+ if(modalKind==='pvisit')drawParkVisit();
  requestAnimationFrame(scene)}
 
 // ===================== LA NIGHT SKYLINE BACKGROUND =====================
@@ -2857,7 +3090,7 @@ function bgDraw(t){const c=BG.c,g=c.getContext('2d'),W=BG.w,H=BG.h;g.imageSmooth
  g.fillStyle='#07070f';g.fillRect(0,gy,W,H-gy);for(let i=0;i<W;i+=3){const k=((i+t/60)%W);g.fillStyle='rgba(255,90,70,.9)';g.fillRect(Math.round(k),gy+3,1,1);const k2=((i*1.7-t/45)%W+W)%W;g.fillStyle='rgba(255,240,200,.9)';g.fillRect(Math.round(k2),gy+6,1,1)}
  g.fillStyle='#02030a';[[.04,46],[.09,38],[.5,30],[.78,42],[.97,50]].forEach(([fx,h])=>{const px=Math.round(W*fx),by=H;for(let i=0;i<h;i++)g.fillRect(px+Math.round(Math.sin(i/11)*2),by-i,2,1);const tx=px+Math.round(Math.sin(h/11)*2),ty=by-h;
   [[-1,0],[1,0],[-1,1],[1,1],[0,-1],[-1,-1],[1,-1]].forEach(([dx,dy])=>{for(let k=1;k<9;k++)g.fillRect(tx+dx*k,ty+dy*Math.ceil(k/2)+(dx?Math.floor(k*k/14):0),2,1)})})}
-function bgLoop(t){if(t-BG.last>60){BG.last=t;bgDraw(t)}requestAnimationFrame(bgLoop)}
+function bgLoop(t){if(t-BG.last>60&&!(CINE.includes(modalKind)&&!$('modal').classList.contains('hidden'))){BG.last=t;bgDraw(t)}requestAnimationFrame(bgLoop)}
 bgSize();addEventListener('resize',()=>{bgSize();bgDraw(performance.now())});requestAnimationFrame(bgLoop);
 // ===================== BOOT =====================
 // Home-screen logo: loads logo.png from the same folder as this HTML file; falls back to the built-in pixel version if it's missing.
