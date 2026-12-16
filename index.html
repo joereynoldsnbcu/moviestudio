@@ -701,7 +701,7 @@ const sv=k=>(S.staff[k]||0)*staffMult(k);
 const SVO=()=>{const o={};for(const k in S.staff)o[k]=sv(k);return o};
 const promoCost=k=>Math.round(hireCostN(Math.max(1,S.staff[k]))*1.2*(lvOf(k)+1)*Math.max(1,S.staff[k]));
 const trainCost=k=>Math.round(1500*Math.max(1,S.staff[k])*Math.pow(trOf(k)+1,2));
-const salary=()=>{let t=0;for(const k in S.staff){let r=0;for(let i=0;i<S.staff[k];i++)r+=hireCostN(i)*.004;t+=r*(1+.3*lvOf(k))}return t*(asstIs('fin')?1-.08*asstM():1)+asstSal()};
+const salary=()=>{let t=0;for(const k in S.staff){let r=0;for(let i=0;i<S.staff[k];i++)r+=hireCostN(i)*.004;t+=r*(1+.3*lvOf(k))}return t*(asstIs('fin')?1-.08*asstM():1)+asstSal()+delegFee()};
 const lifeGross=()=>S.films.reduce((a,f)=>a+f.gross,0)+S.shows.reduce((a,f)=>a+f.gross,0);
 const activeRivals=()=>{const l=RIVAL_STUDIOS.filter(x=>!S.rivals[x.k]).map(x=>x.n);return l.length?l:['Indie Upstart Films','Garage Kid Productions']};
 const awayReg=reg=>reg&&reg!=='LA'&&reg!=='CA';
@@ -717,7 +717,7 @@ function mix(a,b,t){const A=parseInt(a.slice(1),16),B=parseInt(b.slice(1),16);re
 
 // ===================== LOGO =====================
 const LOGO_SHAPES={xmark:'Universal X (pixel)',globe:'Globe',circle:'Circle',oval:'Oval',shield:'Shield',crest:'Royal Crest',square:'Rounded',badge:'Starburst',burst:'Cloud Burst',star:'Big Star',reel:'Film Reel',can:'Film Can',banner:'Banner',pennant:'Pennant',hexagon:'Hexagon',pentagon:'Pentagon',octagon:'Octagon',diamond:'Diamond',ticket:'Ticket',clapper:'Clapperboard',laurel:'Laurel',deco:'Art Deco',heart:'Heart',tv:'Retro TV'};
-const LOGO_ICONS={none:'None',star:'Star',globe:'Globe',mountain:'Mountain',reel:'Reel',crown:'Crown',bolt:'Bolt',sun:'Sun',palm:'Palm',spot:'Spotlights',camera:'Camera',clapper:'Clapper',masks:'Masks',rocket:'Rocket',heart:'Heart',gem:'Gem',moon:'Moon',wave:'Wave',flame:'Flame',popcorn:'Popcorn',ticket:'Ticket',film:'Film Strip',quill:'Quill',compass:'Compass',trophy:'Trophy',anchor:'Anchor',eye:'Eye',note:'Music Note',aperture:'Lens Aperture',tree:'Tree',lighthouse:'Lighthouse',planet:'Planet',key:'Key',bird:'Bird',atom:'Atom',castle:'Castle',leaf:'Leaf',paw:'Paw',sword:'Sword',snowflake:'Snowflake',ship:'Ship'};
+const LOGO_ICONS={none:'None',star:'Star',globe:'Globe',mountain:'Mountain',reel:'Reel',crown:'Crown',bolt:'Bolt',sun:'Sun',palm:'Palm',spot:'Spotlights',camera:'Camera',clapper:'Clapper',masks:'Masks',rocket:'Rocket',heart:'Heart',gem:'Gem',moon:'Moon',wave:'Wave',flame:'Flame',popcorn:'Popcorn',ticket:'Ticket',film:'Film Strip',quill:'Quill',compass:'Compass',trophy:'Trophy',anchor:'Anchor',eye:'Eye',note:'Music Note',aperture:'Lens Aperture',tree:'Tree',lighthouse:'Lighthouse',planet:'Planet',key:'Key',bird:'Bird',atom:'Atom',castle:'Castle',leaf:'Leaf',paw:'Paw',bear:'Bear',sword:'Sword',snowflake:'Snowflake',ship:'Ship'};
 const LOGO_FONTS={pixel:['Pixel','"Courier New",monospace',700],sans:['Modern','Bahnschrift,"Segoe UI",Arial,sans-serif',700],serif:['Classic','Georgia,"Times New Roman",serif',700],cond:['Bold Block','Impact,"Arial Narrow",sans-serif',400],script:['Script','"Brush Script MT","Segoe Script",cursive',400],mono:['Typewriter','"Courier New",monospace',700],round:['Rounded','"Arial Rounded MT Bold","Trebuchet MS",sans-serif',700],elegant:['Elegant','"Palatino Linotype","Book Antiqua",Palatino,serif',700,1],wide:['Wide','Verdana,Geneva,sans-serif',700],stencil:['Stencil','Stencil,"Stencil Std",Impact,sans-serif',400],gothic:['Engraved','"Copperplate Gothic Bold",Copperplate,"Palatino Linotype",serif',700],slab:['Slab Serif','Rockwell,"Roboto Slab",Georgia,serif',700],hand:['Handwritten','"Segoe Print","Bradley Hand","Comic Sans MS",cursive',700],futur:['Futuristic','"OCR A Extended",Consolas,"Lucida Console",monospace',700]};
 const LOGO_FILLS={solid:'Solid',gradient:'Gradient',radial:'Radial Glow',rays:'Sun Rays',stripes:'Stripes',split:'Split',dots:'Polka Dots',checker:'Checkerboard',starfield:'Starfield',waves:'Waves',grid:'Grid'};
 const LOGO_BORDERS={single:'Single',double:'Double',thick:'Thick',dashed:'Dashed',none:'None'};
@@ -802,6 +802,7 @@ function iconSVG(k,cx,cy,s,c,bg){const p=pts=>pts.map(([x,y])=>`${(cx+x*s).toFix
  case'atom':return `<g fill="none" stroke="${c}" stroke-width="${s*.11}">${[0,60,120].map(r=>`<ellipse cx="${cx}" cy="${cy}" rx="${s}" ry="${s*.38}" transform="rotate(${r} ${cx} ${cy})"/>`).join('')}</g><circle cx="${cx}" cy="${cy}" r="${s*.2}" fill="${c}"/>`;
  case'castle':return `<polygon points="${p([[-1,1],[-1,-.4],[-.8,-.4],[-.8,-.6],[-.6,-.6],[-.6,-.4],[-.35,-.4],[-.35,-.8],[-.1,-1],[.1,-1],[.35,-.8],[.35,-.4],[.6,-.4],[.6,-.6],[.8,-.6],[.8,-.4],[1,-.4],[1,1]])}" fill="${c}"/><path d="M${cx-s*.22} ${cy+s}V${cy+s*.45}A${s*.22} ${s*.22} 0 0 1 ${cx+s*.22} ${cy+s*.45}V${cy+s}Z" fill="${bg}"/>`;
  case'leaf':return `<path d="M${cx-s*.8} ${cy+s*.8}C${cx-s*.9} ${cy-s*.2} ${cx-s*.1} ${cy-s} ${cx+s*.9} ${cy-s*.9}C${cx+s*.8} ${cy+s*.1} ${cx} ${cy+s*.9} ${cx-s*.8} ${cy+s*.8}Z" fill="${c}"/><path d="M${cx-s*.8} ${cy+s*.8}L${cx+s*.6} ${cy-s*.6}" stroke="${dk}" stroke-width="${s*.08}"/>`;
+ case'bear':{const B=(x,y,rx,ry,col)=>`<ellipse cx="${cx+x*s}" cy="${cy+y*s}" rx="${rx*s}" ry="${ry*s}" fill="${col}"/>`;return B(-.62,-.62,.3,.3,c)+B(.62,-.62,.3,.3,c)+B(-.62,-.62,.14,.14,bg)+B(.62,-.62,.14,.14,bg)+B(0,.08,.86,.8,c)+B(0,.42,.38,.28,bg)+B(0,.3,.13,.09,c)+B(-.32,-.14,.09,.11,bg)+B(.32,-.14,.09,.11,bg)+`<path d="M${cx-s*.12} ${cy+s*.5}Q${cx} ${cy+s*.6} ${cx+s*.12} ${cy+s*.5}" stroke="${c}" stroke-width="${s*.06}" fill="none"/>`}
  case'paw':return `<ellipse cx="${cx}" cy="${cy+s*.35}" rx="${s*.5}" ry="${s*.42}" fill="${c}"/>`+[[-.65,-.15],[-.25,-.6],[.25,-.6],[.65,-.15]].map(([x,y])=>`<ellipse cx="${cx+x*s}" cy="${cy+y*s}" rx="${s*.2}" ry="${s*.26}" fill="${c}"/>`).join('');
  case'sword':return `<polygon points="${p([[-.08,.45],[-.08,-.85],[0,-1],[.08,-.85],[.08,.45]])}" fill="${c}"/><rect x="${cx-s*.45}" y="${cy+s*.42}" width="${s*.9}" height="${s*.12}" fill="${c}"/><rect x="${cx-s*.07}" y="${cy+s*.54}" width="${s*.14}" height="${s*.36}" fill="${c}"/><circle cx="${cx}" cy="${cy+s*.95}" r="${s*.1}" fill="${c}"/>`;
  case'snowflake':return `<g stroke="${c}" stroke-width="${s*.12}" stroke-linecap="round">${[0,60,120].map(r=>`<g transform="rotate(${r} ${cx} ${cy})"><line x1="${cx}" y1="${cy-s}" x2="${cx}" y2="${cy+s}"/><line x1="${cx}" y1="${cy-s*.6}" x2="${cx-s*.25}" y2="${cy-s*.85}"/><line x1="${cx}" y1="${cy-s*.6}" x2="${cx+s*.25}" y2="${cy-s*.85}"/><line x1="${cx}" y1="${cy+s*.6}" x2="${cx-s*.25}" y2="${cy+s*.85}"/><line x1="${cx}" y1="${cy+s*.6}" x2="${cx+s*.25}" y2="${cy+s*.85}"/></g>`).join('')}</g>`;
@@ -1746,7 +1747,7 @@ const TVPILOT={id:'pilot',t:'Pilot Screening',x:c=>`Executives at <b>${esc(S.tvP
  ch:[{t:'Lock the season as is',d:'No changes.',f:()=>'The season heads to air as planned.'},
   {t:'Re-edit & recut the pilot',d:()=>`Costs ${fmt(tvBase()*.03)}, +3 days, modest improvement.`,f:()=>{tdays(3);tq(.35);return `A tighter pilot. Paid ${pay(tvBase()*.03)}.`}},
   {t:'Reshoot the pilot',d:()=>`Costs ${fmt(tvBase()*.1)}, +6 days, big improvement.`,f:()=>{tdays(6);tq(.8);return `The new pilot pops. Paid ${pay(tvBase()*.1)}.`}}]};
-function trigger(def,ctx){S.pending={id:def.id,ctx:ctx||(def.ctx?def.ctx():{})};S.history.scandals++;showDecision()}
+function trigger(def,ctx){if(dOn('inc')&&INCIDENT_IDS.has(def.id)&&!(ctx&&ctx.noDeleg)){autoResolve(def,ctx||(def.ctx?def.ctx():{}));return}S.pending={id:def.id,ctx:ctx||(def.ctx?def.ctx():{})};S.history.scandals++;showDecision()}
 function findDef(id){return id==='test'?TESTSCREEN:id==='pilot'?TVPILOT:SCANDALS.find(s=>s.id===id)}
 function showDecision(){const P=S.pending,def=findDef(P.id);if(!def){S.pending=null;return}modalKind='dec';
  const dd=c=>typeof c.d==='function'?c.d(P.ctx):c.d,prodDec=P.id==='test'||P.id==='pilot';
@@ -1794,7 +1795,7 @@ function tickDay(){if(S.over)return;if(['flight','pvisit','hvisit','game','expo'
  S.ips.forEach(ip=>ip.fame=Math.max(5,ip.fame*.9997));
  S.parks.forEach(p=>{const zs=p.zones.filter(Boolean),tgt=55+zs.length*7+zs.reduce((a,z)=>a+RIDES[z.ride].sat,0)+p.hotel*4-p.price*12+(p.parade?5:0)-(p.fast?2:0);p.sat=clamp(p.sat+(tgt-p.sat)*.03,10,100)});
  S.ships.forEach(s=>{const tgt=65+s.lv*8+(s.ip?6:0)+(S.island?5:0);s.sat+=(tgt-s.sat)*.03});
- tickInvest();tickSvc();tickHomes();tickSports();tickGaming();tickAsst();tickExRival();
+ tickInvest();tickSvc();tickHomes();tickSports();tickGaming();tickAsst();tickExRival();tickDeleg();
  const F=dailyFlows();if(S.svc)S.svc.revTot+=F.svcRev;S.money+=F.net;S.stats.inc+=F.inc;S.stats.exp+=F.exp;S.lastNet=F.net;
  if(F.net>=1&&S.day%3===0)floatTxt('+'+fmt(F.net));
  if(S.money<0&&S.day%10===0)toast('You are overdrawn – interest is accruing!','r');
@@ -2908,6 +2909,34 @@ function hAmbient(a,D,t){
  a.globalCompositeOperation='lighter';a.fillStyle='rgba(255,236,200,.045)';a.beginPath();a.moveTo(150,18);a.lineTo(222,18);a.lineTo(190,180);a.lineTo(70,180);a.fill();a.beginPath();a.moveTo(228,18);a.lineTo(300,18);a.lineTo(300,180);a.lineTo(170,180);a.fill();
  for(let i=0;i<18;i++){const ph=((t*.25+i*37)%160)/160,x=150+((i*53)%140)-ph*50,y=24+ph*140;a.fillStyle=`rgba(255,250,230,${.5*Math.sin(ph*Math.PI)})`;a.fillRect(x,y,.6,.6)}
  a.globalCompositeOperation='source-over';a.fillStyle='rgba(255,214,170,.035)';a.fillRect(0,0,320,180);a.restore()}
+// ---------- v23 detail pass: lived-in objects, wall fixtures, reflections, contact shadows ----------
+function hDetail(a,D,t,site){const rn=bgSeed(hashStr('dt'+site+D.wall+D.sofa+D.table));
+ // wall fixtures: light switch, power outlets, thermostat, crown-light trim
+ Q(a,128,88,5,8,'#f4f1ea');Q(a,128,88,5,.5,'#ffffff');Q(a,129.8,90,1.4,4,'#d6d0c4');Q(a,128,95.6,5,.4,'rgba(0,0,0,.25)');
+ [[16,108],[130,108],[288,108]].forEach(([x,y])=>{Q(a,x,y,5,4,'#f4f1ea');Q(a,x+1,y+1,1,1.4,'#6b6f78');Q(a,x+3,y+1,1,1.4,'#6b6f78');Q(a,x,y+3.6,5,.4,'rgba(0,0,0,.2)')});
+ RR(a,116,88,8,8,1,'#f4f1ea');EL(a,120,92,2.6,2.6,'#1b1b20');a.fillStyle='#4fd88a';a.font='bold 2.4px Bahnschrift,Arial';a.fillText('21°',118.4,93);
+ // framed family photos on a picture ledge near the window
+ Q(a,96,78,40,1.4,'#6b4428');Q(a,96,79.4,40,.6,'rgba(0,0,0,.3)');[[98,70,7,8,'#e8b4b8'],[107,68,9,10,'#9fc5e8'],[118,71,6,7,'#f6c94c'],[126,69,8,9,'#a3b18a']].forEach(([x,y,w,h,c],i)=>{Q(a,x-.6,y-.6,w+1.2,h+1.2,i%2?'#1b1b20':'#c9a227');Q(a,x,y,w,h,'#f4f1ea');Q(a,x+.6,y+.6,w-1.2,h-1.2,c);EL(a,x+w/2,y+h*.45,w*.18,h*.16,'#f1c9a5');Q(a,x+w*.3,y+h*.6,w*.4,h*.3,shade(c,.7))});
+ // sofa throw blanket & book on the sofa if there is one
+ if(D.sofa>0){const so=HOPT(D,'sofa'),bc=mix(so[1]||'#888','#f4f1ea',.55);a.fillStyle=bc;a.beginPath();a.moveTo(96,104);a.quadraticCurveTo(112,100,118,108);a.lineTo(116,126);a.quadraticCurveTo(108,128,100,126);a.closePath();a.fill();for(let k=0;k<5;k++)Q(a,100+k*3.4,106,.5,19,shade(bc,.85));for(let k=0;k<6;k++)Q(a,99+k*3,126,.6,2,shade(bc,.75));
+  RR(a,52,114,10,3,.6,'#7a1c2e');Q(a,52,114,10,.6,'#f3ead8');Q(a,61.4,114,.6,3,'#c9a227')}
+ // coffee table life: mug with steam, magazines, remote
+ if(D.table>0){RR(a,70,136,12,7,1,'#e9e2d2');RR(a,72,135,12,7,1,'#1f3a6b');Q(a,73,136,8,.6,'#ffffff55');RR(a,96,137,4,4,1,'#f4f1ea');EL(a,98,137,2,.8,'#5a3a22');Q(a,100,138,1.2,2,'#f4f1ea');
+  for(let k=0;k<3;k++){const ph=((t*.5+k*20)%60)/60;a.fillStyle=`rgba(255,255,255,${.35*(1-ph)})`;EL(a,98+Math.sin(ph*6+k)*1.2,135-ph*10,.8+ph,.8+ph,`rgba(255,255,255,${.35*(1-ph)})`)}
+  RR(a,86,139,8,2,.6,'#1b1b20');EL(a,88,140,.4,.4,'#e2553f')}
+ // floor reflections & contact shadows under furniture (glossy floors reflect more)
+ const fl=HOPT(D,'floor'),gloss=/marble|polished|epoxy|travertine|concrete|black/i.test(fl[0])?.18:.07;
+ a.save();a.globalAlpha=gloss;a.translate(0,262);a.scale(1,-1);a.beginPath();a.rect(0,124,320,20);a.clip();if(D.sofa>0)hSofa(a,HOPT(D,'sofa'));if(D.feature>0)hFeature(a,HOPT(D,'feature'),t);a.restore();
+ // light wear & detail on the floor near the sofa: slippers, dog bowl if a pet accent exists
+ if(D.sofa>0){[[38,150],[46,152]].forEach(([x,y],i)=>{EL(a,x,y,4,1.6,'#e8b4b8');EL(a,x-1,y-.4,2,.8,'#f9d6db')})}
+ const sd=HOPT(D,'side');if(/dog|cat|pet|puppy/i.test(sd[0])){EL(a,180,160,5,1.6,'#c0392b');EL(a,180,159.4,4,1,'#7a4a24')}
+ // cushion texture & stitching noise for richness
+ for(let i=0;i<70;i++){const x=20+rn()*280,y=126+rn()*50;a.fillStyle=rn()<.5?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)';a.fillRect(x,y,rn()*6+1,.4)}
+ // window light pool on the floor with soft edges
+ a.save();a.globalCompositeOperation='lighter';const wg=a.createLinearGradient(0,124,0,180);wg.addColorStop(0,'rgba(255,240,210,.12)');wg.addColorStop(1,'rgba(255,240,210,0)');a.fillStyle=wg;a.beginPath();a.moveTo(160,124);a.lineTo(296,124);a.lineTo(318,180);a.lineTo(178,180);a.fill();
+ // window mullion shadow lines across the light pool
+ a.globalCompositeOperation='source-over';a.fillStyle='rgba(0,0,0,.05)';a.beginPath();a.moveTo(224,124);a.lineTo(228,124);a.lineTo(250,180);a.lineTo(244,180);a.fill();a.restore()}
+
 // ---------- exteriors ----------
 function xLand(a,s,t,front){const sw=Math.sin(t/50)*.5;
  const palm=(x,h,lean)=>{a.strokeStyle='#7a5a3a';a.lineWidth=2.4;a.beginPath();a.moveTo(x,170);a.quadraticCurveTo(x+lean,170-h/2,x+lean*1.4,170-h);a.stroke();for(let k=0;k<h;k+=4)Q(a,x+lean*(k/h)*1.4-1.2,170-k,2.4,.5,'#5a3a22');const tx=x+lean*1.4,ty=170-h;for(let k=0;k<9;k++){const an=-Math.PI/2+(k-4)*.42+sw*.05;a.strokeStyle=k%2?'#2e7d32':'#43a047';a.lineWidth=1.2;a.beginPath();a.moveTo(tx,ty);a.quadraticCurveTo(tx+Math.cos(an)*10,ty+Math.sin(an)*10-4,tx+Math.cos(an)*20,ty+Math.sin(an)*8+6);a.stroke()}EL(a,tx,ty+2,2.4,2,'#6b4a2c')};
@@ -2994,7 +3023,7 @@ function drawHome(a,h,t,o){o=o||{};const D=decorOf(h);a.imageSmoothingEnabled=fa
   if(!c){const k=GFX.hi?3:2;c=document.createElement('canvas');c.width=320*k;c.height=180*k;const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);roomStatic(g,h);if(ROOMC.size>24)ROOMC.clear();ROOMC.set(key,c)}
   const ps=a.imageSmoothingEnabled;a.imageSmoothingEnabled=true;a.drawImage(c,0,0,320,180);a.imageSmoothingEnabled=ps}
  hWindow(a,h,t,HOPT(D,'curt'));hArt(a,HOPT(D,'art'),t);hShelf(a,HOPT(D,'shelf'),t);hPlant(a,HOPT(D,'plant'),t);hLight(a,HOPT(D,'light'),t);hSide(a,HOPT(D,'side'),t);hSofa(a,HOPT(D,'sofa'));hTable(a,HOPT(D,'table'),t);hFeature(a,HOPT(D,'feature'),t);
- hAmbient(a,D,t);if(!o.noglow)hLightGlow(a,HOPT(D,'light'),t)}
+ hDetail(a,D,t,h.site);hAmbient(a,D,t);if(!o.noglow)hLightGlow(a,HOPT(D,'light'),t)}
 function drawLying(a,look,t,onSofa,D){const sc=1.5,sp=sprite(Object.assign({},look,{held:'none'}),{blink:1}),cxp=onSofa?72:150,cyp=onSofa?108.5:150;
  const breathe=Math.sin(t/28)*.35;
  if(onSofa){EL(a,30,114,8,4.6,'#f3ede0');EL(a,29,113,5,2.4,'#ffffff')}else{RR(a,cxp-34,cyp+6,24,5,2,'#f3ede0')}
@@ -3315,7 +3344,7 @@ const RIVAL_STREAMERS=['Streamly','AdWave','Crest+','Galaxia Sports','Velocity T
 const SPONSORS=['Velo Energy','Nimbus Air','Quanta Bank','Sparkfizz Cola','Arcadia Mobile','Helix Motors','Crowncrest Insurance','Pulse Fitness'];
 const KIT_PATS={plain:'Plain',stripes:'Stripes',hoops:'Hoops',sash:'Sash',halves:'Halves',chevron:'Chevron',pinstripe:'Pinstripes',panel:'Chest Band'};
 const KIT_COLS=['#ffffff','#111111','#e2553f','#991b1b','#be185d','#f97316','#f6c94c','#facc15','#84cc16','#15803d','#14532d','#0e7490','#38bdf8','#1f4bb0','#1e3a8a','#6d28d9','#7a1c2e','#c9d3e6','#9aa4b2','#a5582a','#38f2ff','#ff3ea5','#0f172a','#c9a227'];
-const CREST_ICONS=['star','bolt','crown','flame','moon','sun','eye','anchor','bird','paw','sword','castle','rocket','gem','wave','mountain','leaf','snowflake','atom','planet'];
+const CREST_ICONS=['star','bolt','crown','flame','moon','sun','eye','anchor','bird','paw','bear','sword','castle','rocket','gem','wave','mountain','leaf','snowflake','atom','planet'];
 const STADIUMS=[['Original Ground',1,0],['Renovated Stadium',1.25,.12],['Modern Super-Stadium',1.55,.3],['Iconic Mega-Dome',1.9,.55]];
 const SEASON_LEN=120;
 const lgOf=k=>LEAGUES.find(l=>l.k===k);
@@ -3941,7 +3970,7 @@ function asstCard(){const nw=netWorth();let h=`<div class="card"><h3>🧑‍💼
   return h+`<div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap"><img class="face" style="width:84px;height:75px" src="${faceURL(lookFor(A.n))}" alt=""><div style="flex:1;min-width:200px"><div class="row"><b>${esc(A.n)}</b><span class="small">${stars(A.sk)}</span></div>
   <div class="small">${T.e} ${T.n}${A.loyal?' · <span class="g">Loyal for life (+25% effect)</span>':''}</div><div class="small dim" style="margin:4px 0">${T.d(asstM())}</div>
   <div class="kv small"><span>Salary</span><span class="r">${fmt(A.sal)}/day</span><span>With you for</span><span>${yrs} years</span>${A.loyal?'':`<span>Ambition</span><span class="o">${S.day-A.hired>540?'Has been taking a lot of long lunches…':'Eager and hard-working'}</span>`}</div>
-  <div class="row" style="justify-content:flex-start;gap:6px;margin-top:8px"><button type="button" class="btn ghost sm" data-a="asstfire">Let ${esc(A.n.split(' ')[0])} go</button></div></div></div></div>`}
+  <div class="row" style="justify-content:flex-start;gap:6px;margin-top:8px"><button type="button" class="btn ghost sm" data-a="asstfire">Let ${esc(A.n.split(' ')[0])} go</button></div></div></div></div><!--DELEG-->`}
  const C=asstPool();
  return h+`<p class="dim small" style="margin-bottom:10px">Choose one assistant. Each brings a different skill. Ambitious assistants sometimes leave after a few years to start studios of their own…</p><div class="grid">${C.map((c,i)=>{const T=ASST_TYPES[c.type],m=.7+.1*c.sk;
   return `<div class="rev upg" style="margin:0"><div style="display:flex;gap:8px;align-items:center"><img class="face" src="${faceURL(lookFor(c.n))}" alt=""><div><b>${esc(c.n)}</b><div class="small">${T.e} ${T.n} · ${stars(c.sk)}</div></div></div>
@@ -3972,6 +4001,9 @@ function exRivalCard(){const X=S.exRival;if(!X)return'';const ask=Math.round(X.v
  ${X.bought?`<span class="small g">Now a label inside ${esc(S.name)}.</span>${S.asst?'':` <button type="button" class="btn ghost sm" data-a="exrehire">Bring ${esc(X.founder.split(' ')[0])} back as your assistant</button>`}`:`<p class="dim small">They're competing for your audiences and poaching your staff. Buy them out to end the rivalry – other investors will bid too.</p><button type="button" class="btn gold sm" data-a="exbuy" data-cost="${ask}" ${S.money<ask?'disabled':''}>Make a takeover bid – ${fmt(ask)}</button>`}</div></div></div>`}
 function ASA(a,k,id,v){switch(a){
  case'assthire':{const c=asstPool()[+v];if(!c||S.asst||!spend(c.fee))return true;S.asst={n:c.n,type:c.type,sk:c.sk,sal:c.sal,hired:S.day,due:S.day+ri(720,1440),loyal:0,decided:0};S.asstPool=null;log(`${S.name} hires ${c.n} as executive assistant (${ASST_TYPES[c.type].n}).`,'y');toast(`${c.n} joins as your assistant!`,'g');checkAch();render();return true}
+ case'deleg':{const A=S.asst;if(!A)return true;A.del=A.del||{};A.del[k]=!A.del[k];toast(A.del[k]?`${asstFirst()} will now ${DELEG[k].n.toLowerCase()}`:`You'll ${DELEG[k].n.toLowerCase().replace('your ','')} yourself again`,'g');render();return true}
+ case'delstyle':if(S.asst){S.asst.deco=S.asst.deco||{bud:1};S.asst.deco.style=k;render()}return true;
+ case'delbud':if(S.asst){S.asst.deco=S.asst.deco||{style:'match'};S.asst.deco.bud=+v;render()}return true;
  case'asstfire':{if(!S.asst)return true;const n=S.asst.n;askModal('Let your assistant go?',`${esc(n)} will leave with one month's pay (${fmt(S.asst.sal*30)}).`,'Let them go',()=>{S.money-=S.asst.sal*30;S.asst=null;log(`${n} leaves ${S.name}.`,'o');render()},null,true);return true}
  case'exbuy':{const X=S.exRival;if(!exActive())return true;openBid({kind:'HOSTILE TAKEOVER',title:X.n,desc:`Buy out ${esc(X.founder)}'s studio. Ends the rivalry and turns it into a profitable label inside ${esc(S.name)}.`,ask:Math.round(X.v*1.15),rival:pick(RIVAL_BIDDERS),onWin:p=>{X.bought=1;X.v=Math.max(X.v,p);S.rep=clamp(S.rep+3,0,100);log(`${S.name} acquires ${X.n}! ${X.founder}'s rivalry is over.`,'y');checkAch()}});return true}
  case'exrehire':{const X=S.exRival;if(!X||!X.bought||S.asst)return true;S.asst={n:X.founder,type:X.type,sk:5,sal:Math.round(900*Math.pow(5,1.5)),hired:S.day,due:S.day,loyal:1,decided:1};log(`${X.founder} returns to ${S.name} as your assistant – loyal for life this time.`,'y');render();return true}}
@@ -4050,6 +4082,66 @@ const MORE_INCIDENTS=[
    {t:'Write the collapse into the story',d:'Creative risk.',f:()=>{if(chance(.5)){tq(.25);return 'The writers turn it into a brilliant plot twist.'}tq(-.2);return 'The twist feels forced.'}}]}];
 
 SCANDALS.push(...MORE_INCIDENTS,ASST_LEAVE);
+// ===================== v23: ASSISTANT IN THE STUDIO + DELEGATION =====================
+const DELEG={inc:{n:'Handle on-set incidents',e:'🎬',fee:.15,d:'When something goes wrong on a film or TV shoot, your assistant decides for you.'},
+ deco:{n:'Decorate your homes',e:'🏡',fee:.1,d:'Every few weeks, your assistant upgrades one area of a home within your budget.'},
+ press:{n:'Book press & junkets',e:'📣',fee:.1,d:'Your assistant books interviews whenever they\'re available and answers for you.'},
+ cost:{n:'Watch the bank balance',e:'💰',fee:.08,d:'If cash runs low, your assistant pauses marketing and closes R&D labs to stop the bleeding.'}};
+const DECO_STYLES={match:'Match my existing style',lux:'Luxury – the best of everything',value:'Best value',cozy:'Cosy & warm',modern:'Sleek & modern'};
+const DECO_BUD=[[.002,'Tight (0.2% of bank)'],[.006,'Moderate (0.6% of bank)'],[.015,'Generous (1.5% of bank)'],[.04,'Unlimited-ish (4% of bank)']];
+const dOn=k=>!!(S.asst&&S.asst.del&&S.asst.del[k]);
+const delegFee=()=>S.asst&&S.asst.del?Object.keys(DELEG).reduce((a,k)=>a+(S.asst.del[k]?S.asst.sal*DELEG[k].fee:0),0):0;
+const asstFirst=()=>S.asst?S.asst.n.split(' ')[0]:'Your assistant';
+// how good the assistant is at a task (0.45 – 0.95)
+function delegSkill(task){const A=S.asst;if(!A)return 0;const fit={inc:'org',deco:'org',press:'pub',cost:'fin'}[task];return clamp(.45+A.sk*.07+(A.type===fit?.15:0)+(A.loyal?.06:0),.45,.95)}
+function delegCard(){if(!S.asst)return'';const A=S.asst;A.del=A.del||{};A.deco=A.deco||{style:'match',bud:1};
+ return `<div class="card"><h3>📝 Delegate to ${esc(asstFirst())}</h3><p class="dim small" style="margin-bottom:8px">Hand jobs over to your assistant. Their skill and specialty decide how well it goes. Each task adds to their salary. Delegation fees: <b class="r">${fmt(delegFee())}/day</b>.</p>
+ ${Object.entries(DELEG).map(([k,D])=>`<div class="assetRow small"><span><b>${D.e} ${D.n}</b> <span class="dim">· skill ${Math.round(delegSkill(k)*100)}%</span><br><span class="dim">${D.d} +${fmt(A.sal*D.fee)}/day</span></span><button type="button" class="chip ${A.del[k]?'on':''}" data-a="deleg" data-k="${k}">${A.del[k]?'✓ Delegated':'Delegate'}</button></div>`).join('')}
+ ${A.del.deco?`<div class="fld" style="margin-top:8px"><label>Decor style</label><div class="chips">${Object.entries(DECO_STYLES).map(([k,v])=>`<button type="button" class="chip ${A.deco.style===k?'on':''}" data-a="delstyle" data-k="${k}">${v}</button>`).join('')}</div></div>
+ <div class="fld"><label>Decor budget per job</label><div class="chips">${DECO_BUD.map((b,i)=>`<button type="button" class="chip ${A.deco.bud===i?'on':''}" data-a="delbud" data-v="${i}">${b[1]}</button>`).join('')}</div></div>`:''}
+ ${A.log&&A.log.length?`<div class="small" style="margin-top:8px"><b>Recent work</b>${A.log.slice(-5).reverse().map(l=>`<div class="dim">· ${l}</div>`).join('')}</div>`:''}</div>`}
+function asstNote(msg){const A=S.asst;if(!A)return;A.log=A.log||[];A.log.push(`${dateStr(S.day)}: ${msg}`);if(A.log.length>12)A.log.shift();log(`🧑‍💼 ${asstFirst()}: ${msg}`)}
+// pick an option for a production incident: score each choice by its likely value, with mistakes for weaker assistants
+function delegIncident(def,ctx){const sk=delegSkill('inc'),n=def.ch.length;let best=0;
+ const score=i=>{const c=def.ch[i],d=typeof c.d==='function'?c.d(ctx):(c.d||''),t=(c.t+' '+d).toLowerCase();let v=0;
+  if(/risky|could|might|chance|backfire|gamble|viral/.test(t))v-=.25;if(/safe|no cost|free|nothing changes|no change/.test(t))v+=.2;
+  const m=t.match(/costs? \$?([\d.]+)([kmb])?/);if(m){const amt=+m[1]*({k:1e3,m:1e6,b:1e9}[m[2]]||1);v-=Math.min(1,amt/Math.max(1,S.money*.05))}
+  if(/\+\d+ days?/.test(t))v-=.15;if(/buzz up|award|great|morale up/.test(t))v+=.25;return v};
+ const sc=[...Array(n).keys()].map(score);best=sc.indexOf(Math.max(...sc));
+ return chance(sk)?best:ri(0,n-1)}
+const INCIDENT_IDS=new Set(['tabloid','director','overrun','leak','strike','accident','piracy','backlash','tvnotes','tvwalk','tvleak','walkoff','feud','fire','weather','diva','noshow','animal','cameo','blooper','theft','catering','method','permit','romance','stunt','tvstar','tvset']);
+function autoResolve(def,ctx){const i=delegIncident(def,ctx);insuring=hasPerk('insurance');let msg;try{msg=def.ch[i].f(ctx)}finally{insuring=false}
+ const d=typeof def.ch[i].d==='function'?'':'';asstNote(`handled “${def.t}” – chose “${def.ch[i].t}”. ${String(msg).replace(/<[^>]+>/g,'')}`);toast(`🧑‍💼 ${asstFirst()} handled: ${def.t}`,'g');S.history.scandals++;updateHeader()}
+function tickDeleg(){const A=S.asst;if(!A||!A.del)return;
+ // home decor
+ if(A.del.deco&&S.homes.length&&S.day-(A.decoDay||-99)>=20){A.decoDay=S.day;const bud=S.money*DECO_BUD[A.deco.bud][0],sk=delegSkill('deco');
+  const jobs=[];S.homes.forEach(h=>{const D=decorOf(h);HKEYS.forEach(k=>{const O=optsFor(h.site,k);O.forEach((o,i)=>{if(i===D[k])return;const c=optCost(h,k,i);if(c>bud||c<=0&&i===0)return;
+   const st=A.deco.style;let v=o[2]*10+(D[k]===0?2:0);if(st==='lux')v=o[2]*30;if(st==='value')v=(D[k]===0?3:0)+1/(1+c/1e5);if(st==='cozy')v+=/(wood|oak|velvet|fire|rug|cosy|cozy|warm|knit|candle|cottage|plant|fern|lamp)/i.test(o[0])?3:0;
+   if(st==='modern')v+=/(modern|minimal|glass|concrete|marble|led|sleek|chrome|neon|tower)/i.test(o[0])?3:0;if(st==='match'){const P=HPACKS.find(p=>Object.entries(p[1]).filter(([kk,ii])=>D[kk]===ii).length>=4);if(P&&P[1][k]===i)v+=5}
+   v+=D[k]===0?6:-4;jobs.push({h,k,i,c,v:v+Math.random()*(1-sk)*6})})})});
+  if(jobs.length){jobs.sort((a,b)=>b.v-a.v);const J=jobs[0];if(installDeco(J.h,J.k,J.i)){afterDeco(J.h);asstNote(`redecorated ${homeSite(J.h).n}: new ${catName(J.h.site,J.k).toLowerCase()} – ${optAt(J.h.site,J.k,J.i)[0]} (${fmt(J.c)}).`)}}}
+ // press
+ if(A.del.press&&$('modal').classList.contains('hidden')&&!S.pending&&S.day-(A.pressDay||-99)>=6){A.pressDay=S.day;const T=pressTarget(),P=PRESS.filter(p=>pressReady(p)&&(!p.film||T)&&pressCost(p.k)<=S.money*.02).sort((x,y)=>(y.film?1:0)-(x.film?1:0))[0];
+  if(P){const c=pressCost(P.k);if(!c||spend(c)){S.press[P.k]=S.day;const sk=delegSkill('press'),m={talk:1,cover:1.2,pod:.6,junket:.9,tour:1.7}[P.k];
+   if(chance(sk)){const fan=Math.floor(S.fans*.012*m)+Math.round(300*m);S.fans+=fan;S.rep=clamp(S.rep+Math.max(1,Math.round(m)),0,100);if(T){if(T.kind==='prod'||T.kind==='tvprod')T.o.buzz*=1+.05*m;else T.o.total=Math.min(T.o.total*(1+.035*m),3e9)}
+    asstNote(`booked a ${P.n.toLowerCase()}${T?` for “${T.n}”`:''} – it went well (+${fmtN(fan)} fans).`)}
+   else{S.rep=clamp(S.rep-1,0,100);asstNote(`booked a ${P.n.toLowerCase()}, but it went badly (−1 reputation).`)}}}}
+ // cost watch
+ if(A.del.cost){const F=dailyFlows();if((S.money<F.exp*20||F.net<0&&S.money<-F.net*30)&&S.day-(A.costDay||-99)>=10){A.costDay=S.day;const did=[];
+  if(S.svc&&Object.values(S.svc.regions).some(r=>r.on&&r.mkt>1)){Object.values(S.svc.regions).forEach(r=>{if(r.mkt>1)r.mkt=1});did.push('cut streaming marketing to Low')}
+  if(S.gaming&&S.gaming.cons)S.gaming.cons.forEach(C=>{if(C.mkt){C.mkt=0;did.push(`stopped marketing the ${C.name}`)}});
+  if(S.gaming&&S.gaming.lab>0&&chance(delegSkill('cost'))){S.gaming.lab--;did.push('closed an R&D lab')}
+  if(S.svc&&S.svc.lib&&chance(delegSkill('cost'))){S.svc.lib=Math.max(0,S.svc.lib-1);did.push('downgraded the licensed library')}
+  if(did.length){asstNote(`cash is running low – ${did.join(', ')}.`);toast(`🧑‍💼 ${asstFirst()} cut costs to protect the bank`,'o')}}}}
+// ---------- assistant in the studio ----------
+function asstLook(){if(!S.asst)return null;const L=Object.assign({},lookFor(S.asst.n));L.held=S.asst.type==='pub'?'phone':S.asst.type==='fin'?'tablet':S.asst.type==='neg'?'phone':S.asst.type==='scout'?'camera':'tablet';if(L.outfit==='tux'||L.outfit==='gown')L.outfit='suit';return L}
+function drawAsstStudio(px,meMoving){if(!S.asst)return;const L=asstLook();if(!L)return;
+ const lag=(Math.sin((fr-70)/180)+1)/2,ax=clamp(20+lag*150-16,4,190),mv=Math.abs(Math.cos((fr-70)/180))>.15,talk=!meMoving&&(fr%420)<140;
+ drawPerson(ax,142,L,{walk:mv?[0,1,0,2][((fr+6)>>3)%4]:0,blink:(fr+40)%210<6,talk});
+ if(talk&&(fr%420)<120){const msgs={org:['Schedule\'s locked!','Call sheet\'s ready.','Crew is on time.'],neg:['Agent on line 2!','I got them down 10%.','Deal\'s nearly done.'],pub:['Talk show wants you!','We\'re trending!','Photo op at 3.'],fin:['Budget looks good.','Interest is down.','Payroll\'s sorted.'],scout:['Found a gem!','Festival tix booked.','This script is great.']}[S.asst.type]||['On it!'];
+  const t=msgs[((fr/420)|0)%msgs.length];cx.font='bold 5px "Segoe UI",Arial,sans-serif';const w=Math.ceil(cx.measureText(t).width)+6,bx=clamp(ax-w/2+6,2,316-w);R(bx,129,w,9,'#ffffff');R(bx+w/2-1,138,3,2,'#ffffff');R(bx,129,w,.6,'#dfe6f2');cx.fillStyle='#1d1622';cx.fillText(t,bx+3,135.5)}}
+function drawAsstOnSet(){if(!S.asst)return;const L=asstLook();if(!L)return;drawPerson(222,142,L,{blink:(fr+40)%210<6,talk:(fr%360)<60,arm:((fr>>4)%4===0)?1:0})}
+
 // ===================== ACHIEVEMENTS =====================
 const ACH=[
  ['first_film','🎬','Lights, Camera, Action','Release your first film',()=>S.films.length>=1,{m:500}],
@@ -4124,7 +4216,7 @@ function curSig(){if(tab==='studio')return 's'+(S.day/5|0)+(S.money<0)+!!S.prod+
  if(tab==='goals')return 'g'+Object.keys(S.ach).length;
  if(tab==='sports'||tab==='gaming')return tab+(S.day/3|0)+'|'+(S.sports.teams.length)+'|'+S.gaming.cons.length+'|'+S.gaming.games.length+'|'+!!S.gaming.prod+'|'+gamingOn()+'|'+sportsUnlocked();
  if(tab==='stream')return 'v'+(S.day/3|0)+'|'+!!S.svc+'|'+S.films.length+'|'+S.shows.length;
- if(tab==='empire'||tab==='finance')return tab+(S.day/5|0)+'|'+S.ventures.length+'|'+(S.exRival?S.exRival.bought+'.'+S.exRival.films:'');if(tab==='staff')return 'st'+!!S.asst+(netWorth()>=ASST_UNLOCK)+(S.asst?S.asst.loyal:'');return tab}
+ if(tab==='empire'||tab==='finance')return tab+(S.day/5|0)+'|'+S.ventures.length+'|'+(S.exRival?S.exRival.bought+'.'+S.exRival.films:'');if(tab==='staff')return 'st'+!!S.asst+(netWorth()>=ASST_UNLOCK)+(S.asst?S.asst.loyal+JSON.stringify(S.asst.del||{})+(S.asst.log||[]).length:'');return tab}
 function liveUpdate(){if(curSig()!==sig){if(['studio','films','tv','stream','sports','gaming','empire','finance','map','goals','staff'].includes(tab))render();return}
  if(S.prod){const p=S.prod,e=$('ppBar');if(e){e.style.width=((1-p.left/p.days)*100)+'%';$('ppLeft').textContent=p.left;$('ppPhase').textContent=p.phase}}
  if(S.tvProd){const p=S.tvProd,e=$('tpBar');if(e){e.style.width=((1-p.left/p.days)*100)+'%';$('tpLeft').textContent=p.left;$('tpPhase').textContent=p.phase}}
@@ -4220,7 +4312,9 @@ function pane_upgrades(){const nx=OFFICES[S.office+1];let h=`<div class="card"><
  h+=`<h3 style="margin:14px 0 8px">Equipment${own('rentals')?' <span class="small g">(GripCo: 15% off)</span>':''}</h3><div class="grid">`+EQUIP.map(e=>{const lv=S.equip[e.k],c=eqCost(e.k);return `<div class="card upg" style="margin:0"><div class="row"><span class="ic">${e.e}</span><div class="lv">${[0,1,2,3,4].map(i=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div></div><b>${e.n} <span class="dim">Lv ${lv}</span></b><span class="dim small">${e.d}</span>${lv>=5?'<span class="g small">Maxed</span>':`<button type="button" class="btn sm" data-a="eq" data-k="${e.k}" data-cost="${c}" ${S.money<c?'disabled':''}>Upgrade – ${fmt(c)}</button>`}</div>`}).join('')+'</div>';
  h+=`<h3 style="margin:18px 0 8px">Studio Perks <span class="dim small">(one-time purchases)</span></h3><div class="grid">`+PERKS.map(p=>{const owned=hasPerk(p.k),lock=S.office<p.off;return `<div class="card upg" style="margin:0"><div class="row"><span class="ic">${p.e}</span>${owned?tag('Owned','g'):lock?tag('Locked','r'):''}</div><b>${p.n}</b><span class="dim small">${p.d}</span>${owned?'':lock?`<span class="small r">Needs ${OFFICES[p.off].n.split(',')[0]} HQ</span>`:`<button type="button" class="btn sm" data-a="perk" data-k="${p.k}" data-cost="${p.c}" ${S.money<p.c?'disabled':''}>Buy – ${fmt(p.c)}</button>`}</div>`}).join('')+'</div>';
  return h}
-function pane_staff(){const cap=OFFICES[S.office].cap,n=staffCount(),nx=OFFICES[S.office+1];let h=asstCard()+`<div class="card"><div class="row"><span>Desks used: <b>${n}/${cap}</b>${nx?` <span class="dim small">(next HQ: ${nx.cap} desks)</span>`:''}</span><span class="dim small">Payroll: <b class="r">${fmt(salary())}/day</b></span></div><div class="bar"><i style="width:${Math.min(100,n/cap*100)}%"></i></div><p class="dim small">Hire as many people as your HQ has desks. <b>Promote</b> a team to raise its rank (Junior → Head, +20% effect each, +30% salary). <b>Train</b> a team with workshops (+10% effect each, up to 3).</p></div><div class="grid">`;
+function pane_staff(){return delegCardWrap()}
+function delegCardWrap(){return pane_staffOrig().replace('<!--DELEG-->',delegCard())}
+function pane_staffOrig(){const cap=OFFICES[S.office].cap,n=staffCount(),nx=OFFICES[S.office+1];let h=asstCard()+`<div class="card"><div class="row"><span>Desks used: <b>${n}/${cap}</b>${nx?` <span class="dim small">(next HQ: ${nx.cap} desks)</span>`:''}</span><span class="dim small">Payroll: <b class="r">${fmt(salary())}/day</b></span></div><div class="bar"><i style="width:${Math.min(100,n/cap*100)}%"></i></div><p class="dim small">Hire as many people as your HQ has desks. <b>Promote</b> a team to raise its rank (Junior → Head, +20% effect each, +30% salary). <b>Train</b> a team with workshops (+10% effect each, up to 3).</p></div><div class="grid">`;
  h+=STAFF.map(s=>{const c=stCost(s.k),cnt=S.staff[s.k],lv=lvOf(s.k),tr=trOf(s.k),pc=promoCost(s.k),tc=trainCost(s.k);return `<div class="card upg" style="margin:0"><div class="row"><span class="ic">${s.e}</span><span class="pill">×${cnt}</span></div><b>${cnt?RANKS[lv]+' ':''}${s.n}${cnt>1?'s':''}</b><span class="dim small">${s.d}</span>
  <div class="kv small"><span>Rank</span><span>${RANKS[lv]} <span class="lv" style="display:inline-flex">${[0,1,2,3,4].map(i=>`<i class="${i<=lv?'on':''}"></i>`).join('')}</span></span><span>Training</span><span>${tr}/3</span><span>Effect</span><span class="g">×${staffMult(s.k).toFixed(1)} → ${sv(s.k).toFixed(1)} effective</span></div>
  <span class="small dim">Next hire ${fmt(c)} · salary ${fmt(c*.004*(1+.3*lv))}/day</span>
@@ -4659,7 +4753,7 @@ function scene(now){fr++;perfTick(now||performance.now());const cineOpen=CINE.in
   drawPerson(284,118,CREW[2],{});line(295,135,268,103,'#8a8a8a');R(265,100,6,4,'#555');R(266,101,4,2,'#777');
   drawPerson(194,118,CREW[0],{});camera(212,118);
   R(226,150,12,2,'#8b5e34');R(226,140,12,5,'#1c1c1c');R(227,145,1,8,'#5e3d20');R(237,145,1,8,'#5e3d20');
-  if(!p.selfLead)drawPerson(244,142,ME,{talk:(fr%240)<80,blink:fr%200<6});
+  drawAsstOnSet();if(!p.selfLead)drawPerson(244,142,ME,{talk:(fr%240)<80,blink:fr%200<6});
   else if(!p.dirSelf)drawPerson(244,142,lookFor(p.dir),{talk:(fr%240)<80,blink:fr%200<6});
   else{R(229,137,6,4,'#e2553f');R(228,138,1,2,'#333');R(235,136,1,6,'#e2553f')}
   if(fr%300<36){const up=fr%300<18;R(260,126,8,5,'#111');for(let i=0;i<8;i+=3)R(260+i,126,1,5,'#fff');R(260,up?121:125,8,2,'#eee')}
@@ -4667,7 +4761,7 @@ function scene(now){fr++;perfTick(now||performance.now());const cineOpen=CINE.in
  else{R(270,130,16,13,'#7a5a3a');R(270,130,16,1,'#93704a');R(270,136,16,1,'#5e4428');R(286,124,14,19,'#6b4d30');R(286,124,14,1,'#86633e');R(288,126,10,2,'#d8c08a');
   R(300,104,1,40,'#333');R(296,99,9,6,'#222');R(244,140,10,10,'#3a3a44');R(245,141,8,8,'#555560');R(248,144,2,2,'#222');
   cx.fillStyle='#ffffff40';cx.font='bold 8px "Segoe UI",Arial,sans-serif';cx.fillText('STAGE 1',236,122);
-  if(S){const t=(Math.sin(fr/180)+1)/2,px=20+t*150,mv=Math.abs(Math.cos(fr/180))>.15;drawPerson(px,140,ME,{walk:mv?[0,1,0,2][(fr>>3)%4]:0,blink:fr%200<6})}}
+  if(S){const t=(Math.sin(fr/180)+1)/2,px=20+t*150,mv=Math.abs(Math.cos(fr/180))>.15;drawAsstStudio(px,mv);drawPerson(px,140,ME,{walk:mv?[0,1,0,2][(fr>>3)%4]:0,blink:fr%200<6})}}
  if(S&&S.pending&&(fr>>4)%2){R(0,0,CW,3,'#ff5c6c');R(0,CH-3,CW,3,'#ff5c6c')}
  if(night){cx.fillStyle='rgba(10,14,40,0.18)';cx.fillRect(0,0,CW,CH)}
  officeLights(night,cap,n,PR);
